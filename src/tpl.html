@@ -253,7 +253,7 @@ const nameOf=p=>p.id==='sources'?'Bibliography':$('h2',p).textContent.replace(/^
 pages.forEach((p,i)=>{const pv=pages[i-1],nx=pages[i+1];const d=document.createElement('div');d.className='pager';
  d.innerHTML=(pv?`<a href="#${pv.id}"><small>Previous</small><b>${nameOf(pv)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}"><small>Next</small><b>${nameOf(nx)}</b></a>`:'');
  (p.id==='sources'?$('.in',p):p).appendChild(d)});
-let all=false;try{all=localStorage.getItem('pws-all')==='1'}catch(e){}
+let all=false;try{localStorage.removeItem('pws-all')}catch(e){}
 function setNav(id){links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement,l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}})}
 const links=$$('#navs a');
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
@@ -267,7 +267,7 @@ function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h
  else window.scrollTo(0,hero.offsetHeight)}
 addEventListener('hashchange',()=>route(true));
 route(!!location.hash);
-allB.addEventListener('click',()=>{all=!all;try{localStorage.setItem('pws-all',all?'1':'0')}catch(e){}route(false)});
+allB.addEventListener('click',()=>{all=!all;route(false)});
 const io=new IntersectionObserver(es=>{if(!all)return;es.forEach(en=>{if(en.isIntersecting)setNav(en.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
 pages.forEach(s=>io.observe(s));
 
