@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--ps:light-dark(#b3262e,#e5676b);--chip:light-dark(#e8eef9,#1f2a40)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6fb,#131215);--ink:light-dark(#180e30,#f2f0f8);--mute:light-dark(#584a7d,#b6aad9);--line:light-dark(#d6d5da,#3f3e42);--lapis:light-dark(#764edd,#b89cff);--lapis2:light-dark(#764edd,#b89cff);--on-acc:light-dark(#fff,#180e30);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#cd4208,#ff9565);--card:light-dark(#fff,#252428);--chip:light-dark(#e7e1f8,#281d44);--g1:light-dark(#eaddff,#3e315f);--g2:light-dark(#ffdbc5,#701c07);--hl:#ff9565;--tabgrad:linear-gradient(96deg,#b89cff 20.68%,#ff9565 79.34%);--map-sea:light-dark(#e4def3,#1b191e);--map-land:light-dark(#fff,#2c2a30);--map-coast:light-dark(#9687c0,#75669f);--map-riv:light-dark(#6f86d6,#93a6f2);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#d6d5da,#4a4850);--ps:light-dark(#b3262e,#e5676b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
@@ -24,40 +24,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
-.hero{background:var(--lapis);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);pointer-events:none}
+.hero{background:linear-gradient(96deg,color-mix(in srgb,var(--g1) 50%,transparent) 39.84%,color-mix(in srgb,var(--g2) 50%,transparent) 101.72%),var(--card);color:var(--ink);border-bottom:1px solid var(--line);padding:56px 20px 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,color-mix(in srgb,var(--ink) 5%,transparent) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,color-mix(in srgb,var(--ink) 5%,transparent) 22px 24px);pointer-events:none}
 .hi{max-width:1160px;margin:0 auto;position:relative}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
-.hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
+.hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:var(--mute)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
 @media(max-width:900px){.top{grid-template-columns:1fr}}
-.lede{color:#dbe6fb;font-size:17px;max-width:34em;margin:18px 0 0}
+.lede{color:var(--mute);font-size:17px;max-width:34em;margin:18px 0 0}
 .map{margin:0}.map svg{display:block;width:100%;height:auto}
-#mapsvg{overflow:hidden;border-radius:12px;background:#17407f}.map .land{fill:#2a5cab;stroke:rgba(255,255,255,.55);stroke-width:1;stroke-linejoin:round}.map .lake{fill:#17407f;stroke:rgba(255,255,255,.4);stroke-width:.8}
-.map .riv{fill:none;stroke:#8fc2ff;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.map .place{transition:opacity .2s}.map .place circle.d{fill:#fff}.map .place circle.r{fill:none;stroke:#ffd27a;stroke-width:2.6;opacity:0;transition:opacity .2s}.map .place.on circle.d{fill:#ffd27a}.map .place.via circle.d{fill:#ffd27a;stroke:#2a5cab;stroke-width:1.5}.map .place.via text{fill:#fff}.map .place.nr circle.r{opacity:0!important}.map .king{fill:rgba(255,255,255,.08);stroke:rgba(255,255,255,.6);stroke-width:1.2;stroke-dasharray:3 3;transition:fill .2s,stroke .2s}.map .king.hl{fill:rgba(255,210,122,.22);stroke:#ffd27a}.map .kl{fill:rgba(255,255,255,.75);font:italic 600 12px Literata,serif;transition:fill .2s}.map .kl.hl{fill:#ffd27a}.map .pair{fill:none;stroke:#ffd27a;stroke-width:2.6}.map .pair:not(.on){display:none}.map .place text,.map .lbl{fill:rgba(255,255,255,.7);font:13px Literata,serif}.map .place.on circle.r{opacity:1}.map .place.on text{fill:#fff;font-weight:700}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
+#mapsvg{overflow:hidden;border-radius:12px;background:var(--map-sea);border:1px solid var(--line)}.map .land{fill:var(--map-land);stroke:var(--map-coast);stroke-width:1;stroke-linejoin:round}.map .lake{fill:var(--map-sea);stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:.8}
+.map .riv{fill:none;stroke:var(--map-riv);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.map .place{transition:opacity .2s}.map .place circle.d{fill:var(--ink)}.map .place circle.r{fill:none;stroke:var(--hl);stroke-width:2.6;opacity:0;transition:opacity .2s}.map .place.on circle.d{fill:var(--hl)}.map .place.via circle.d{fill:var(--hl);stroke:var(--map-land);stroke-width:1.5}.map .place.via text{fill:var(--ink)}.map .place.nr circle.r{opacity:0!important}.map .king{fill:color-mix(in srgb,var(--ink) 8%,transparent);stroke:color-mix(in srgb,var(--ink) 60%,transparent);stroke-width:1.2;stroke-dasharray:3 3;transition:fill .2s,stroke .2s}.map .king.hl{fill:color-mix(in srgb,var(--hl) 22%,transparent);stroke:var(--hl)}.map .kl{fill:color-mix(in srgb,var(--ink) 75%,transparent);font:italic 600 12px Literata,serif;transition:fill .2s}.map .kl.hl{fill:var(--hl)}.map .pair{fill:none;stroke:var(--hl);stroke-width:2.6}.map .pair:not(.on){display:none}.map .place text,.map .lbl{fill:color-mix(in srgb,var(--ink) 70%,transparent);font:13px Literata,serif}.map .place.on circle.r{opacity:1}.map .place.on text{fill:var(--ink);font-weight:700}.map .rl{fill:var(--mute);font:italic 12px Literata,serif}
 
 .map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
-.map .mv{stroke:#ffd27a}
+.map .mv{stroke:var(--hl)}
 .map .mv:not(.on),.map .mvl:not(.on){display:none}
-.mvl{fill:#ffd27a;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
+.mvl{fill:var(--hl);font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--map-land);stroke-width:4px}
 .map .note{font:italic 500 11.5px Literata,serif}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
-.mkeys button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:10px!important;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
-.mkeys button[aria-pressed=true]{background:rgba(255,210,122,.16);border:2px solid #ffd27a;color:#ffd27a;font-weight:600}
+.mkeys button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:10px!important;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
+.mkeys button[aria-pressed=true]{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--tabgrad) border-box;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
-.map figcaption{color:#c9d7f3;font-size:13px;margin:8px 0 0}
+.map figcaption{color:var(--mute);font-size:13px;margin:8px 0 0}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
 .tl{margin:36px 0 0}
-.tl .t{font-size:14px;color:#c9d7f3;margin:0 0 10px}
+.tl .t{font-size:14px;color:var(--mute);margin:0 0 10px}
 .track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.4)}
-.track a{color:#fff;text-decoration:none;position:relative;padding:28px 8px 4px 0;display:block;min-height:44px}
-.track a::before{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--lapis);border:3px solid #fff;transition:transform .15s}
-.track a:hover::before,.track a:focus-visible::before{transform:scale(1.25);background:#fff}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:color-mix(in srgb,var(--ink) 40%,transparent)}
+.track a{color:var(--ink);text-decoration:none;position:relative;padding:28px 8px 4px 0;display:block;min-height:44px}
+.track a::before{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--card);border:3px solid var(--lapis);transition:transform .15s}
+.track a:hover::before,.track a:focus-visible::before{transform:scale(1.25);background:var(--lapis)}
 .track b{display:block;font:700 17px/1.2 Spectral,serif}
-.track span{font-size:14px;line-height:1.35;color:#dbe6fb;display:block}
+.track span{font-size:14px;line-height:1.35;color:var(--mute);display:block}
 .track a.gap::after{content:"";position:absolute;top:6px;left:28px;right:12px;border-top:3px dashed transparent}
 @media(max-width:760px){.track{grid-template-columns:1fr;gap:0}.track::before{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.track a{padding:2px 0 16px 32px}}
 </style>
@@ -96,13 +96,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cur:hover{background:var(--chip)}
 #cur b{color:var(--acc);font:700 15px Spectral,serif;white-space:nowrap}#cur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cur i{font-style:normal;color:var(--mute);margin-left:auto}
 .nav #all{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;color:var(--mute)}
-.nav #all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav #all[aria-pressed=true]{background:var(--lapis);color:var(--on-acc);border-color:var(--lapis)}
 @media(max-width:520px){.nav #all{display:none}}
 #menu{border-top:1px solid var(--line);background:var(--bg);box-shadow:0 14px 30px rgba(0,0,0,.18);max-height:70vh;overflow-y:auto}
 #navs{max-width:1160px;margin:0 auto;padding:10px 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}
 #navs a{text-decoration:none;color:var(--ink);font:500 15px/1.3 Literata,serif;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:10px}
 #navs a b{color:var(--lapis2);font:700 15px Spectral,serif;min-width:1.4em}
-#navs a:hover{background:var(--chip)}#navs a.on{background:var(--lapis);color:#fff}#navs a.on b{color:#fff}
+#navs a:hover{background:var(--chip)}#navs a{border:1.5px solid transparent}#navs a.on{background:linear-gradient(var(--card),var(--card)) padding-box,var(--tabgrad) border-box;color:var(--ink)}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
 <a id="pv" class="arr" aria-label="Previous section">‹</a>
@@ -128,11 +128,11 @@ article p{margin:0 0 1.05em}
 .fig .note{color:var(--mute);font-size:14px;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
 .seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:var(--on-acc)}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
-.bar{height:20px;border-radius:4px;display:flex;align-items:center;font-size:13px;color:#fff;padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
+.bar{height:20px;border-radius:4px;display:flex;align-items:center;font-size:13px;color:var(--on-acc);padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
 .bar.y{background:var(--lapis2)}.bar.m{background:var(--teal)}
 .bar.tiny{color:var(--ink);background:none;padding:0}
 .bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:4px;margin-right:6px;background:var(--c)}
@@ -203,12 +203,12 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
 .sc .w{font-size:clamp(30px,6vw,46px);line-height:1.5;padding:8px 0;border-radius:10px;background:var(--bg)}
 .w span{display:inline-block;padding:0 2px;border-radius:6px;transition:background .15s,color .15s}
-.w span.on{background:var(--acc);color:#fff}
+.w span.on{background:var(--acc);color:var(--on-acc)}
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
 .sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:15px}
 .letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
 .letters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
-.letters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.letters button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 @media(max-width:520px){.scripts{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
 </style>
 <main>
@@ -228,7 +228,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .bib li p{margin:0}.bib a{overflow-wrap:anywhere}
 .bib .back{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .bib .back a{margin-right:6px}
-footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;padding:22px 20px}
+footer{background:linear-gradient(96deg,color-mix(in srgb,var(--g1) 50%,transparent) 39.84%,color-mix(in srgb,var(--g2) 50%,transparent) 101.72%),var(--card);color:var(--mute);border-top:1px solid var(--line);font-size:14px;text-align:center;padding:22px 20px}
 </style>
 <section class="bib" id="sources"><div class="in">
 <h2>Bibliography</h2>
@@ -240,7 +240,7 @@ footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;pa
 <footer>The People Who Stayed · Samaritan DNA and the Babylonian Torah</footer>
 
 <style>
-#back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;border:0;border-radius:999px;background:var(--lapis);color:#fff;padding:12px 20px;min-height:44px;font:600 15px Literata,serif;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+#back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;border:0;border-radius:999px;background:var(--lapis);color:var(--on-acc);padding:12px 20px;min-height:44px;font:600 15px Literata,serif;box-shadow:0 8px 28px rgba(0,0,0,.25)}
 </style>
 <button id="back" hidden>← Back to where you were reading</button>
 
@@ -268,8 +268,8 @@ const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria',d:'c.722 BCE',r:
  {id:'exi',cls:'exi',k:'Judah exiled to Babylon',d:'586 BCE',r:[R(['jer','meg',...north,...down,'bab'])],t:'586 BCE: exile',at:[41.2,34.05],a:'middle'},
  {id:'ret',cls:'ret',k:'Exiles return to Jerusalem',d:'from 538 BCE',r:[R(['bab','sip',...down.slice().reverse(),'car','ale','ham','dam','haz','meg','jer'])],t:'from 538 BCE: the return',at:[41.2,34.05],a:'middle'}];
 const smooth=pts=>{const q=pts.map(pt);let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;for(let i=0;i<q.length-1;i++){const p0=q[i-1]||q[i],p1=q[i],p2=q[i+1],p3=q[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/9,p1[1]+(p2[1]-p0[1])/9],c2=[p2[0]-(p3[0]-p1[0])/9,p2[1]-(p3[1]-p1[1])/9];d+=`C${c1.map(v=>v.toFixed(1))} ${c2.map(v=>v.toFixed(1))} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
-const col={dep:'#ffd27a',set:'#ffd27a',exi:'#ffd27a',ret:'#ffd27a'};
-const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker><marker id="am-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" fill="${c}"/></marker>`).join('')+'</defs>';
+const col={dep:'var(--hl)',set:'var(--hl)',exi:'var(--hl)',ret:'var(--hl)'};
+const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker><marker id="am-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" style="fill:${c}"/></marker>`).join('')+'</defs>';
 const [sx,sy]=pt(C.sam);
 $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.land}"/><path class="lake" d="${GEO.lakes}"/><path class="riv" d="${GEO.rivers}"/>`+(()=>{const ISR=[[34.9,32.4],[34.97,32.85],[35.15,33.1],[35.626,33.241],[35.59,33.115],[35.59,32.899],[35.59,32.719],[35.554,32.395],[35.59,32.233],[35.518,32.107],[35.518,31.981],[35.524,31.95],[35.25,31.92],[34.98,32.0]],JUD=[[34.98,32.0],[35.25,31.92],[35.524,31.95],[35.554,31.765],[35.47,31.74],[35.39,31.5],[35.38,31.22],[35.05,31.1],[34.82,31.3],[34.85,31.65]];const [ix,iy]=pt([35.75,32.75]),[jx,jy]=pt([35.6,31.35]);return `<path class="king" data-k="isr" d="${path(ISR)}Z"><title>Kingdom of Israel</title></path><path class="king" data-k="jud" d="${path(JUD)}Z"><title>Kingdom of Judah</title></path>`})()+
  `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
@@ -280,8 +280,8 @@ const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b>${m.d}</b></button>`).join('');
 const mp=$('#map');
 const rel={dep:['sam','goz','nin'],set:['bab','cut','ham','sam'],exi:['jer','bab'],ret:['bab','jer']};
-const ARW='#ffd27a';
-const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>{const L=p.getTotalLength();const R=9,R0=+p.dataset.r0;p.style.strokeDasharray=`${Math.max(0,L-R0-R)} ${L}`;p.style.strokeDashoffset=-R0;const stops=$$('#mapsvg .place.on circle.d,#mapsvg .place.via circle.d').map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);const clear=t=>{const q=p.getPointAtLength(t);return stops.every(([x,y])=>Math.hypot(q.x-x,q.y-y)>20)};const n=Math.max(1,Math.round(L/95));for(let i=0;i<n;i++){let t=R0+(L-R0-R)*(i+.5)/n;if(!clear(t)){const alt=[t+24,t-24,t+40,t-40].find(u=>u>R0+6&&u<L-R-6&&clear(u));if(alt===undefined)continue;t=alt}const a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(L,t+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;h+=`<path d="M-5 -4.5L5 0L-5 4.5z" fill="${ARW}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}});g.innerHTML=h};
+const ARW='var(--hl)';
+const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>{const L=p.getTotalLength();const R=9,R0=+p.dataset.r0;p.style.strokeDasharray=`${Math.max(0,L-R0-R)} ${L}`;p.style.strokeDashoffset=-R0;const stops=$$('#mapsvg .place.on circle.d,#mapsvg .place.via circle.d').map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);const clear=t=>{const q=p.getPointAtLength(t);return stops.every(([x,y])=>Math.hypot(q.x-x,q.y-y)>20)};const n=Math.max(1,Math.round(L/95));for(let i=0;i<n;i++){let t=R0+(L-R0-R)*(i+.5)/n;if(!clear(t)){const alt=[t+24,t-24,t+40,t-40].find(u=>u>R0+6&&u<L-R-6&&clear(u));if(alt===undefined)continue;t=alt}const a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(L,t+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;h+=`<path d="M-5 -4.5L5 0L-5 4.5z" style="fill:${ARW}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}});g.innerHTML=h};
 const kin={dep:'isr',set:'isr',exi:'jud',ret:'jud'};
 const via={dep:['dam','ham','car'],set:['dam','car'],exi:['sam','dam','ham','car'],ret:['sam','dam','ham','car']};
 const pick=id=>{$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
