@@ -41,6 +41,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map .mv.dep{stroke:#fff}.map .mv.set{stroke:#ffd27a;stroke-dasharray:7 6}.map .mv.exi{stroke:#9fe3dc}.map .mv.ret{stroke:#9fe3dc;stroke-dasharray:2 6}
 .map .mv:not(.on),.map .mvl:not(.on){display:none}
 .mvl{fill:#fff;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
+.map .note{font:italic 500 11.5px Literata,serif}
+.mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .mkeys button{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
 .mkeys button[aria-pressed=true]{background:rgba(255,255,255,.2);border:2px solid #fff;font-weight:600}
@@ -68,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <figure class="map" id="map">
 <svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
 <div class="mkeys" id="mkeys"></div>
-<figcaption>Exile and those who stayed. Coastlines and rivers from Natural Earth; routes are drawn as simple curves, not real roads. Select a movement to see it on the map.</figcaption>
+<figcaption>Exile and those who stayed. Coastlines and rivers from Natural Earth; routes are drawn as simple curves, not real roads. Select a movement to see it on the map.<span class="mnote"> The settlers came from Babylon, Cuthah and Hamath; Avva and Sepharvaim, also named in 2 Kings 17:24, cannot be placed with confidence.</span></figcaption>
 </figure>
 </div>
 <nav class="tl" aria-label="Timeline">
@@ -230,7 +232,7 @@ const C={sam:[35.19,32.28],jer:[35.23,31.78],bab:[44.42,32.54],nin:[43.15,36.36]
 const city=(k,n,dx,dy,anc)=>{const [x,y]=pt(C[k]);return `<g class="city"><circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc||'start'}">${n}</text></g>`};
 const curve=(a,b,bend,cls,id)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;return `<path class="mv ${cls}" data-m="${id}" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" marker-end="url(#ah-${cls})"/>`};
 const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria, c.722 BCE',p:[[C.sam,C.goz,.18],[C.sam,C.nin,.12]],t:'c.722 BCE: deported',o:[18,-2]},
- {id:'set',cls:'set',k:'Settlers brought into Samaria, after c.722 BCE',p:[[C.bab,C.sam,.12],[C.ham,C.sam,-.25]],t:'after c.722 BCE: settlers',o:[0,-8]},
+ {id:'set',cls:'set',k:'Settlers brought into Samaria, after c.722 BCE',p:[[C.bab,C.sam,.12],[C.cut,C.sam,.20],[C.ham,C.sam,-.25]],t:'after c.722 BCE: settlers',o:[0,-8]},
  {id:'exi',cls:'exi',k:'Judah exiled to Babylon, 586 BCE',p:[[C.jer,C.bab,.10]],t:'586 BCE: exile',o:[0,16]},
  {id:'ret',cls:'ret',k:'Exiles return to Jerusalem, from 538 BCE',p:[[C.bab,C.jer,-.24]],t:'from 538 BCE: the return',o:[0,18]}];
 const mid=(a,b,bend)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const dx=x2-x1,dy=y2-y1;const cx=(x1+x2)/2-dy*bend,cy=(y1+y2)/2+dx*bend;return [.25*x1+.5*cx+.25*x2,.25*y1+.5*cy+.25*y2]};
@@ -241,7 +243,7 @@ $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.la
  `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
  M.map(m=>m.p.map(q=>curve(q[0],q[1],q[2],m.cls,m.id)).join('')+(([x,y])=>`<text class="mvl" data-m="${m.id}" x="${x+m.o[0]}" y="${y+m.o[1]}" text-anchor="middle">${m.t}</text>`)(mid(...m.p[0]))).join('')+
  city('jer','Jerusalem',-8,16,'end')+city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,-6)+city('goz','Gozan',-8,4,'end')+city('ham','Hamath',8,4)+
- `<g class="stay"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g>`);
+ `<text class="mvl note" data-m="set" x="${W-12}" y="${H-14}" text-anchor="end">From Babylon, Cuthah and Hamath (2 Kgs 17:24). Avva and Sepharvaim cannot be placed with confidence.</text>`+`<g class="stay"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g>`);
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false">${sw(m)}${m.k}</button>`).join('');
 const mp=$('#map');
