@@ -1,4 +1,4 @@
-# Home Alone: Left Behind by the Diaspora
+# Home Alone
 
 Interactive website for the essay *The People Who Stayed: Samaritan DNA and the Babylonian Torah*.
 

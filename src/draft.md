@@ -1,4 +1,4 @@
-# Home Alone: Left Behind by the Diaspora
+# Home Alone
 
 Samaritan DNA and the Babylonian Torah
 
