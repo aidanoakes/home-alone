@@ -39,11 +39,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map .stay circle.r{fill:none;stroke:#ff9a9e;stroke-width:2}.map .stay circle.d{fill:#ff9a9e}.map .stay text{fill:#ffd1d3;font:600 13px Literata,serif}
 .map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
 .map .mv.dep{stroke:#fff}.map .mv.set{stroke:#ffd27a;stroke-dasharray:7 6}.map .mv.exi{stroke:#9fe3dc}.map .mv.ret{stroke:#9fe3dc;stroke-dasharray:2 6}
-.map.f .mv:not(.on),.map.f .mvl:not(.on){opacity:.15}
+.map .mv:not(.on),.map .mvl:not(.on){display:none}
 .mvl{fill:#fff;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
 .mkeys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .mkeys button{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
-.mkeys button[aria-pressed=true]{background:#fff;color:var(--lapis)}
+.mkeys button[aria-pressed=true]{background:rgba(255,255,255,.2);border:2px solid #fff;font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:#c9d7f3;font-size:13px;margin:8px 0 0}
 @media(max-width:600px){.map .city text,.map .stay text{font-size:19px}.map .mvl,.map .rl{display:none}}
@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <figure class="map" id="map">
 <svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
 <div class="mkeys" id="mkeys"></div>
-<figcaption>Exile and those who stayed. Coastlines and rivers from Natural Earth; routes are drawn as simple curves, not real roads. Select a movement to pick it out.</figcaption>
+<figcaption>Exile and those who stayed. Coastlines and rivers from Natural Earth; routes are drawn as simple curves, not real roads. Select a movement to see it on the map.</figcaption>
 </figure>
 </div>
 <nav class="tl" aria-label="Timeline">
@@ -245,7 +245,8 @@ $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.la
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false">${sw(m)}${m.k}</button>`).join('');
 const mp=$('#map');
-$$('#mkeys button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));mp.classList.toggle('f',on);$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',on&&e.dataset.m===b.dataset.m))}));
+const pick=id=>{$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id))};
+$$('#mkeys button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
 }
 
 // citations link to the bibliography; a button returns to the reading spot
