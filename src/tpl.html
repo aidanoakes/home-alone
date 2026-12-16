@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--chip:light-dark(#e8eef9,#1f2a40)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--ps:light-dark(#b3262e,#e5676b);--chip:light-dark(#e8eef9,#1f2a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
@@ -150,16 +150,16 @@ article p{margin:0 0 1.05em}
 .sis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;margin:0 0 6px}
 .sister svg{display:block;width:100%;max-width:180px;margin:0 auto 6px}
 .sheet{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
-.sister.j .rod{fill:var(--pj)}.sister.s .rod{fill:var(--teal)}
+.sister.j .rod{fill:var(--pj)}.sister.s .rod{fill:var(--ps)}
 .nm{font-size:34px;fill:var(--ink)}.nm.sm{font-size:26px}
 .sister h4{font:700 17px/1.2 Spectral,serif;margin:0}.sister p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .traits{margin:10px 0 14px}
 .tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;padding:10px 8px;border-top:1px solid var(--line);border-radius:8px;transition:background .2s,opacity .2s}
 .tr .lab{grid-column:1/-1;margin:0;font-weight:600;font-size:14px;color:var(--mute);text-align:center}
-.tr .both{grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;background:linear-gradient(270deg,color-mix(in srgb,var(--pj) 16%,transparent),color-mix(in srgb,var(--teal) 16%,transparent))}
+.tr .both{grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;background:linear-gradient(270deg,color-mix(in srgb,var(--pj) 16%,transparent),color-mix(in srgb,var(--ps) 16%,transparent))}
 .tr .v{text-align:center;padding:8px;border-radius:8px;border:1.5px solid}
 .tr .v.j{border-color:var(--pj)}
-.sister.j,.tr .v.j{order:2}.tr .v.s{border-color:var(--teal)}
+.sister.j,.tr .v.j{order:2}.tr .v.s{border-color:var(--ps)}
 .tr:hover{background:var(--chip)}
 .traits.hl .tr:not(.pick){opacity:.35}.traits.hl .tr.pick{background:var(--chip)}
 table{border-collapse:collapse;width:100%;font-size:15px}
