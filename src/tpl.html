@@ -136,6 +136,21 @@ article p{margin:0 0 1.05em}
 .pie li.on{background:var(--chip)}
 .pie li .sw{margin:0;flex:none}.pie li b{margin-left:auto}
 .pie li.none{color:var(--mute)}
+.fem{font-size:15px;color:var(--mute);margin:-6px 0 14px}.fem .hb{font-size:18px;color:var(--ink)}
+.sis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;margin:0 0 6px}
+.sister svg{display:block;width:100%;max-width:180px;margin:0 auto 6px}
+.sheet{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.sister.j .rod{fill:var(--pj)}.sister.s .rod{fill:var(--teal)}
+.nm{font-size:34px;fill:var(--ink)}
+.sister h4{font:700 17px/1.2 Spectral,serif;margin:0}.sister p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.traits{margin:10px 0 14px}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;padding:10px 8px;border-top:1px solid var(--line);border-radius:8px;transition:background .2s,opacity .2s}
+.tr .lab{grid-column:1/-1;margin:0;font-weight:600;font-size:14px;color:var(--mute);text-align:center}
+.tr .both{grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--pj) 16%,transparent),color-mix(in srgb,var(--teal) 16%,transparent))}
+.tr .v{text-align:center;padding:8px;border-radius:8px;border:1.5px solid}
+.tr .v.j{border-color:var(--pj)}.tr .v.s{border-color:var(--teal)}
+.tr:hover{background:var(--chip)}
+.traits.hl .tr:not(.pick){opacity:.35}.traits.hl .tr.pick{background:var(--chip)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:Spectral,serif;font-size:16px}
@@ -252,9 +267,9 @@ $$('#pies .pie').forEach(pie=>{const g=P[pie.dataset.g];const ct=$('.ct',pie),cs
  const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
  $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(lock));e.addEventListener('click',()=>{lock=lock===e.dataset.i?null:e.dataset.i;show(lock)});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
 
-// Torah table
-const tb=$('#torah table');
-$$('#torah .seg button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#torah .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));tb.classList.toggle('hl',on);$$('tbody tr',tb).forEach(r=>r.classList.toggle('pick',on&&r.classList.contains(b.dataset.h)))}));
+// Torah sisters
+const trs=$('#torah .traits');
+$$('#torah .seg button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#torah .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));trs.classList.toggle('hl',on);$$('.tr',trs).forEach(r=>r.classList.toggle('pick',on&&r.classList.contains(b.dataset.h)))}));
 
 // scripts
 const fig=$('#script');let locked=null;
