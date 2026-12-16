@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #mapsvg{overflow:hidden;border-radius:12px;background:#17407f}.map .land{fill:#2a5cab;stroke:rgba(255,255,255,.55);stroke-width:1;stroke-linejoin:round}.map .lake{fill:#17407f;stroke:rgba(255,255,255,.4);stroke-width:.8}
 .map .riv{fill:none;stroke:#8fc2ff;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
 .map .city circle{fill:#fff}.map .city text,.map .lbl{fill:#fff;font:13px Literata,serif}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
-.map .stay circle.r{fill:none;stroke:#ff9a9e;stroke-width:2}.map .stay circle.d{fill:#ff9a9e}.map .stay text{fill:#ffd1d3;font:600 13px Literata,serif}
+.map .stay{transition:opacity .2s}.map .stay.off{opacity:.45}.map .stay.off circle.r{display:none}.map .stay.off circle.d{fill:#fff;r:3.5}.map .stay.off text{fill:#fff;font-weight:400}.map .stay circle.r{fill:none;stroke:#ff9a9e;stroke-width:2}.map .stay circle.d{fill:#ff9a9e}.map .stay text{fill:#ffd1d3;font:600 13px Literata,serif}
 .map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
 .map .mv{stroke:#ffd27a}
 .map .mv:not(.on),.map .mvl:not(.on){display:none}
@@ -389,12 +389,13 @@ const [sx,sy]=pt(C.sam);
 $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.land}"/><path class="lake" d="${GEO.lakes}"/><path class="riv" d="${GEO.rivers}"/>`+
  `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
  M.map(m=>m.r.map((rt,i)=>`<path class="mv ${m.cls}" data-m="${m.id}" d="${smooth(rt)}" marker-mid="url(#am-${m.cls})" ${i===0||m.id==='dep'?`marker-end="url(#ah-${m.cls})"`:''}/>`).join('')).join('')+
- city('jer','Jerusalem',-8,16,'end')+city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+
- `<g class="stay"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g>`);
+ city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+
+ (()=>{const [jx,jy]=pt(C.jer);return `<g class="stay" data-c="sam"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g><g class="stay" data-c="jer"><circle class="r" cx="${jx}" cy="${jy}" r="11"/><circle class="d" cx="${jx}" cy="${jy}" r="4.5"/><text x="${jx-16}" y="${jy+18}" text-anchor="end">Jerusalem</text></g>`})());
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b>${m.d}</b></button>`).join('');
 const mp=$('#map');
-const pick=id=>{$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id))};
+const rel={dep:'sam',set:'sam',exi:'jer',ret:'jer'};
+const pick=id=>{$$('#mapsvg .stay').forEach(g=>g.classList.toggle('off',g.dataset.c!==rel[id]));$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id))};
 $$('#mkeys button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
 }
 
