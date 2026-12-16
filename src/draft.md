@@ -1,4 +1,4 @@
-# The People Who Stayed
+# Home Alone: Left Behind by the Diaspora
 
 Samaritan DNA and the Babylonian Torah
 
