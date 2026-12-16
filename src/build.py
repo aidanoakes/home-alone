@@ -10,7 +10,7 @@ BIB = [
  ('frame','a','Frame, G. (ed. and trans.) (2021) *The Royal Inscriptions of Sargon II, King of Assyria (721–705 BC)*. RINAP 2. University Park, PA: Eisenbrauns.','https://oracc.museum.upenn.edu/rinap/downloads/Frame_RINAP_2.pdf'),
  ('george','a','George, A.R. (ed. and trans.) (2003) *The Babylonian Gilgamesh Epic: Introduction, Critical Edition and Cuneiform Texts*. Oxford: Oxford University Press.',None),
  ('jps','a','Jewish Publication Society (1985) *Tanakh: A New Translation of the Holy Scriptures According to the Traditional Hebrew Text*. Philadelphia, PA: Jewish Publication Society.','https://www.sefaria.org/II_Kings.17'),
- ('josephus','a','Josephus (1937–1943) *Jewish Antiquities, Books 9–11 and 12–14*. Translated by R. Marcus. Loeb Classical Library. Cambridge, MA: Harvard University Press.',None),
+ ('josephus','a','Josephus (1937–1943) *Jewish Antiquities, Books 9–11 and 12–14*. Translated by R. Marcus. Loeb Classical Library. Cambridge, MA: Harvard University Press.','https://archive.org/details/in.ernet.dli.2015.185384/'),
  ('parpola','a','Parpola, S. and Watanabe, K. (eds. and trans.) (1988) *Neo-Assyrian Treaties and Loyalty Oaths*. State Archives of Assyria 2. Helsinki: Helsinki University Press.',None),
  ('skehan','a','Skehan, P.W., Ulrich, E. and Sanderson, J.E. (eds.) (1992) *Qumran Cave 4.IV: Palaeo-Hebrew and Greek Biblical Manuscripts*. Discoveries in the Judaean Desert 9. Oxford: Clarendon Press.',None),
  ('steinsaltz','a','Steinsaltz, A. (trans. and commentary) (2012–2019) *Koren Talmud Bavli, tractates Kiddushin and Sanhedrin*. Jerusalem: Koren Publishers.','https://www.sefaria.org/Sanhedrin.21b'),
