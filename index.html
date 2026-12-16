@@ -390,7 +390,7 @@ $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.la
  `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
  M.map(m=>m.r.map((rt,i)=>`<path class="mv ${m.cls}" data-m="${m.id}" d="${smooth(rt)}" data-r0="${m.r0||9}"/>`).join('')).join('')+
  (()=>{const [x1,y1]=pt(C.bab),[x2,y2]=pt(C.cut),[x,y]=pt(P.bc);const r=9,len=Math.hypot(x2-x1,y2-y1)+2*r,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<rect class="pair" data-m="set" x="${(x-len/2).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${len.toFixed(1)}" height="${2*r}" rx="${r}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`})()+'<g id="arrows"></g>'+city('bab','Babylon',12,18)+city('cut','Cuthah',12,-8)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+city('car','Carchemish',0,-10,'middle')+
- city('sam','Samaria',-14,4,'end')+city('jer','Jerusalem',-14,18,'end'));
+ city('sam','Samaria',-14,4,'end')+city('jer','Jerusalem',14,5,'start'));
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b>${m.d}</b></button>`).join('');
 const mp=$('#map');
