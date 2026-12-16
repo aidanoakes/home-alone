@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The People Who Stayed</title>
+<meta name="claude:search" content="An interactive essay on Samaritan origins, testing with DNA whether the Samaritans descend from Assyrian settlers and testing with ancient texts whether the Torah was born in the Babylonian exile. Readers move along a timeline, open each citation to see its full reference, and explore figures on genetic distance, lineages and the Hebrew, Samaritan and square scripts. Styled like a long-form magazine feature in lapis blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--chip:light-dark(#e8eef9,#1f2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.05;margin:0}
+a{color:var(--lapis2)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--lapis2)}.sw.m{background:var(--teal)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--lapis);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);pointer-events:none}
+.hi{max-width:1160px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
+.hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:36px 0 0}
+.claim{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 20px}
+.claim h3{font-size:22px;font-weight:700;margin:4px 0 8px}
+.claim .t{font-size:14px;color:#c9d7f3;margin:0}
+.claim p{margin:0 0 10px;font-size:16px}
+.claim button{background:#fff;color:var(--lapis);border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px}
+.claim .v{display:none;margin:12px 0 0;padding:12px 14px;background:rgba(0,0,0,.18);border-radius:10px;font-size:16px}
+.claim.open .v{display:block}.claim .v a{color:#fff}
+.tl{margin:40px 0 0}
+.tl .t{font-size:14px;color:#c9d7f3;margin:0 0 10px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.4)}
+.track a{color:#fff;text-decoration:none;position:relative;padding:28px 8px 4px 0;display:block;min-height:44px}
+.track a::before{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--lapis);border:3px solid #fff;transition:transform .15s}
+.track a:hover::before,.track a:focus-visible::before{transform:scale(1.25);background:#fff}
+.track b{display:block;font:700 17px/1.2 Spectral,serif}
+.track span{font-size:14px;line-height:1.35;color:#dbe6fb;display:block}
+.track a.gap::after{content:"";position:absolute;top:6px;left:28px;right:12px;border-top:3px dashed transparent}
+@media(max-width:760px){.track{grid-template-columns:1fr;gap:0}.track::before{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.track a{padding:2px 0 16px 32px}}
+</style>
+<header class="hero">
+<div class="hi">
+<h1>The People Who Stayed</h1>
+<p class="sub">Samaritan DNA and the Babylonian Torah</p>
+<div class="claims">
+<div class="claim" id="cl1">
+<p class="t">Claim one · tested with DNA</p>
+<h3>The Samaritans descend from foreign settlers</h3>
+<p>Assyria moved foreigners into Samaria after about 722 BCE. Are they the Samaritans’ ancestors?</p>
+<button aria-expanded="false" aria-controls="v1">Show the verdict</button>
+<div class="v" id="v1"><b>Not supported.</b> In the male line Samaritans are close to Jews, and wholesale replacement is very unlikely. <a href="#s6">See sections 4–6</a></div>
+</div>
+<div class="claim" id="cl2">
+<p class="t">Claim two · tested with texts</p>
+<h3>The Torah was born in Babylon</h3>
+<p>Was it written by Judah’s exiles after 586 BCE, as an answer to their captors?</p>
+<button aria-expanded="false" aria-controls="v2">Show the verdict</button>
+<div class="v" id="v2"><b>Only partly right.</b> Exiles edited it, but the exodus was probably told in the north before Judah fell. <a href="#s11">See the conclusion</a></div>
+</div>
+</div>
+<nav class="tl" aria-label="Timeline">
+<p class="t">Timeline · select a date to go to its section</p>
+<div class="track">
+<a href="#s9"><b>8th c. BCE</b><span>Hosea recalls the exodus</span></a>
+<a href="#s2"><b>c.722 BCE</b><span>Assyria conquers Samaria</span></a>
+<a href="#s8"><b>672 BCE</b><span>Esarhaddon’s loyalty oath</span></a>
+<a href="#s1"><b>586 BCE</b><span>Judah exiled to Babylon</span></a>
+<a href="#s10"><b>Second Temple period</b><span>Jews adopt Aramaic letters</span></a>
+<a href="#s4"><b>2004, 2013</b><span>Main Samaritan DNA studies</span></a>
+</div>
+</nav>
+</div>
+</header>
+
+<style>
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .scroll{display:flex;gap:4px;max-width:1160px;margin:0 auto;padding:8px 16px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--mute);font:500 14px/1.2 Literata,serif;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav a b{color:var(--lapis2);font-family:Spectral,serif}
+.nav a:hover{background:var(--chip);color:var(--ink)}
+.nav a.on{background:var(--lapis);color:#fff}.nav a.on b{color:#fff}
+</style>
+<nav class="nav" aria-label="Sections"><div class="scroll" id="navs"><a href="#s1" data-s="1"><b>1</b> Two claims to test</a><a href="#s2" data-s="2"><b>2</b> The settler story</a><a href="#s3" data-s="3"><b>3</b> Whose line counts: father or mother?</a><a href="#s4" data-s="4"><b>4</b> The fathers</a><a href="#s5" data-s="5"><b>5</b> The mothers and the whole genome</a><a href="#s6" data-s="6"><b>6</b> Is there a settler in the family?</a><a href="#s7" data-s="7"><b>7</b> One Torah, two peoples</a><a href="#s8" data-s="8"><b>8</b> Does Babylonian imagery mean Babylon?</a><a href="#s9" data-s="9"><b>9</b> Whose story is the exodus?</a><a href="#s10" data-s="10"><b>10</b> What Babylon did change</a><a href="#s11" data-s="11"><b>11</b> Conclusion</a><a href="#sources" data-s="12"><b>·</b> Bibliography</a></div></nav>
+
+<style>
+main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+article{width:100%;max-width:700px}
+section{padding:32px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:var(--acc);font-size:.8em;flex:none}
+article p{margin:0 0 1.05em}
+.c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:underline dotted 1.5px;text-underline-offset:3px;font-size:inherit;line-height:inherit;border-radius:3px}
+.c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
+#s11{background:var(--chip);border-radius:16px;padding:28px 26px 12px;margin:28px 0 0;border:0}
+.fig{margin:26px 0 30px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;font:15px/1.5 Literata,serif}
+.fig figcaption{font-family:Spectral,serif;font-size:19px;line-height:1.25;margin:0 0 14px}
+.fig .note{color:var(--mute);font-size:14px;margin:14px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
+.row .g{font-weight:600}
+.bar{height:20px;border-radius:4px;display:flex;align-items:center;font-size:13px;color:#fff;padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
+.bar.y{background:var(--lapis2)}.bar.m{background:var(--teal)}
+.bar.tiny{color:var(--ink);background:none;padding:0}
+.bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:4px;margin-right:6px;background:var(--c)}
+#fstrows{display:flex;flex-direction:column}
+.dotrow{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.dotrow i{width:30px;height:30px;border-radius:50%;transition:opacity .2s,transform .2s}
+.dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
+.dkey{display:flex;flex-wrap:wrap;gap:8px}
+.dkey button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.dkey button[aria-pressed=true]{border-color:var(--ink)}
+.hr{margin:0 0 14px}.hr .lab{font-weight:600;margin:0 0 6px}
+.stack{display:flex;height:36px;border-radius:6px;overflow:hidden}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.stack .j{background:var(--lapis2)}.stack .r{background:var(--acc)}.stack .o{background:var(--line);color:var(--ink)}
+.zero{font-size:14px;color:var(--acc);margin:4px 0 0;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Spectral,serif;font-size:16px}
+td:first-child{font-weight:600}
+tr{transition:background .2s,opacity .2s}
+table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:.4}
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.sc .w{font-size:clamp(30px,6vw,46px);line-height:1.5;padding:8px 0;border-radius:10px;background:var(--bg)}
+.w span{display:inline-block;padding:0 2px;border-radius:6px;transition:background .15s,color .15s}
+.w span.on{background:var(--acc);color:#fff}
+.ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Frank Ruhl Libre",serif}
+.sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:15px}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.letters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.letters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:520px){.scripts{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
+</style>
+<main>
+<article id="essay">
+<section id="s1"><h2><span class="n">1</span>Two claims to test</h2>
+<p>The Samaritans are a small community who worship on Mount Gerizim and keep their own version of the Torah. They say they descend from the Israelites of the northern kingdom. An old rival account says they descend from foreigners, whom Assyria moved into the region after conquering that kingdom in about 722 BCE.</p>
+<p>A second claim concerns the Torah itself. In 586 BCE Babylon destroyed Jerusalem and took many of Judah’s people into exile. Smith-Christopher reads Genesis as a form of resistance to empire, shaped during the exile or later (<a class="c" href="#b-smith" role="button" data-k="smith">Smith-Christopher, 2023, pp.13–14</a>). Sparks argues that the Torah’s priestly writers deliberately imitated Mesopotamian texts (<a class="c" href="#b-sparks" role="button" data-k="sparks">Sparks, 2007, p.625</a>). On the strongest version of this view, the Torah was born in Babylon.</p>
+<p>The two claims are connected. If the Samaritans descend from foreign settlers, they probably borrowed Judah’s scripture, and it tells us little about where its stories began. If they descend from northern Israelites, their ancestors may have known some of those stories before Judah went into exile. This essay uses DNA to test the first claim and ancient texts to test the second. It argues that foreign settlers did not replace the Israelites of Samaria, and that the exodus story was probably told in the north before Babylon.</p>
+</section>
+<section id="s2"><h2><span class="n">2</span>The settler story</h2>
+<p>The foreign account begins with 2 Kings 17. Assyria deports the Israelites and replaces them with people from Babylon, Cuthah, Avva, Hamath and Sepharvaim (<a class="c" href="#b-jps" role="button" data-k="jps">2 Kgs 17:5–6, 24</a>). When lions attack the newcomers, an Israelite priest is sent back to teach them to worship the God of the land, but they go on serving their own gods as well (<a class="c" href="#b-jps" role="button" data-k="jps">2 Kgs 17:25–33</a>). Jewish tradition came to see these settlers as the ancestors of the Samaritans (<a class="c" href="#b-knoppers" role="button" data-k="knoppers">Knoppers, 2013, p.3</a>). Josephus and the rabbis call them Cuthaeans, after Cuthah in Babylonia (<a class="c" href="#b-josephus" role="button" data-k="josephus">Ant. 9.288–291</a>; <a class="c" href="#b-steinsaltz" role="button" data-k="steinsaltz">b. Sanh. 21b</a>). The claim, then, is that the Samaritans descend from people the Assyrians brought in, many of them Babylonian.</p>
+<p>The Samaritans reply that they descend from the Israelite tribes of Ephraim and Manasseh (<a class="c" href="#b-kartveit" role="button" data-k="kartveit">Kartveit, 2019, pp.2–3</a>). The written evidence gives them some support. Chronicles mentions survivors in the north (<a class="c" href="#b-jps" role="button" data-k="jps">2 Chr 30:6</a>; <a class="c" href="#b-jps" role="button" data-k="jps">34:9</a>). Sargon II claimed to have deported 27,290 people, but also to have governed those who remained (<a class="c" href="#b-frame" role="button" data-k="frame">Sargon II 7, lines 23–25</a>). Knoppers concludes that most Israelites stayed (<a class="c" href="#b-knoppers" role="button" data-k="knoppers">Knoppers, 2013, pp.38–39</a>), and centuries later many people in Samaria still had names honouring Yhwh (<a class="c" href="#b-dusek" role="button" data-k="dusek">Dušek, 2020, p.3</a>).</p>
+</section>
+<section id="s3"><h2><span class="n">3</span>Whose line counts: father or mother?</h2>
+<p>DNA can test the settler story, but the results depend on who was allowed to join the community. From the second century CE, rabbinic law ruled that the child of a Jew and a gentile follows the mother (<a class="c" href="#b-cohen" role="button" data-k="cohen">Cohen, 1985, p.19</a>; <a class="c" href="#b-danby" role="button" data-k="danby">m. Qidd. 3:12</a>). The Samaritans followed the father. They accepted the children of men who married outsiders, but expelled women who married out (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.248</a>).</p>
+<p>If that rule was kept, the male line should have stayed closed while new mothers could still enter. The male line is therefore the best place to look for the community’s founders, and the female line is where later outsiders are most likely to appear.</p>
+</section>
+<section id="s4"><h2><span class="n">4</span>The fathers</h2>
+<p>Y-chromosome DNA passes from father to son almost unchanged, so men who share the same small mutations share an ancestor in the male line. Shen et al. tested twelve men from the four surviving Samaritan families. Ten belonged to haplogroup J, a group of related male lines common across the Middle East (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.251</a>). That proves little by itself, because J is also common among modern people from northern Iraq (<a class="c" href="#b-dogan" role="button" data-k="dogan">Dogan et al., 2017, Discussion</a>). Comparing whole populations says more.</p>
+<figure class="fig" id="fst">
+<figcaption><b>Table 1. Genetic distance between Samaritans and other groups</b></figcaption>
+<div class="seg" role="group" aria-label="Sort by">
+<span>Sort by closeness in</span>
+<button data-sort="y" aria-pressed="true">Male line</button><button data-sort="m" aria-pressed="false">Female line</button>
+</div>
+<div class="key"><i class="sw y"></i>Male line (Y-DNA) <i class="sw m"></i>Female line (mtDNA)</div>
+<div id="fstrows"></div>
+<p class="note">The measure is Fst: zero means no difference, and smaller numbers mean closer populations. Shorter bars mean closer groups. Source: Shen et al., 2004, pp.252–253.</p>
+</figure>
+
+<p>In the male line, Samaritans are far closer to Jews than to Palestinians. A second study found their closest match among the Cohanim, men of the Jewish priestly line (<a class="c" href="#b-oefner" role="button" data-k="oefner">Oefner et al., 2013, p.837</a>). The match comes from three Samaritan families, and the Samaritans’ own priestly family is the exception (<a class="c" href="#b-oefner" role="button" data-k="oefner">Oefner et al., 2013, p.845</a>).</p>
+<p>This is the strongest evidence against the settler story. If the Samaritans descended from settlers brought in by Assyria, there would be no reason to expect this likeness to Jews (<a class="c" href="#b-oefner" role="button" data-k="oefner">Oefner et al., 2013, p.828</a>). Later marriages could explain some of it: Josephus describes a Jerusalem priest who married into Samaria’s ruling family (<a class="c" href="#b-josephus" role="button" data-k="josephus">Ant. 11.302–347</a>). One such marriage would not easily explain a likeness shared by three of the four families. Oefner et al. conclude that the results support an ancient link between Samaritans and Israelites (<a class="c" href="#b-oefner" role="button" data-k="oefner">2013, p.845</a>).</p>
+</section>
+<section id="s5"><h2><span class="n">5</span>The mothers and the whole genome</h2>
+<p>Mitochondrial DNA, which passes from mothers to their children, is less clear. Fourteen of the sixteen Samaritans tested carried one of only two maternal types, from haplogroups T2 and U7 (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.254</a>). In this line, Samaritans are about as close to Palestinians as to Jews, and closest of all to Iraqi Jews (Table 1).</p>
+<figure class="fig" id="dots">
+<figcaption><b>Figure 1. Maternal lineages of the sixteen Samaritans tested</b></figcaption>
+<div class="dotrow" id="dotrow"></div>
+<div class="dkey">
+<button data-g="T2"><i class="sw t2"></i>T2: nine people</button>
+<button data-g="U7"><i class="sw u7"></i>U7: five</button>
+<button data-g="O"><i class="sw ot"></i>Other: two</button>
+</div>
+<p class="note">Each dot is one person. Select a lineage to pick it out. Source: Shen et al., 2004, pp.254–255.</p>
+</figure>
+
+<p>Foreign women could therefore have joined the community. Shen et al. suggest exactly this: Israelite men of priestly descent stayed in Samaria and married women whom the Assyrians had brought from elsewhere (<a class="c" href="#b-shen" role="button" data-k="shen">2004, p.257</a>). Their suggestion is speculative, but it matters, because it accepts some settlers among the ancestors while keeping the male line Israelite. The DNA cannot confirm who these women were. U7, the likeliest eastern lineage, began to spread from the Near East many thousands of years before the Assyrians (<a class="c" href="#b-sahakyan" role="button" data-k="sahakyan">Sahakyan et al., 2017, p.1</a>).</p>
+<p>The small number of lineages also calls for caution. A people said to have numbered more than a million in late Roman times had shrunk to 146 by 1917 (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.248</a>). Geneticists call such a collapse a bottleneck. Other lineages, Israelite or foreign, may have disappeared in it.</p>
+<p>Studies of the whole genome place the Samaritans among the peoples of the Levant. One finds them overlapping with Jews and Druze (<a class="c" href="#b-behar" role="button" data-k="behar">Behar et al., 2010, p.238</a>), another nearest to Bedouins and Palestinians (<a class="c" href="#b-oefner" role="button" data-k="oefner">Oefner et al., 2013, p.837</a>).</p>
+</section>
+<section id="s6"><h2><span class="n">6</span>Is there a settler in the family?</h2>
+<p>A more direct test would compare Samaritans with the settlers themselves, but no such DNA has been studied here. The nearest substitute is a modern community with deep roots in Mesopotamia. Dogan et al. tested 86 men from northern Iraq whom they call Syriacs, a people also known as Assyrians. About 41 per cent were assigned to haplogroup R (<a class="c" href="#b-dogan" role="button" data-k="dogan">Dogan et al., 2017, Discussion</a>). None of the twelve Samaritans carried it (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.251</a>).</p>
+<figure class="fig" id="hapR">
+<figcaption><b>Figure 2. No Samaritan man tested carried haplogroup R, the largest group among men from northern Iraq</b></figcaption>
+<div id="hrows"></div>
+<div class="key"><i class="sw y"></i>Haplogroup J <i class="sw r"></i>Haplogroup R <i class="sw ot"></i>All others</div>
+<p class="note">‘All others’ is the remainder. With only twelve men, each Samaritan counts for about 8 per cent. Sources: Shen et al., 2004, p.251; Dogan et al., 2017, Discussion.</p>
+</figure>
+
+<p>This fits the argument, but it is weak evidence. The twelve Samaritans come from only four families, so they are not twelve independent samples. Modern people from northern Iraq may differ from ancient Babylonians, and some of their R lineages may have arrived later (<a class="c" href="#b-lashgary" role="button" data-k="lashgary">Lashgary et al., 2011, p.364</a>). Hamath, one of the settlers’ homes, was in Syria, so settlers from there might look Levantine anyway.</p>
+<p>Taken together, the genetic evidence makes it very unlikely that foreigners replaced the people of Samaria. It fits a community descended largely from Israelites in the male line, with room for some foreign mothers. It cannot prove that every family is Israelite. Only ancient DNA from Iron Age Samaria could settle that.</p>
+</section>
+<section id="s7"><h2><span class="n">7</span>One Torah, two peoples</h2>
+<p>DNA can show who the Samaritans descend from. It cannot show when their Torah was written, so the second claim has to be tested with texts.</p>
+<p>The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish version, in about 6,000 places, but only about forty are major (<a class="c" href="#b-hjelm20" role="button" data-k="hjelm20">Hjelm, 2020, p.1</a>). The most important concern the place of worship.</p>
+<figure class="fig" id="torah">
+<figcaption><b>Table 2. The two Torahs compared</b></figcaption>
+<div class="scroll"><table>
+<thead><tr><th>Feature</th><th>Jewish (Masoretic)</th><th>Samaritan</th></tr></thead>
+<tbody>
+<tr class="diff"><td>Altar in Deuteronomy 27:4</td><td>Mount Ebal</td><td>Mount Gerizim</td></tr>
+<tr class="diff"><td>Ten Commandments</td><td>No command about Gerizim</td><td>Adds a command to build an altar there</td></tr>
+<tr class="diff"><td>Script</td><td>Square letters, from Aramaic</td><td>Samaritan letters, from Old Hebrew</td></tr>
+<tr class="same"><td>Flood, Babel and exodus</td><td>Present</td><td>Present</td></tr>
+</tbody></table></div>
+<div class="seg" role="group" aria-label="Highlight">
+<span>Highlight</span>
+<button data-h="diff" aria-pressed="false">Differences</button><button data-h="same" aria-pressed="false">What they share</button>
+</div>
+<p class="note">Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.</p>
+</figure>
+
+<p>Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (<a class="c" href="#b-skehan" role="button" data-k="skehan">4Q22, pp.53–130</a>), and Kartveit sees it as an ancestor of the Samaritan text (<a class="c" href="#b-kartveit" role="button" data-k="kartveit">Kartveit, 2019, p.7</a>). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (<a class="c" href="#b-hjelm15" role="button" data-k="hjelm15">Hjelm, 2015, pp.231–232, 239</a>).</p>
+<p>There is a fair objection. Returning exiles might have brought the finished Torah to Jerusalem, and the Samaritans might have received it there. Sharing a book does not prove that its stories began in the north. The stories themselves must be shown to be older than the exile.</p>
+</section>
+<section id="s8"><h2><span class="n">8</span>Does Babylonian imagery mean Babylon?</h2>
+<p>The best argument for Babylon is the imagery. In the Babylonian poem Enuma Elish, the god Marduk makes the world from the body of a defeated sea goddess, while in Genesis 1 God simply speaks. In the Epic of Gilgamesh, the survivor of a great flood releases birds to look for dry land (<a class="c" href="#b-george" role="button" data-k="george">Gilg. XI 147–156</a>), as Noah does (<a class="c" href="#b-jps" role="button" data-k="jps">Gen 8:6–12</a>). The Tower of Babel mocks Babylon by name (<a class="c" href="#b-jps" role="button" data-k="jps">Gen 11:1–9</a>). Exiles living in Babylon had every reason to write such things.</p>
+<p>Israelite writers could also have met these stories at home. A fragment of Gilgamesh found at Megiddo, in northern Israel, dates from the Late Bronze Age, centuries before the exile. Analysis of its clay suggests that it was made in the south of the country (<a class="c" href="#b-goren" role="button" data-k="goren">Goren et al., 2009, p.763</a>).</p>
+<p>Writing back to an empire may also be older than the exile. In 672 BCE the Assyrian king Esarhaddon made his subjects swear not to change or alter his word (<a class="c" href="#b-parpola" role="button" data-k="parpola">SAA 2 6, lines 57–58</a>). Levinson argues that Deuteronomy 13:1 took over this formula and gave the loyalty to Yhwh’s word instead (<a class="c" href="#b-levinson" role="button" data-k="levinson">Levinson, 2010, p.337</a>). Crouch finds the parallels too imprecise to prove it (<a class="c" href="#b-crouch" role="button" data-k="crouch">Crouch, 2014, pp.12–13</a>). Babylonian or Assyrian echoes therefore show contact with Mesopotamia, but they do not by themselves place the writer in Babylon.</p>
+</section>
+<section id="s9"><h2><span class="n">9</span>Whose story is the exodus?</h2>
+<p>The exodus certainly mattered to the exiles. Isaiah calls on them to leave Babylon and then recalls water flowing from the rock in the desert (<a class="c" href="#b-jps" role="button" data-k="jps">Isa 48:20–21</a>). A story about slaves led out of a foreign empire had become a promise about their own future.</p>
+<p>It was probably not invented for them, because the Bible links it with the north before the exile. When Jeroboam founded the shrines of Bethel and Dan, he is said to have presented their golden calves as the gods who brought Israel out of Egypt (<a class="c" href="#b-jps" role="button" data-k="jps">1 Kgs 12:28–29</a>). Hosea, a northern prophet of the eighth century BCE, says that God called Israel out of Egypt and brought it up through a prophet (<a class="c" href="#b-jps" role="button" data-k="jps">Hos 11:1</a>; <a class="c" href="#b-jps" role="button" data-k="jps">12:14</a>). Amos, who preached in the north, also uses the exodus, and turns it against his hearers (<a class="c" href="#b-jps" role="button" data-k="jps">Amos 9:7</a>; <a class="c" href="#b-snyman" role="button" data-k="snyman">Snyman, 2021, p.1</a>).</p>
+<p>These books were edited later, so they need care. Even so, Römer thinks it very plausible that the exodus tradition came from the northern kingdom (<a class="c" href="#b-romer" role="button" data-k="romer">Römer, 2017, p.374</a>).</p>
+<p>This is where the DNA matters. If the Samaritans descend largely from northern Israelites, the exodus may have been their ancestors’ story before it comforted the exiles of Judah.</p>
+</section>
+<section id="s10"><h2><span class="n">10</span>What Babylon did change</h2>
+<p>Babylon still mattered. Schmid spreads the writing of the Torah across the ninth to fourth centuries BCE (<a class="c" href="#b-schmid" role="button" data-k="schmid">Schmid, 2021, p.40</a>), which leaves plenty of room for exiles to edit, arrange and reinterpret it. Genesis 1 is often credited to priestly writers of the exile or later, so it may be among the newest parts.</p>
+<p>One change can still be seen on the page. During the Second Temple period, Jews gradually adopted the Aramaic letters used by the empires, while the Samaritans kept a script descended from Old Hebrew (<a class="c" href="#b-florentin" role="button" data-k="florentin">Florentin and Tal, 2025, p.40</a>). The Talmud says that the Torah was given again in ‘Assyrian’ script in the time of Ezra, who came up from Babylon, and that the old script was left to the Cuthaeans (<a class="c" href="#b-steinsaltz" role="button" data-k="steinsaltz">b. Sanh. 21b</a>). The rabbis themselves linked their letters with the return from exile.</p>
+<figure class="fig" id="script">
+<figcaption><b>Figure 3. The name ‘Israel’ in three scripts</b></figcaption>
+<div class="scripts">
+<div class="sc"><div class="w ph" dir="rtl"><span data-i="0">&#x10909;</span><span data-i="1">&#x10914;</span><span data-i="2">&#x10913;</span><span data-i="3">&#x10900;</span><span data-i="4">&#x1090B;</span></div><p><b>Old Hebrew</b>shared ancestor</p></div>
+<div class="sc"><div class="w sm" dir="rtl"><span data-i="0">&#x0809;</span><span data-i="1">&#x0814;</span><span data-i="2">&#x0813;</span><span data-i="3">&#x0800;</span><span data-i="4">&#x080B;</span></div><p><b>Samaritan</b>Samaritan Torah</p></div>
+<div class="sc"><div class="w hb" dir="rtl"><span data-i="0">י</span><span data-i="1">ש</span><span data-i="2">ר</span><span data-i="3">א</span><span data-i="4">ל</span></div><p><b>Square (‘Assyrian’)</b>Jewish Torah</p></div>
+</div>
+<div class="letters" dir="rtl"><button data-i="0">yod</button><button data-i="1">shin</button><button data-i="2">resh</button><button data-i="3">aleph</button><button data-i="4">lamed</button></div>
+<p class="note">Read from right to left. Select or point at a letter to find it in all three scripts. Modern typefaces, drawn for comparison; ancient handwriting varied. The Old Hebrew letters are shown in a Phoenician font, which is nearly identical.</p>
+</figure>
+
+<p>The contrast was less neat in practice. Most early inscriptions from Mount Gerizim use Aramaic or square letters (<a class="c" href="#b-barag" role="button" data-k="barag">Barag, 2009, pp.303–323</a>), and the Samaritan text seems to have passed through both scripts (<a class="c" href="#b-dayfani" role="button" data-k="dayfani">Dayfani, 2018, p.3</a>).</p>
+</section>
+<section id="s11"><h2><span class="n">11</span>Conclusion</h2>
+<p>The claim that the Samaritans are simply descendants of foreign settlers does not fit the DNA. In the male line they are close to Jews, and closest to the Jewish priestly line. Their whole genomes belong in the Levant. Some foreign women may have joined them, and the samples are small, but wholesale replacement is very unlikely. Scholars have largely abandoned the view of the Samaritans as foreign converts (<a class="c" href="#b-hjelm04" role="button" data-k="hjelm04">Hjelm, 2004, p.13</a>), and the genetic evidence points the same way.</p>
+<p>The claim that the Torah was born in Babylon is only partly right. Exiles edited it and gave its stories new meaning. Yet Mesopotamian stories were known in Canaan long before the exile, and the exodus was probably told in the north before Judah fell. The Samaritans’ ancestors may have been among the people who told it.</p>
+</section>
+</article>
+</main>
+
+<style>
+.bib{background:var(--card);border-top:1px solid var(--line)}
+.bib .in{max-width:760px;margin:0 auto;padding:44px 20px 60px}
+.bib h2{font-size:clamp(28px,4vw,38px)}
+.bib h3{font-size:22px;margin:28px 0 10px}
+.bib ol{list-style:none;padding:0;margin:0}
+.bib li{padding:12px 14px;border-radius:10px;font-size:15.5px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
+.bib li:target,.bib li.flash{background:var(--chip)}
+.bib li p{margin:0}.bib a{overflow-wrap:anywhere}
+.bib .back{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.bib .back a{margin-right:6px}
+footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;padding:22px 20px}
+</style>
+<section class="bib" id="sources"><div class="in">
+<h2>Bibliography</h2>
+<h3>Ancient sources</h3>
+<ol><li id="b-danby"><p>Danby, H. (trans.) (1933) <i>The Mishnah: Translated from the Hebrew with Introduction and Brief Explanatory Notes</i>. Oxford: Oxford University Press.</p><p class="back">Cited in <a href="#s3">§3</a></p></li>
+<li id="b-florentin"><p>Florentin, M. and Tal, A. (eds. and trans.) (2025) <i>The Samaritan Pentateuch: An English Translation with a Parallel Annotated Hebrew Text</i>. Semitic Languages and Cultures 30. Cambridge: Open Book Publishers. Available at: <a href="https://doi.org/10.11647/OBP.0415" target="_blank" rel="noopener">https://doi.org/10.11647/OBP.0415</a>.</p><p class="back">Cited in <a href="#s10">§10</a></p></li>
+<li id="b-frame"><p>Frame, G. (ed. and trans.) (2021) <i>The Royal Inscriptions of Sargon II, King of Assyria (721–705 BC)</i>. RINAP 2. University Park, PA: Eisenbrauns. Available at: <a href="https://oracc.museum.upenn.edu/rinap/downloads/Frame_RINAP_2.pdf" target="_blank" rel="noopener">https://oracc.museum.upenn.edu/rinap/downloads/Frame_RINAP_2.pdf</a>.</p><p class="back">Cited in <a href="#s2">§2</a></p></li>
+<li id="b-george"><p>George, A.R. (ed. and trans.) (2003) <i>The Babylonian Gilgamesh Epic: Introduction, Critical Edition and Cuneiform Texts</i>. Oxford: Oxford University Press.</p><p class="back">Cited in <a href="#s8">§8</a></p></li>
+<li id="b-jps"><p>Jewish Publication Society (1985) <i>Tanakh: A New Translation of the Holy Scriptures According to the Traditional Hebrew Text</i>. Philadelphia, PA: Jewish Publication Society. Available at: <a href="https://www.sefaria.org/II_Kings.17" target="_blank" rel="noopener">https://www.sefaria.org/II_Kings.17</a>.</p><p class="back">Cited in <a href="#s2">§2</a> <a href="#s8">§8</a> <a href="#s9">§9</a></p></li>
+<li id="b-josephus"><p>Josephus (1937–1943) <i>Jewish Antiquities, Books 9–11 and 12–14</i>. Translated by R. Marcus. Loeb Classical Library. Cambridge, MA: Harvard University Press.</p><p class="back">Cited in <a href="#s2">§2</a> <a href="#s4">§4</a></p></li>
+<li id="b-parpola"><p>Parpola, S. and Watanabe, K. (eds. and trans.) (1988) <i>Neo-Assyrian Treaties and Loyalty Oaths</i>. State Archives of Assyria 2. Helsinki: Helsinki University Press.</p><p class="back">Cited in <a href="#s8">§8</a></p></li>
+<li id="b-skehan"><p>Skehan, P.W., Ulrich, E. and Sanderson, J.E. (eds.) (1992) <i>Qumran Cave 4.IV: Palaeo-Hebrew and Greek Biblical Manuscripts</i>. Discoveries in the Judaean Desert 9. Oxford: Clarendon Press.</p><p class="back">Cited in <a href="#s7">§7</a></p></li>
+<li id="b-steinsaltz"><p>Steinsaltz, A. (trans. and commentary) (2012–2019) <i>Koren Talmud Bavli, tractates Kiddushin and Sanhedrin</i>. Jerusalem: Koren Publishers. Available at: <a href="https://www.sefaria.org/Sanhedrin.21b" target="_blank" rel="noopener">https://www.sefaria.org/Sanhedrin.21b</a>.</p><p class="back">Cited in <a href="#s2">§2</a> <a href="#s10">§10</a></p></li></ol>
+<h3>Modern scholarship</h3>
+<ol><li id="b-barag"><p>Barag, D. (2009) ‘Samaritan writing and writings’, in Cotton, H.M., Hoyland, R.G., Price, J.J. and Wasserstein, D.J. (eds.) <i>From Hellenism to Islam: Cultural and Linguistic Change in the Roman Near East</i>. Cambridge: Cambridge University Press, pp.303–323. Available at: <a href="https://doi.org/10.1017/CBO9780511641992.014" target="_blank" rel="noopener">https://doi.org/10.1017/CBO9780511641992.014</a>.</p><p class="back">Cited in <a href="#s10">§10</a></p></li>
+<li id="b-behar"><p>Behar, D.M. et al. (2010) ‘The genome-wide structure of the Jewish people’, <i>Nature</i>, 466(7303), pp.238–242. Available at: <a href="https://doi.org/10.1038/nature09103" target="_blank" rel="noopener">https://doi.org/10.1038/nature09103</a>.</p><p class="back">Cited in <a href="#s5">§5</a></p></li>
+<li id="b-cohen"><p>Cohen, S.J.D. (1985) ‘The origins of the matrilineal principle in rabbinic law’, <i>AJS Review</i>, 10(1), pp.19–53. Available at: <a href="https://doi.org/10.1017/S0364009400001185" target="_blank" rel="noopener">https://doi.org/10.1017/S0364009400001185</a>.</p><p class="back">Cited in <a href="#s3">§3</a></p></li>
+<li id="b-crouch"><p>Crouch, C.L. (2014) <i>Israel and the Assyrians: Deuteronomy, the Succession Treaty of Esarhaddon, and the Nature of Subversion</i>. Atlanta, GA: SBL Press. Available at: <a href="https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf" target="_blank" rel="noopener">https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf</a>.</p><p class="back">Cited in <a href="#s8">§8</a></p></li>
+<li id="b-dayfani"><p>Dayfani, H. (2018) ‘The relationship between paleography and textual criticism: textual variants due to graphic similarity between the Masoretic Text and the Samaritan Pentateuch as a test case’, <i>Textus</i>, 27(1), pp.3–21.</p><p class="back">Cited in <a href="#s10">§10</a></p></li>
+<li id="b-dogan"><p>Dogan, S. et al. (2017) ‘A glimpse at the intricate mosaic of ethnicities from Mesopotamia: paternal lineages of the Northern Iraqi Arabs, Kurds, Syriacs, Turkmens and Yazidis’, <i>PLoS ONE</i>, 12(11), article e0187408. Available at: <a href="https://doi.org/10.1371/journal.pone.0187408" target="_blank" rel="noopener">https://doi.org/10.1371/journal.pone.0187408</a>.</p><p class="back">Cited in <a href="#s4">§4</a> <a href="#s6">§6</a></p></li>
+<li id="b-dusek"><p>Dušek, J. (2020) ‘The importance of the Wadi Daliyeh manuscripts for the history of Samaria and the Samaritans’, <i>Religions</i>, 11(2), article 63, 1–12. Available at: <a href="https://doi.org/10.3390/rel11020063" target="_blank" rel="noopener">https://doi.org/10.3390/rel11020063</a>.</p><p class="back">Cited in <a href="#s2">§2</a></p></li>
+<li id="b-goren"><p>Goren, Y., Mommsen, H., Finkelstein, I. and Na’aman, N. (2009) ‘A provenance study of the Gilgamesh fragment from Megiddo’, <i>Archaeometry</i>, 51(5), pp.763–773. Available at: <a href="https://cris.haifa.ac.il/en/publications/a-provenance-study-of-the-gilgamesh-fragment-from-megiddo/" target="_blank" rel="noopener">https://cris.haifa.ac.il/en/publications/a-provenance-study-of-the-gilgamesh-fragment-from-megiddo/</a>.</p><p class="back">Cited in <a href="#s8">§8</a></p></li>
+<li id="b-hjelm04"><p>Hjelm, I. (2004) ‘What do Samaritans and Jews have in common? Recent trends in Samaritan studies’, <i>Currents in Biblical Research</i>, 3(1), pp.9–59. Available at: <a href="https://in.sagepub.com/upm-data/4799_CBI_sample_copy.pdf" target="_blank" rel="noopener">https://in.sagepub.com/upm-data/4799_CBI_sample_copy.pdf</a>.</p><p class="back">Cited in <a href="#s11">§11</a></p></li>
+<li id="b-hjelm15"><p>Hjelm, I. (2015) ‘“The Pentateuch that the Samaritans chose”: moderne fejlslutninger vedrørende den samaritanske Pentateuks oprindelse og karakteristika’, <i>Dansk Teologisk Tidsskrift</i>, 78, pp.225–242. Available at: <a href="https://tidsskrift.dk/dtt/article/download/105758/154532/217122" target="_blank" rel="noopener">https://tidsskrift.dk/dtt/article/download/105758/154532/217122</a>.</p><p class="back">Cited in <a href="#s7">§7</a></p></li>
+<li id="b-hjelm20"><p>Hjelm, I. (2020) ‘The Samaritan and Jewish versions of the Pentateuch: a survey’, <i>Religions</i>, 11(2), article 85. Available at: <a href="https://doi.org/10.3390/rel11020085" target="_blank" rel="noopener">https://doi.org/10.3390/rel11020085</a>.</p><p class="back">Cited in <a href="#s7">§7</a></p></li>
+<li id="b-kartveit"><p>Kartveit, M. (2019) ‘Theories of the origin of the Samaritans—then and now’, <i>Religions</i>, 10(12), article 661, 1–14. Available at: <a href="https://doi.org/10.3390/rel10120661" target="_blank" rel="noopener">https://doi.org/10.3390/rel10120661</a>.</p><p class="back">Cited in <a href="#s2">§2</a> <a href="#s7">§7</a></p></li>
+<li id="b-knoppers"><p>Knoppers, G.N. (2013) <i>Jews and Samaritans: The Origins and History of Their Early Relations</i>. Oxford: Oxford University Press.</p><p class="back">Cited in <a href="#s2">§2</a></p></li>
+<li id="b-lashgary"><p>Lashgary, Z. et al. (2011) ‘Y chromosome diversity among the Iranian religious groups: a reservoir of genetic variation’, <i>Annals of Human Biology</i>, 38(3), pp.364–371. Available at: <a href="https://doi.org/10.3109/03014460.2010.535562" target="_blank" rel="noopener">https://doi.org/10.3109/03014460.2010.535562</a>.</p><p class="back">Cited in <a href="#s6">§6</a></p></li>
+<li id="b-levinson"><p>Levinson, B.M. (2010) ‘Esarhaddon’s Succession Treaty as the source for the canon formula in Deuteronomy 13:1’, <i>Journal of the American Oriental Society</i>, 130(3), pp.337–347.</p><p class="back">Cited in <a href="#s8">§8</a></p></li>
+<li id="b-oefner"><p>Oefner, P.J. et al. (2013) ‘Genetics and the history of the Samaritans: Y-chromosomal microsatellites and genetic affinity between Samaritans and Cohanim’, <i>Human Biology</i>, 85(6), pp.825–858. Available at: <a href="https://web.stanford.edu/group/rosenberglab/papers/OefnerEtAl2013-HumBiol.pdf" target="_blank" rel="noopener">https://web.stanford.edu/group/rosenberglab/papers/OefnerEtAl2013-HumBiol.pdf</a>.</p><p class="back">Cited in <a href="#s4">§4</a> <a href="#s5">§5</a></p></li>
+<li id="b-romer"><p>Römer, T. (2017) ‘How Jeroboam II became Jeroboam I’, <i>Hebrew Bible and Ancient Israel</i>, 6(3), pp.372–382. Available at: <a href="https://doi.org/10.1628/219222717X15162808430810" target="_blank" rel="noopener">https://doi.org/10.1628/219222717X15162808430810</a>.</p><p class="back">Cited in <a href="#s9">§9</a></p></li>
+<li id="b-sahakyan"><p>Sahakyan, H. et al. (2017) ‘Origin and spread of human mitochondrial DNA haplogroup U7’, <i>Scientific Reports</i>, 7, article 46044, 1–9. Available at: <a href="https://doi.org/10.1038/srep46044" target="_blank" rel="noopener">https://doi.org/10.1038/srep46044</a>.</p><p class="back">Cited in <a href="#s5">§5</a></p></li>
+<li id="b-schmid"><p>Schmid, K. (2021) ‘Textual, historical, sociological, and ideological cornerstones of the formation of the Pentateuch’, in Jeon, J. (ed.) <i>The Social Groups behind the Pentateuch</i>. Atlanta, GA: SBL Press, pp.29–51. Available at: <a href="https://www.divlaw.uzh.ch/dam/jcr:ca5476a8-0a46-4d9b-a18d-60105c8086e0/Schmid2021_TextualHistoricalSociologicalIdeological_Cornerstones_Pentateuch.pdf" target="_blank" rel="noopener">https://www.divlaw.uzh.ch/dam/jcr:ca5476a8-0a46-4d9b-a18d-60105c8086e0/Schmid2021_TextualHistoricalSociologicalIdeological_Cornerstones_Pentateuch.pdf</a>.</p><p class="back">Cited in <a href="#s10">§10</a></p></li>
+<li id="b-shen"><p>Shen, P. et al. (2004) ‘Reconstruction of patrilineages and matrilineages of Samaritans and other Israeli populations from Y-chromosome and mitochondrial DNA sequence variation’, <i>Human Mutation</i>, 24(3), pp.248–260. Available at: <a href="https://doi.org/10.1002/humu.20077" target="_blank" rel="noopener">https://doi.org/10.1002/humu.20077</a>.</p><p class="back">Cited in <a href="#s3">§3</a> <a href="#s4">§4</a> <a href="#s5">§5</a> <a href="#s6">§6</a></p></li>
+<li id="b-smith"><p>Smith-Christopher, D.L. (2023) ‘Exile: history, interpretation, and theology’, in Wolfe, B.N. et al. (eds.) <i>St Andrews Encyclopaedia of Theology</i>. St Andrews: University of St Andrews. Available at: <a href="https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology" target="_blank" rel="noopener">https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology</a>.</p><p class="back">Cited in <a href="#s1">§1</a></p></li>
+<li id="b-snyman"><p>Snyman, S.D. (2021) ‘Exploring Exodus themes in the book of Amos’, <i>Stellenbosch Theological Journal</i>, 7(1), pp.1–22. Available at: <a href="https://doi.org/10.17570/stj.2021.v7n1.a08" target="_blank" rel="noopener">https://doi.org/10.17570/stj.2021.v7n1.a08</a>.</p><p class="back">Cited in <a href="#s9">§9</a></p></li>
+<li id="b-sparks"><p>Sparks, K.L. (2007) ‘“Enūma Elish” and priestly mimesis: elite emulation in nascent Judaism’, <i>Journal of Biblical Literature</i>, 126(4), pp.625–648. Available at: <a href="https://doi.org/10.2307/27638459" target="_blank" rel="noopener">https://doi.org/10.2307/27638459</a>.</p><p class="back">Cited in <a href="#s1">§1</a></p></li></ol>
+</div></section>
+<footer>The People Who Stayed · Samaritan DNA and the Babylonian Torah</footer>
+
+<style>
+#pop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px 14px;z-index:20;font-size:15.5px;line-height:1.5;display:none}
+#pop.open{display:block}
+#pop .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
+#pop .lbl{font:700 15px Spectral,serif;color:var(--acc)}
+#pop .x{border:0;background:var(--chip);border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
+#pop .r{margin:0}#pop .r a{overflow-wrap:anywhere}
+#pop .more{margin:10px 0 0;font-size:14px;color:var(--mute)}
+#pop .more a{margin-right:8px}
+</style>
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="poplbl">
+<div class="top"><span class="lbl" id="poplbl">Reference</span><button class="x" aria-label="Close">×</button></div>
+<p class="r" id="popr"></p>
+<p class="more" id="popm"></p>
+</div>
+
+<script>
+{
+const BIB={"danby": {"r": "Danby, H. (trans.) (1933) <i>The Mishnah: Translated from the Hebrew with Introduction and Brief Explanatory Notes</i>. Oxford: Oxford University Press.", "s": [3]}, "florentin": {"r": "Florentin, M. and Tal, A. (eds. and trans.) (2025) <i>The Samaritan Pentateuch: An English Translation with a Parallel Annotated Hebrew Text</i>. Semitic Languages and Cultures 30. Cambridge: Open Book Publishers. Available at: <a href=\"https://doi.org/10.11647/OBP.0415\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.11647/OBP.0415</a>.", "s": [10]}, "frame": {"r": "Frame, G. (ed. and trans.) (2021) <i>The Royal Inscriptions of Sargon II, King of Assyria (721–705 BC)</i>. RINAP 2. University Park, PA: Eisenbrauns. Available at: <a href=\"https://oracc.museum.upenn.edu/rinap/downloads/Frame_RINAP_2.pdf\" target=\"_blank\" rel=\"noopener\">https://oracc.museum.upenn.edu/rinap/downloads/Frame_RINAP_2.pdf</a>.", "s": [2]}, "george": {"r": "George, A.R. (ed. and trans.) (2003) <i>The Babylonian Gilgamesh Epic: Introduction, Critical Edition and Cuneiform Texts</i>. Oxford: Oxford University Press.", "s": [8]}, "jps": {"r": "Jewish Publication Society (1985) <i>Tanakh: A New Translation of the Holy Scriptures According to the Traditional Hebrew Text</i>. Philadelphia, PA: Jewish Publication Society. Available at: <a href=\"https://www.sefaria.org/II_Kings.17\" target=\"_blank\" rel=\"noopener\">https://www.sefaria.org/II_Kings.17</a>.", "s": [2, 8, 9]}, "josephus": {"r": "Josephus (1937–1943) <i>Jewish Antiquities, Books 9–11 and 12–14</i>. Translated by R. Marcus. Loeb Classical Library. Cambridge, MA: Harvard University Press.", "s": [2, 4]}, "parpola": {"r": "Parpola, S. and Watanabe, K. (eds. and trans.) (1988) <i>Neo-Assyrian Treaties and Loyalty Oaths</i>. State Archives of Assyria 2. Helsinki: Helsinki University Press.", "s": [8]}, "skehan": {"r": "Skehan, P.W., Ulrich, E. and Sanderson, J.E. (eds.) (1992) <i>Qumran Cave 4.IV: Palaeo-Hebrew and Greek Biblical Manuscripts</i>. Discoveries in the Judaean Desert 9. Oxford: Clarendon Press.", "s": [7]}, "steinsaltz": {"r": "Steinsaltz, A. (trans. and commentary) (2012–2019) <i>Koren Talmud Bavli, tractates Kiddushin and Sanhedrin</i>. Jerusalem: Koren Publishers. Available at: <a href=\"https://www.sefaria.org/Sanhedrin.21b\" target=\"_blank\" rel=\"noopener\">https://www.sefaria.org/Sanhedrin.21b</a>.", "s": [2, 10]}, "barag": {"r": "Barag, D. (2009) ‘Samaritan writing and writings’, in Cotton, H.M., Hoyland, R.G., Price, J.J. and Wasserstein, D.J. (eds.) <i>From Hellenism to Islam: Cultural and Linguistic Change in the Roman Near East</i>. Cambridge: Cambridge University Press, pp.303–323. Available at: <a href=\"https://doi.org/10.1017/CBO9780511641992.014\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1017/CBO9780511641992.014</a>.", "s": [10]}, "behar": {"r": "Behar, D.M. et al. (2010) ‘The genome-wide structure of the Jewish people’, <i>Nature</i>, 466(7303), pp.238–242. Available at: <a href=\"https://doi.org/10.1038/nature09103\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1038/nature09103</a>.", "s": [5]}, "cohen": {"r": "Cohen, S.J.D. (1985) ‘The origins of the matrilineal principle in rabbinic law’, <i>AJS Review</i>, 10(1), pp.19–53. Available at: <a href=\"https://doi.org/10.1017/S0364009400001185\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1017/S0364009400001185</a>.", "s": [3]}, "crouch": {"r": "Crouch, C.L. (2014) <i>Israel and the Assyrians: Deuteronomy, the Succession Treaty of Esarhaddon, and the Nature of Subversion</i>. Atlanta, GA: SBL Press. Available at: <a href=\"https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf\" target=\"_blank\" rel=\"noopener\">https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf</a>.", "s": [8]}, "dayfani": {"r": "Dayfani, H. (2018) ‘The relationship between paleography and textual criticism: textual variants due to graphic similarity between the Masoretic Text and the Samaritan Pentateuch as a test case’, <i>Textus</i>, 27(1), pp.3–21.", "s": [10]}, "dogan": {"r": "Dogan, S. et al. (2017) ‘A glimpse at the intricate mosaic of ethnicities from Mesopotamia: paternal lineages of the Northern Iraqi Arabs, Kurds, Syriacs, Turkmens and Yazidis’, <i>PLoS ONE</i>, 12(11), article e0187408. Available at: <a href=\"https://doi.org/10.1371/journal.pone.0187408\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1371/journal.pone.0187408</a>.", "s": [4, 6]}, "dusek": {"r": "Dušek, J. (2020) ‘The importance of the Wadi Daliyeh manuscripts for the history of Samaria and the Samaritans’, <i>Religions</i>, 11(2), article 63, 1–12. Available at: <a href=\"https://doi.org/10.3390/rel11020063\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.3390/rel11020063</a>.", "s": [2]}, "goren": {"r": "Goren, Y., Mommsen, H., Finkelstein, I. and Na’aman, N. (2009) ‘A provenance study of the Gilgamesh fragment from Megiddo’, <i>Archaeometry</i>, 51(5), pp.763–773. Available at: <a href=\"https://cris.haifa.ac.il/en/publications/a-provenance-study-of-the-gilgamesh-fragment-from-megiddo/\" target=\"_blank\" rel=\"noopener\">https://cris.haifa.ac.il/en/publications/a-provenance-study-of-the-gilgamesh-fragment-from-megiddo/</a>.", "s": [8]}, "hjelm04": {"r": "Hjelm, I. (2004) ‘What do Samaritans and Jews have in common? Recent trends in Samaritan studies’, <i>Currents in Biblical Research</i>, 3(1), pp.9–59. Available at: <a href=\"https://in.sagepub.com/upm-data/4799_CBI_sample_copy.pdf\" target=\"_blank\" rel=\"noopener\">https://in.sagepub.com/upm-data/4799_CBI_sample_copy.pdf</a>.", "s": [11]}, "hjelm15": {"r": "Hjelm, I. (2015) ‘“The Pentateuch that the Samaritans chose”: moderne fejlslutninger vedrørende den samaritanske Pentateuks oprindelse og karakteristika’, <i>Dansk Teologisk Tidsskrift</i>, 78, pp.225–242. Available at: <a href=\"https://tidsskrift.dk/dtt/article/download/105758/154532/217122\" target=\"_blank\" rel=\"noopener\">https://tidsskrift.dk/dtt/article/download/105758/154532/217122</a>.", "s": [7]}, "hjelm20": {"r": "Hjelm, I. (2020) ‘The Samaritan and Jewish versions of the Pentateuch: a survey’, <i>Religions</i>, 11(2), article 85. Available at: <a href=\"https://doi.org/10.3390/rel11020085\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.3390/rel11020085</a>.", "s": [7]}, "kartveit": {"r": "Kartveit, M. (2019) ‘Theories of the origin of the Samaritans—then and now’, <i>Religions</i>, 10(12), article 661, 1–14. Available at: <a href=\"https://doi.org/10.3390/rel10120661\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.3390/rel10120661</a>.", "s": [2, 7]}, "knoppers": {"r": "Knoppers, G.N. (2013) <i>Jews and Samaritans: The Origins and History of Their Early Relations</i>. Oxford: Oxford University Press.", "s": [2]}, "lashgary": {"r": "Lashgary, Z. et al. (2011) ‘Y chromosome diversity among the Iranian religious groups: a reservoir of genetic variation’, <i>Annals of Human Biology</i>, 38(3), pp.364–371. Available at: <a href=\"https://doi.org/10.3109/03014460.2010.535562\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.3109/03014460.2010.535562</a>.", "s": [6]}, "levinson": {"r": "Levinson, B.M. (2010) ‘Esarhaddon’s Succession Treaty as the source for the canon formula in Deuteronomy 13:1’, <i>Journal of the American Oriental Society</i>, 130(3), pp.337–347.", "s": [8]}, "oefner": {"r": "Oefner, P.J. et al. (2013) ‘Genetics and the history of the Samaritans: Y-chromosomal microsatellites and genetic affinity between Samaritans and Cohanim’, <i>Human Biology</i>, 85(6), pp.825–858. Available at: <a href=\"https://web.stanford.edu/group/rosenberglab/papers/OefnerEtAl2013-HumBiol.pdf\" target=\"_blank\" rel=\"noopener\">https://web.stanford.edu/group/rosenberglab/papers/OefnerEtAl2013-HumBiol.pdf</a>.", "s": [4, 5]}, "romer": {"r": "Römer, T. (2017) ‘How Jeroboam II became Jeroboam I’, <i>Hebrew Bible and Ancient Israel</i>, 6(3), pp.372–382. Available at: <a href=\"https://doi.org/10.1628/219222717X15162808430810\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1628/219222717X15162808430810</a>.", "s": [9]}, "sahakyan": {"r": "Sahakyan, H. et al. (2017) ‘Origin and spread of human mitochondrial DNA haplogroup U7’, <i>Scientific Reports</i>, 7, article 46044, 1–9. Available at: <a href=\"https://doi.org/10.1038/srep46044\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1038/srep46044</a>.", "s": [5]}, "schmid": {"r": "Schmid, K. (2021) ‘Textual, historical, sociological, and ideological cornerstones of the formation of the Pentateuch’, in Jeon, J. (ed.) <i>The Social Groups behind the Pentateuch</i>. Atlanta, GA: SBL Press, pp.29–51. Available at: <a href=\"https://www.divlaw.uzh.ch/dam/jcr:ca5476a8-0a46-4d9b-a18d-60105c8086e0/Schmid2021_TextualHistoricalSociologicalIdeological_Cornerstones_Pentateuch.pdf\" target=\"_blank\" rel=\"noopener\">https://www.divlaw.uzh.ch/dam/jcr:ca5476a8-0a46-4d9b-a18d-60105c8086e0/Schmid2021_TextualHistoricalSociologicalIdeological_Cornerstones_Pentateuch.pdf</a>.", "s": [10]}, "shen": {"r": "Shen, P. et al. (2004) ‘Reconstruction of patrilineages and matrilineages of Samaritans and other Israeli populations from Y-chromosome and mitochondrial DNA sequence variation’, <i>Human Mutation</i>, 24(3), pp.248–260. Available at: <a href=\"https://doi.org/10.1002/humu.20077\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1002/humu.20077</a>.", "s": [3, 4, 5, 6]}, "smith": {"r": "Smith-Christopher, D.L. (2023) ‘Exile: history, interpretation, and theology’, in Wolfe, B.N. et al. (eds.) <i>St Andrews Encyclopaedia of Theology</i>. St Andrews: University of St Andrews. Available at: <a href=\"https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology\" target=\"_blank\" rel=\"noopener\">https://www.saet.ac.uk/Christianity/ExileHistoryInterpretationandTheology</a>.", "s": [1]}, "snyman": {"r": "Snyman, S.D. (2021) ‘Exploring Exodus themes in the book of Amos’, <i>Stellenbosch Theological Journal</i>, 7(1), pp.1–22. Available at: <a href=\"https://doi.org/10.17570/stj.2021.v7n1.a08\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.17570/stj.2021.v7n1.a08</a>.", "s": [9]}, "sparks": {"r": "Sparks, K.L. (2007) ‘“Enūma Elish” and priestly mimesis: elite emulation in nascent Judaism’, <i>Journal of Biblical Literature</i>, 126(4), pp.625–648. Available at: <a href=\"https://doi.org/10.2307/27638459\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.2307/27638459</a>.", "s": [1]}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// verdicts
+$$('.claim button').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.claim');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide the verdict':'Show the verdict'}));
+
+// citation popover
+const pop=$('#pop');let cur=null;
+function closePop(){pop.classList.remove('open');if(cur){cur.classList.remove('on');cur.focus({preventScroll:true});cur=null}}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.c');
+  if(c){e.preventDefault();e.stopPropagation();if(cur===c){closePop();return}
+    if(cur)cur.classList.remove('on');cur=c;c.classList.add('on');
+    const d=BIB[c.dataset.k];$('#poplbl').textContent=c.textContent;$('#popr').innerHTML=d.r;
+    $('#popm').innerHTML='Cited in '+d.s.map(s=>`<a href="#s${s}">§${s}</a>`).join('')+` · <a href="#b-${c.dataset.k}">In the bibliography</a>`;
+    pop.classList.add('open');$('.x',pop).focus({preventScroll:true});return}
+  if(!e.target.closest('#pop'))closePop();
+});
+$('.x',pop).addEventListener('click',closePop);
+$('#popm').addEventListener('click',e=>{if(e.target.tagName==='A'){pop.classList.remove('open');if(cur)cur.classList.remove('on');cur=null}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.classList.contains('c')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&pop.classList.contains('open'))closePop()});
+
+// active section in nav
+const links=$$('#navs a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement,l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}})}})},{rootMargin:'-30% 0px -60% 0px'});
+$$('#essay section,#sources').forEach(s=>io.observe(s));
+
+// Fst chart
+const FST=[['Jews (combined)',.041,.159],['Iraqi Jews',.092,.105],['Druze',.122,.261],['Palestinians',.344,.173]];
+const MAX=.36,rows=$('#fstrows');
+function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="--w:${w}%;--c:var(--${cls==='y'?'lapis2':'teal'})">${v.toFixed(3)}</div>`:`<div class="bar ${cls}" style="width:${w}%">${v.toFixed(3)}</div>`}
+function drawFst(by){const i=by==='y'?1:2;const d=[...FST].sort((a,b)=>a[i]-b[i]);
+  rows.innerHTML=d.map(r=>`<div class="row"><div class="g">${r[0]}</div><div>${bar(r[1],'y')}${bar(r[2],'m')}</div></div>`).join('')}
+drawFst('y');
+$$('#fst .seg button').forEach(b=>b.addEventListener('click',()=>{$$('#fst .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFst(b.dataset.sort)}));
+
+// dots
+const dr=$('#dotrow');const G=[...Array(9).fill('T2'),...Array(5).fill('U7'),'O','O'];
+const col={T2:'var(--lapis2)',U7:'var(--teal)',O:'var(--line)'};
+dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
+$$('#dots .dkey button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
+
+// haplogroup R
+const H=[['Samaritans (12 men)',83,0,17],['Men from northern Iraq, ‘Syriacs’ or Assyrians (86 men)',36,41,23]];
+$('#hrows').innerHTML=H.map(h=>`<div class="hr"><p class="lab">${h[0]}</p><div class="stack" role="img" aria-label="J ${h[1]}%, R ${h[2]}%, others ${h[3]}%"><div class="j" style="width:${h[1]}%">J ${h[1]}%</div>${h[2]?`<div class="r" style="width:${h[2]}%">R ${h[2]}%</div>`:''}<div class="o" style="width:${h[3]}%">${h[3]}%</div></div>${h[2]?'':'<p class="zero">Haplogroup R: 0 of 12</p>'}</div>`).join('');
+
+// Torah table
+const tb=$('#torah table');
+$$('#torah .seg button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#torah .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));tb.classList.toggle('hl',on);$$('tbody tr',tb).forEach(r=>r.classList.toggle('pick',on&&r.classList.contains(b.dataset.h)))}));
+
+// scripts
+const fig=$('#script');let locked=null;
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i))}
+$$('.w span,.letters button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
+$$('.letters button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
+$$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
+}
+</script>
+</body>
+</html>

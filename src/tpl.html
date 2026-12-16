@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The People Who Stayed</title>
+<meta name="claude:search" content="An interactive essay on Samaritan origins, testing with DNA whether the Samaritans descend from Assyrian settlers and testing with ancient texts whether the Torah was born in the Babylonian exile. Readers move along a timeline, open each citation to see its full reference, and explore figures on genetic distance, lineages and the Hebrew, Samaritan and square scripts. Styled like a long-form magazine feature in lapis blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--chip:light-dark(#e8eef9,#1f2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.05;margin:0}
+a{color:var(--lapis2)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--lapis2)}.sw.m{background:var(--teal)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--lapis);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);pointer-events:none}
+.hi{max-width:1160px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
+.hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
+.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:36px 0 0}
+.claim{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 20px}
+.claim h3{font-size:22px;font-weight:700;margin:4px 0 8px}
+.claim .t{font-size:14px;color:#c9d7f3;margin:0}
+.claim p{margin:0 0 10px;font-size:16px}
+.claim button{background:#fff;color:var(--lapis);border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px}
+.claim .v{display:none;margin:12px 0 0;padding:12px 14px;background:rgba(0,0,0,.18);border-radius:10px;font-size:16px}
+.claim.open .v{display:block}.claim .v a{color:#fff}
+.tl{margin:40px 0 0}
+.tl .t{font-size:14px;color:#c9d7f3;margin:0 0 10px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.4)}
+.track a{color:#fff;text-decoration:none;position:relative;padding:28px 8px 4px 0;display:block;min-height:44px}
+.track a::before{content:"";position:absolute;top:2px;left:0;width:17px;height:17px;border-radius:50%;background:var(--lapis);border:3px solid #fff;transition:transform .15s}
+.track a:hover::before,.track a:focus-visible::before{transform:scale(1.25);background:#fff}
+.track b{display:block;font:700 17px/1.2 Spectral,serif}
+.track span{font-size:14px;line-height:1.35;color:#dbe6fb;display:block}
+.track a.gap::after{content:"";position:absolute;top:6px;left:28px;right:12px;border-top:3px dashed transparent}
+@media(max-width:760px){.track{grid-template-columns:1fr;gap:0}.track::before{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.track a{padding:2px 0 16px 32px}}
+</style>
+<header class="hero">
+<div class="hi">
+<h1>{{TITLE}}</h1>
+<p class="sub">{{SUB}}</p>
+<div class="claims">
+<div class="claim" id="cl1">
+<p class="t">Claim one · tested with DNA</p>
+<h3>The Samaritans descend from foreign settlers</h3>
+<p>Assyria moved foreigners into Samaria after about 722 BCE. Are they the Samaritans’ ancestors?</p>
+<button aria-expanded="false" aria-controls="v1">Show the verdict</button>
+<div class="v" id="v1"><b>Not supported.</b> In the male line Samaritans are close to Jews, and wholesale replacement is very unlikely. <a href="#s6">See sections 4–6</a></div>
+</div>
+<div class="claim" id="cl2">
+<p class="t">Claim two · tested with texts</p>
+<h3>The Torah was born in Babylon</h3>
+<p>Was it written by Judah’s exiles after 586 BCE, as an answer to their captors?</p>
+<button aria-expanded="false" aria-controls="v2">Show the verdict</button>
+<div class="v" id="v2"><b>Only partly right.</b> Exiles edited it, but the exodus was probably told in the north before Judah fell. <a href="#s11">See the conclusion</a></div>
+</div>
+</div>
+<nav class="tl" aria-label="Timeline">
+<p class="t">Timeline · select a date to go to its section</p>
+<div class="track">
+<a href="#s9"><b>8th c. BCE</b><span>Hosea recalls the exodus</span></a>
+<a href="#s2"><b>c.722 BCE</b><span>Assyria conquers Samaria</span></a>
+<a href="#s8"><b>672 BCE</b><span>Esarhaddon’s loyalty oath</span></a>
+<a href="#s1"><b>586 BCE</b><span>Judah exiled to Babylon</span></a>
+<a href="#s10"><b>Second Temple period</b><span>Jews adopt Aramaic letters</span></a>
+<a href="#s4"><b>2004, 2013</b><span>Main Samaritan DNA studies</span></a>
+</div>
+</nav>
+</div>
+</header>
+
+<style>
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .scroll{display:flex;gap:4px;max-width:1160px;margin:0 auto;padding:8px 16px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--mute);font:500 14px/1.2 Literata,serif;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px}
+.nav a b{color:var(--lapis2);font-family:Spectral,serif}
+.nav a:hover{background:var(--chip);color:var(--ink)}
+.nav a.on{background:var(--lapis);color:#fff}.nav a.on b{color:#fff}
+</style>
+<nav class="nav" aria-label="Sections"><div class="scroll" id="navs">{{NAV}}<a href="#sources" data-s="12"><b>·</b> Bibliography</a></div></nav>
+
+<style>
+main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+article{width:100%;max-width:700px}
+section{padding:32px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:var(--acc);font-size:.8em;flex:none}
+article p{margin:0 0 1.05em}
+.c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:underline dotted 1.5px;text-underline-offset:3px;font-size:inherit;line-height:inherit;border-radius:3px}
+.c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
+#s11{background:var(--chip);border-radius:16px;padding:28px 26px 12px;margin:28px 0 0;border:0}
+.fig{margin:26px 0 30px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;font:15px/1.5 Literata,serif}
+.fig figcaption{font-family:Spectral,serif;font-size:19px;line-height:1.25;margin:0 0 14px}
+.fig .note{color:var(--mute);font-size:14px;margin:14px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+.key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
+.row .g{font-weight:600}
+.bar{height:20px;border-radius:4px;display:flex;align-items:center;font-size:13px;color:#fff;padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
+.bar.y{background:var(--lapis2)}.bar.m{background:var(--teal)}
+.bar.tiny{color:var(--ink);background:none;padding:0}
+.bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:4px;margin-right:6px;background:var(--c)}
+#fstrows{display:flex;flex-direction:column}
+.dotrow{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.dotrow i{width:30px;height:30px;border-radius:50%;transition:opacity .2s,transform .2s}
+.dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
+.dkey{display:flex;flex-wrap:wrap;gap:8px}
+.dkey button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.dkey button[aria-pressed=true]{border-color:var(--ink)}
+.hr{margin:0 0 14px}.hr .lab{font-weight:600;margin:0 0 6px}
+.stack{display:flex;height:36px;border-radius:6px;overflow:hidden}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.stack .j{background:var(--lapis2)}.stack .r{background:var(--acc)}.stack .o{background:var(--line);color:var(--ink)}
+.zero{font-size:14px;color:var(--acc);margin:4px 0 0;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Spectral,serif;font-size:16px}
+td:first-child{font-weight:600}
+tr{transition:background .2s,opacity .2s}
+table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:.4}
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.sc .w{font-size:clamp(30px,6vw,46px);line-height:1.5;padding:8px 0;border-radius:10px;background:var(--bg)}
+.w span{display:inline-block;padding:0 2px;border-radius:6px;transition:background .15s,color .15s}
+.w span.on{background:var(--acc);color:#fff}
+.ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Frank Ruhl Libre",serif}
+.sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:15px}
+.letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
+.letters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.letters button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:520px){.scripts{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
+</style>
+<main>
+<article id="essay">
+{{ESSAY}}
+</article>
+</main>
+
+<style>
+.bib{background:var(--card);border-top:1px solid var(--line)}
+.bib .in{max-width:760px;margin:0 auto;padding:44px 20px 60px}
+.bib h2{font-size:clamp(28px,4vw,38px)}
+.bib h3{font-size:22px;margin:28px 0 10px}
+.bib ol{list-style:none;padding:0;margin:0}
+.bib li{padding:12px 14px;border-radius:10px;font-size:15.5px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
+.bib li:target,.bib li.flash{background:var(--chip)}
+.bib li p{margin:0}.bib a{overflow-wrap:anywhere}
+.bib .back{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.bib .back a{margin-right:6px}
+footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;padding:22px 20px}
+</style>
+<section class="bib" id="sources"><div class="in">
+<h2>Bibliography</h2>
+<h3>Ancient sources</h3>
+<ol>{{BIB_A}}</ol>
+<h3>Modern scholarship</h3>
+<ol>{{BIB_M}}</ol>
+</div></section>
+<footer>The People Who Stayed · Samaritan DNA and the Babylonian Torah</footer>
+
+<style>
+#pop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px 14px;z-index:20;font-size:15.5px;line-height:1.5;display:none}
+#pop.open{display:block}
+#pop .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
+#pop .lbl{font:700 15px Spectral,serif;color:var(--acc)}
+#pop .x{border:0;background:var(--chip);border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
+#pop .r{margin:0}#pop .r a{overflow-wrap:anywhere}
+#pop .more{margin:10px 0 0;font-size:14px;color:var(--mute)}
+#pop .more a{margin-right:8px}
+</style>
+<div id="pop" role="dialog" aria-modal="false" aria-labelledby="poplbl">
+<div class="top"><span class="lbl" id="poplbl">Reference</span><button class="x" aria-label="Close">×</button></div>
+<p class="r" id="popr"></p>
+<p class="more" id="popm"></p>
+</div>
+
+<script>
+{
+const BIB={{BIBJS}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// verdicts
+$$('.claim button').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.claim');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide the verdict':'Show the verdict'}));
+
+// citation popover
+const pop=$('#pop');let cur=null;
+function closePop(){pop.classList.remove('open');if(cur){cur.classList.remove('on');cur.focus({preventScroll:true});cur=null}}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.c');
+  if(c){e.preventDefault();e.stopPropagation();if(cur===c){closePop();return}
+    if(cur)cur.classList.remove('on');cur=c;c.classList.add('on');
+    const d=BIB[c.dataset.k];$('#poplbl').textContent=c.textContent;$('#popr').innerHTML=d.r;
+    $('#popm').innerHTML='Cited in '+d.s.map(s=>`<a href="#s${s}">§${s}</a>`).join('')+` · <a href="#b-${c.dataset.k}">In the bibliography</a>`;
+    pop.classList.add('open');$('.x',pop).focus({preventScroll:true});return}
+  if(!e.target.closest('#pop'))closePop();
+});
+$('.x',pop).addEventListener('click',closePop);
+$('#popm').addEventListener('click',e=>{if(e.target.tagName==='A'){pop.classList.remove('open');if(cur)cur.classList.remove('on');cur=null}});
+document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.classList.contains('c')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&pop.classList.contains('open'))closePop()});
+
+// active section in nav
+const links=$$('#navs a');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement,l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}})}})},{rootMargin:'-30% 0px -60% 0px'});
+$$('#essay section,#sources').forEach(s=>io.observe(s));
+
+// Fst chart
+const FST=[['Jews (combined)',.041,.159],['Iraqi Jews',.092,.105],['Druze',.122,.261],['Palestinians',.344,.173]];
+const MAX=.36,rows=$('#fstrows');
+function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="--w:${w}%;--c:var(--${cls==='y'?'lapis2':'teal'})">${v.toFixed(3)}</div>`:`<div class="bar ${cls}" style="width:${w}%">${v.toFixed(3)}</div>`}
+function drawFst(by){const i=by==='y'?1:2;const d=[...FST].sort((a,b)=>a[i]-b[i]);
+  rows.innerHTML=d.map(r=>`<div class="row"><div class="g">${r[0]}</div><div>${bar(r[1],'y')}${bar(r[2],'m')}</div></div>`).join('')}
+drawFst('y');
+$$('#fst .seg button').forEach(b=>b.addEventListener('click',()=>{$$('#fst .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFst(b.dataset.sort)}));
+
+// dots
+const dr=$('#dotrow');const G=[...Array(9).fill('T2'),...Array(5).fill('U7'),'O','O'];
+const col={T2:'var(--lapis2)',U7:'var(--teal)',O:'var(--line)'};
+dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
+$$('#dots .dkey button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
+
+// haplogroup R
+const H=[['Samaritans (12 men)',83,0,17],['Men from northern Iraq, ‘Syriacs’ or Assyrians (86 men)',36,41,23]];
+$('#hrows').innerHTML=H.map(h=>`<div class="hr"><p class="lab">${h[0]}</p><div class="stack" role="img" aria-label="J ${h[1]}%, R ${h[2]}%, others ${h[3]}%"><div class="j" style="width:${h[1]}%">J ${h[1]}%</div>${h[2]?`<div class="r" style="width:${h[2]}%">R ${h[2]}%</div>`:''}<div class="o" style="width:${h[3]}%">${h[3]}%</div></div>${h[2]?'':'<p class="zero">Haplogroup R: 0 of 12</p>'}</div>`).join('');
+
+// Torah table
+const tb=$('#torah table');
+$$('#torah .seg button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#torah .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));tb.classList.toggle('hl',on);$$('tbody tr',tb).forEach(r=>r.classList.toggle('pick',on&&r.classList.contains(b.dataset.h)))}));
+
+// scripts
+const fig=$('#script');let locked=null;
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i))}
+$$('.w span,.letters button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
+$$('.letters button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
+$$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
+}
+</script>
+</body>
+</html>
