@@ -88,25 +88,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <style>
-.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-@media(min-width:900px){.nav{position:sticky;top:0}}
-.nav .scroll{display:flex;gap:4px;max-width:1160px;margin:0 auto;padding:8px 16px;scrollbar-width:thin}
-.nav a{flex:none;text-decoration:none;color:var(--mute);font:500 14px/1.2 Literata,serif;padding:10px 12px;border-radius:8px;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px}
-.nav a b{color:var(--lapis2);font-family:Spectral,serif}
-.nav a:hover{background:var(--chip);color:var(--ink)}
-.nav a.on{background:var(--lapis);color:#fff}.nav a.on b{color:#fff}
-.nav #all{flex:none;margin-left:auto;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;color:var(--mute)}
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5;position:sticky;top:0}
+.nbar{display:flex;align-items:center;gap:8px;max-width:1160px;margin:0 auto;padding:8px 16px}
+.arr{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 24px/1 Spectral,serif;background:var(--card)}
+.arr:hover{border-color:var(--lapis2);color:var(--lapis2)}.arr[aria-disabled=true]{opacity:.3;pointer-events:none}
+#cur{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:6px 10px;border-radius:10px;text-align:left;font:600 16px/1.25 Literata,serif;color:var(--ink)}
+#cur:hover{background:var(--chip)}
+#cur b{color:var(--acc);font:700 15px Spectral,serif;white-space:nowrap}#cur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cur i{font-style:normal;color:var(--mute);margin-left:auto}
+.nav #all{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:14px;color:var(--mute)}
 .nav #all[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;flex-wrap:wrap}
-.pager a{flex:1 1 220px;display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:44px;background:var(--card)}
-.pager a:hover{border-color:var(--lapis2)}
-.pager a small{display:block;color:var(--mute);font-size:13px}
-.pager a b{font:700 17px/1.25 Spectral,serif;color:var(--lapis2)}
-.pager .nx{text-align:right}
-body.all .pager{display:none}
-[hidden]{display:none!important}
+@media(max-width:520px){.nav #all{display:none}}
+#menu{border-top:1px solid var(--line);background:var(--bg);box-shadow:0 14px 30px rgba(0,0,0,.18);max-height:70vh;overflow-y:auto}
+#navs{max-width:1160px;margin:0 auto;padding:10px 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}
+#navs a{text-decoration:none;color:var(--ink);font:500 15px/1.3 Literata,serif;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:10px}
+#navs a b{color:var(--lapis2);font:700 15px Spectral,serif;min-width:1.4em}
+#navs a:hover{background:var(--chip)}#navs a.on{background:var(--lapis);color:#fff}#navs a.on b{color:#fff}
 </style>
-<nav class="nav" aria-label="Sections"><div class="scroll" id="navs">{{NAV}}<a href="#sources" data-s="12"><b>·</b> Bibliography</a><button id="all" aria-pressed="false">Show all</button></div></nav>
+<nav class="nav" aria-label="Sections"><div class="nbar">
+<a id="pv" class="arr" aria-label="Previous section">‹</a>
+<button id="cur" aria-expanded="false" aria-controls="menu"><b id="curn"></b><span id="curt"></span><i aria-hidden="true">▾</i></button>
+<a id="nx" class="arr" aria-label="Next section">›</a>
+<button id="all" aria-pressed="false">Show all</button>
+</div>
+<div id="menu" hidden><div id="navs">{{NAV}}<a href="#sources" data-s="12"><b>·</b> Bibliography</a></div></div></nav>
 
 <style>
 main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
@@ -272,7 +276,14 @@ pages.forEach((p,i)=>{const pv=pages[i-1],nx=pages[i+1];const d=document.createE
  d.innerHTML=(pv?`<a href="#${pv.id}"><small>Previous</small><b>${nameOf(pv)}</b></a>`:'<span></span>')+(nx?`<a class="nx" href="#${nx.id}"><small>Next</small><b>${nameOf(nx)}</b></a>`:'');
  (p.id==='sources'?$('.in',p):p).appendChild(d)});
 let all=false;try{localStorage.removeItem('pws-all')}catch(e){}
-function setNav(id){links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){const n=a.parentElement,l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollLeft=l-16}})}
+function setNav(id){const i=pages.findIndex(p=>p.id===id),pg=pages[i];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+ $('#curn').textContent=id==='sources'?'':id.slice(1)+' / '+(pages.length-1);$('#curt').textContent=id==='sources'?'Bibliography':$('h2',pg).textContent.replace(/^\d+/,'');
+ const pv=pages[i-1],nx=pages[i+1];[['#pv',pv],['#nx',nx]].forEach(([sel,t])=>{const a=$(sel);if(t){a.href='#'+t.id;a.removeAttribute('aria-disabled');a.title=nameOf(t)}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}})}
+const menu=$('#menu'),curB=$('#cur');const openMenu=o=>{menu.hidden=!o;curB.setAttribute('aria-expanded',o)};
+curB.addEventListener('click',e=>{e.stopPropagation();openMenu(menu.hidden)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#menu'))openMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){openMenu(false);curB.focus()}});
+menu.addEventListener('click',e=>{if(e.target.closest('a'))openMenu(false)});
 const links=$$('#navs a');
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
  let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
