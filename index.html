@@ -167,9 +167,31 @@ article p{margin:0 0 1.05em}
 .tr .both{grid-column:1/-1;text-align:center;padding:8px;border-radius:8px;background:linear-gradient(270deg,color-mix(in srgb,var(--pj) 16%,transparent),color-mix(in srgb,var(--ps) 16%,transparent))}
 .tr .v{text-align:center;padding:8px;border-radius:8px;border:1.5px solid}
 .tr .v.j{border-color:var(--pj)}
-.sister.j,.tr .v.j{order:2}.tr .v.s{border-color:var(--ps)}
+.tr .v.s{border-color:var(--ps)}
 .tr:hover{background:var(--chip)}
 .traits.hl .tr:not(.pick){opacity:.35}.traits.hl .tr.pick{background:var(--chip)}
+.sub5{font:700 17px/1.3 Spectral,serif;margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.verse{font-size:16px;margin:0 0 12px}.verse mark{background:none;color:inherit;font-weight:600}
+.verse .vs{color:var(--ps)}.verse .vj{color:var(--pj)}.verse .vsep{color:var(--mute)}
+.pas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
+.pa{border:1.5px solid;border-radius:12px;padding:12px 10px;transition:background .2s}
+.pa.s{border-color:var(--ps)}.pa.j{border-color:var(--pj)}
+.pa .w{font-size:34px;line-height:1.4;background:none;padding:0;white-space:nowrap;overflow:hidden}
+.pa .tr2{font-size:17px;color:var(--mute);min-height:1.5em}
+.pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:15px}
+.mts svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--bg)}
+.mt-c{stroke-width:1.2;transition:fill .2s}
+.mt-s .mt-c{stroke:var(--ps)}.mt-j .mt-c{stroke:var(--pj)}
+.mt-s .c1{fill:color-mix(in srgb,var(--ps) 10%,transparent)}.mt-s .c2{fill:color-mix(in srgb,var(--ps) 18%,transparent)}.mt-s .c3{fill:color-mix(in srgb,var(--ps) 30%,transparent)}
+.mt-j .c1{fill:color-mix(in srgb,var(--pj) 10%,transparent)}.mt-j .c2{fill:color-mix(in srgb,var(--pj) 18%,transparent)}.mt-j .c3{fill:color-mix(in srgb,var(--pj) 30%,transparent)}
+.mt-lab,.mt-sub,.mt-town text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.mt-lab{font:700 15px Literata,serif;fill:var(--ink)}.mt-sub{font:13px Literata,serif;fill:var(--ink)}
+.mt-pk{stroke:var(--card);stroke-width:1.5}.mt-s .mt-pk{fill:var(--ps)}.mt-j .mt-pk{fill:var(--pj)}
+.mt-town circle{fill:var(--ink)}.mt-town text{font:italic 13px Literata,serif;fill:var(--ink)}
+.mt-scale line{stroke:var(--ink);stroke-width:2}.mt-scale text{font:12px Literata,serif;fill:var(--mute)}
+.mt-n{font:700 13px Literata,serif;fill:var(--mute)}
+#torah [data-tw].hot{background:color-mix(in srgb,var(--chip) 70%,transparent)}
+#torah g[data-tw].hot .c3{fill-opacity:1;stroke-width:2.4}
+@media(max-width:600px){.mt-lab{font-size:27px}.mt-sub{font-size:20px}.mt-town text{font-size:21px}.mt-scale text,.mt-n{font-size:19px}}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:Spectral,serif;font-size:16px}
@@ -250,23 +272,29 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <p>DNA can show who the Samaritans descend from. It cannot show when their Torah was written, so the second claim has to be tested with texts.</p>
 <p>The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish version, in about 6,000 places, but only about forty are major (<a class="c" href="#b-hjelm20" data-k="hjelm20">Hjelm, 2020, p.1</a>). The most important concern the place of worship.</p>
 <figure class="fig" id="torah">
-<figcaption><b>Table 2. The two Torahs compared: twin sisters, <span class="hb" lang="he">תְּאוֹמוֹת</span> (<i>te’omot</i>)</b></figcaption>
-<p class="fem">The word <i>Torah</i> (<span class="hb" lang="he">תּוֹרָה</span>) is feminine in Hebrew, so the two versions are drawn here as twin sisters: in Hebrew, <i>te’omot</i> (<span class="hb" lang="he">תְּאוֹמוֹת</span>), the feminine plural of <i>te’omah</i>, ‘twin’.</p>
+<figcaption><b>Table 2. The two Torahs compared: twin sisters</b></figcaption>
 <div class="sis">
-<div class="sister j"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="66" text-anchor="middle" class="nm hb">תורה</text></svg><h4>The Jewish twin</h4><p>Masoretic Text</p></div>
-<div class="sister s"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="64" text-anchor="middle" class="nm sm" textLength="84" lengthAdjust="spacingAndGlyphs">&#x0815;&#x0805;&#x0813;&#x0804;</text></svg><h4>The Samaritan twin</h4><p>Samaritan Pentateuch</p></div>
+<div class="sister s" data-tw="s"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="64" text-anchor="middle" class="nm sm" textLength="84" lengthAdjust="spacingAndGlyphs">&#x0815;&#x0805;&#x0813;&#x0804;</text></svg><h4>The Samaritan twin</h4><p>Samaritan Pentateuch</p></div>
+<div class="sister j" data-tw="j"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="66" text-anchor="middle" class="nm hb">תורה</text></svg><h4>The Jewish twin</h4><p>Masoretic Text</p></div>
 </div>
+
+<h5 class="sub5">Where to build the altar: Deuteronomy 27:4</h5>
+<p class="verse">‘Therefore it shall be when ye be gone over Jordan, that ye shall set up these stones, which I command you this day, <mark>in mount <span class="vs">Gerizim</span><span class="vsep"> / </span><span class="vj">Ebal</span></mark>, and thou shalt plaister them with plaister.’</p>
+<div class="pas">
+<div class="pa s" data-tw="s"><div class="w sm" dir="rtl" lang="smp">&#x0801;&#x0804;&#x0813;&#x0802;&#x0813;&#x0809;&#x0806;&#x0809;&#x080C;</div><div class="tr2 hb" dir="rtl" lang="he">בהרגריזים</div><p><b>‘on Mount Gerizim’</b>In Samaritan letters, from Old Hebrew</p></div>
+<div class="pa j" data-tw="j"><div class="w hb" dir="rtl" lang="he">בהר עיבל</div><div class="tr2">&nbsp;</div><p><b>‘on Mount Ebal’</b>In square letters, from Aramaic</p></div>
+</div>
+<p class="note">English from the King James Version (1611), which follows the Masoretic Text. The Samaritan writes the mountain’s name as one word with the preposition; underneath it is the same word in square letters.</p>
+
+<h5 class="sub5">The two mountains</h5>
+<div class="mts"><svg id="mtsvg" viewBox="0 0 560 330" role="img" aria-label="Map of Mount Ebal to the north and Mount Gerizim to the south, facing each other across the valley of Nablus and ancient Shechem, about 3.7 kilometres apart"></svg></div>
+<p class="note">Mount Ebal (935 m) and Mount Gerizim (881 m) face each other across the valley of Nablus, the site of ancient Shechem. Contours are simplified.</p>
+
 <div class="traits">
 <div class="tr same"><p class="lab">Family likeness</p><div class="both">Flood, Babel and exodus: present in both</div></div>
-<div class="tr diff"><p class="lab">Altar in Deuteronomy 27:4</p><div class="v j">Mount Ebal</div><div class="v s">Mount Gerizim</div></div>
-<div class="tr diff"><p class="lab">Ten Commandments</p><div class="v j">No command about Gerizim</div><div class="v s">Adds a command to build an altar there</div></div>
-<div class="tr diff"><p class="lab">Script</p><div class="v j">Square letters, from Aramaic</div><div class="v s">Samaritan letters, from Old Hebrew</div></div>
+<div class="tr diff"><p class="lab">Ten Commandments</p><div class="v s" data-tw="s">Adds a command to build an altar on Gerizim</div><div class="v j" data-tw="j">No command about Gerizim</div></div>
 </div>
-<div class="seg" role="group" aria-label="Highlight">
-<span>Highlight</span>
-<button data-h="diff" aria-pressed="false">Where they differ</button><button data-h="same" aria-pressed="false">Family likeness</button>
-</div>
-<p class="note">Each twin’s scroll shows the word <i>Torah</i> in her own script. Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.</p>
+<p class="note">Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.</p>
 </figure>
 
 <p>Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (<a class="c" href="#b-skehan" data-k="skehan">4Q22, pp.53–130</a>), and Kartveit sees it as an ancestor of the Samaritan text (<a class="c" href="#b-kartveit" data-k="kartveit">Kartveit, 2019, p.7</a>). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (<a class="c" href="#b-hjelm15" data-k="hjelm15">Hjelm, 2015, pp.231–232, 239</a>).</p>
@@ -471,9 +499,22 @@ $$('#pies .pie').forEach(pie=>{const g=P[pie.dataset.g];const ct=$('.ct',pie),cs
  const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
  $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(lock));e.addEventListener('click',()=>{lock=lock===e.dataset.i?null:e.dataset.i;show(lock)});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
 
-// Torah sisters
-const trs=$('#torah .traits');
-$$('#torah .seg button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#torah .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));trs.classList.toggle('hl',on);$$('.tr',trs).forEach(r=>r.classList.toggle('pick',on&&r.classList.contains(b.dataset.h)))}));
+// Torah twins: mountain map and linked highlighting
+{
+const svg=$('#mtsvg'),W=560,H=330,L0=35.205,L1=35.345,T1=32.258,T0=32.177;
+const X=l=>(l-L0)/(L1-L0)*W,Y=t=>(T1-t)/(T1-T0)*H;
+const ell=(cx,cy,rx,ry,rot,cls)=>`<ellipse class="mt-c ${cls}" cx="${X(cx)}" cy="${Y(cy)}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${X(cx)} ${Y(cy)})"/>`;
+const mtn=(k,cx,cy,rot,s,pk,name,h,lx,ly,anc)=>`<g class="mt-${k}" data-tw="${k}">${ell(cx,cy,150*s,52*s,rot,'c1')}${ell(cx+.003,cy,100*s,34*s,rot,'c2')}${ell(pk[0],pk[1],46*s,17*s,rot,'c3')}<path class="mt-pk" d="M${X(pk[0])-8} ${Y(pk[1])+6}L${X(pk[0])} ${Y(pk[1])-9}L${X(pk[0])+8} ${Y(pk[1])+6}Z"/><text class="mt-lab" x="${X(pk[0])+lx}" y="${Y(pk[1])+ly}" text-anchor="${anc}">${name}</text><text class="mt-sub" x="${X(pk[0])+lx}" y="${Y(pk[1])+ly}" dy="1.3em" text-anchor="${anc}">${h}</text></g>`;
+const town=(lo,la,n,dx,dy,anc)=>`<g class="mt-town"><circle cx="${X(lo)}" cy="${Y(la)}" r="3.5"/><text x="${X(lo)+dx}" y="${Y(la)+dy}" text-anchor="${anc}">${n}</text></g>`;
+const km=W/((L1-L0)*94.3);
+svg.innerHTML=mtn('j',35.262,32.2365,-8,1.05,[35.2733,32.234],'Mount Ebal','935 m · altar here in the Jewish Torah',0,-50,'middle')+
+ mtn('s',35.262,32.1985,-6,1,[35.2733,32.2009],'Mount Gerizim','881 m · altar here in the Samaritan Torah',0,34,'middle')+
+ town(35.262,32.2205,'Nablus',-8,4,'end')+town(35.2849,32.2134,'Shechem (Tell Balata)',8,4,'start')+
+ `<g class="mt-scale"><line x1="${W-20-km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-km}" y1="${H-25}" x2="${W-20-km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-km/2}" y="${H-28}" text-anchor="middle">1 km</text></g><text class="mt-n" x="20" y="26">N ↑</text>`;
+const fig=$('#torah');
+const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
+$$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));e.addEventListener('mouseenter',()=>on(true));e.addEventListener('mouseleave',()=>on(false))});
+}
 
 // scripts
 const fig=$('#script');let locked=null;
