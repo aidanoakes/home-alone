@@ -6,7 +6,7 @@ Samaritan DNA and the Babylonian Torah
 
 The Samaritans are a small community who worship on Mount Gerizim and keep their own version of the Torah. They say they descend from the Israelites of the northern kingdom. An old rival account says they descend from foreigners, whom Assyria moved into the region after conquering that kingdom in about 722 BCE.
 
-A second claim concerns the Torah itself. In 586 BCE Babylon destroyed Jerusalem and took many of Judah’s people into exile. Smith-Christopher reads Genesis as a form of resistance to empire, shaped during the exile or later (Smith-Christopher, 2023, pp.13–14). Sparks argues that the Torah’s priestly writers deliberately imitated Mesopotamian texts (Sparks, 2007, p.625). On the strongest version of this view, the Torah was born in Babylon.
+A second claim concerns the Torah itself. In 586 BCE Babylon destroyed Jerusalem and took many of Judah’s people into exile. Smith-Christopher reads Genesis as a form of resistance to empire, shaped during the exile or later (Smith-Christopher, 2023, §1.1.1.3). Sparks argues that the Torah’s priestly writers deliberately imitated Mesopotamian texts (Sparks, 2007, p.625). On the strongest version of this view, the Torah was born in Babylon.
 
 The two claims are connected. If the Samaritans descend from foreign settlers, they probably borrowed Judah’s scripture, and it tells us little about where its stories began. If they descend from northern Israelites, their ancestors may have known some of those stories before Judah went into exile. This essay uses DNA to test the first claim and ancient texts to test the second. It argues that foreign settlers did not replace the Israelites of Samaria, and that the exodus story was probably told in the north before Babylon.
 
