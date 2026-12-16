@@ -29,15 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hi{max-width:1160px;margin:0 auto;position:relative}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
 .hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
-.claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:36px 0 0}
-.claim{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 20px}
-.claim h3{font-size:22px;font-weight:700;margin:4px 0 8px}
-.claim .t{font-size:14px;color:#c9d7f3;margin:0}
-.claim p{margin:0 0 10px;font-size:16px}
-.claim button{background:#fff;color:var(--lapis);border:0;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;min-height:44px}
-.claim .v{display:none;margin:12px 0 0;padding:12px 14px;background:rgba(0,0,0,.18);border-radius:10px;font-size:16px}
-.claim.open .v{display:block}.claim .v a{color:#fff}
-.tl{margin:40px 0 0}
+.tl{margin:44px 0 0}
 .tl .t{font-size:14px;color:#c9d7f3;margin:0 0 10px}
 .track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.4)}
@@ -53,22 +45,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="hi">
 <h1>{{TITLE}}</h1>
 <p class="sub">{{SUB}}</p>
-<div class="claims">
-<div class="claim" id="cl1">
-<p class="t">Claim one · tested with DNA</p>
-<h3>The Samaritans descend from foreign settlers</h3>
-<p>Assyria moved foreigners into Samaria after about 722 BCE. Are they the Samaritans’ ancestors?</p>
-<button aria-expanded="false" aria-controls="v1">Show the verdict</button>
-<div class="v" id="v1"><b>Not supported.</b> In the male line Samaritans are close to Jews, and wholesale replacement is very unlikely. <a href="#s6">See sections 4–6</a></div>
-</div>
-<div class="claim" id="cl2">
-<p class="t">Claim two · tested with texts</p>
-<h3>The Torah was born in Babylon</h3>
-<p>Was it written by Judah’s exiles after 586 BCE, as an answer to their captors?</p>
-<button aria-expanded="false" aria-controls="v2">Show the verdict</button>
-<div class="v" id="v2"><b>Only partly right.</b> Exiles edited it, but the exodus was probably told in the north before Judah fell. <a href="#s11">See the conclusion</a></div>
-</div>
-</div>
 <nav class="tl" aria-label="Timeline">
 <p class="t">Timeline · select a date to go to its section</p>
 <div class="track">
@@ -217,8 +193,6 @@ footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;pa
 const BIB={{BIBJS}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-// verdicts
-$$('.claim button').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.claim');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide the verdict':'Show the verdict'}));
 
 // citations link to the bibliography; a button returns to the reading spot
 let ret=null;const back=$('#back');
