@@ -6,8 +6,9 @@
 <title>The People Who Stayed</title>
 <meta name="claude:search" content="An interactive essay on Samaritan origins, testing with DNA whether the Samaritans descend from Assyrian settlers and testing with ancient texts whether the Torah was born in the Babylonian exile. Readers move along a timeline, open each citation to see its full reference, and explore figures on genetic distance, lineages and the Hebrew, Samaritan and square scripts. Styled like a long-form magazine feature in lapis blue.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Fondamento&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Maseltov;src:url(data:font/woff2;base64,{{FONT}}) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--ps:light-dark(#b3262e,#e5676b);--chip:light-dark(#e8eef9,#1f2a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -27,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{background:var(--lapis);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);pointer-events:none}
 .hi{max-width:1160px;margin:0 auto;position:relative}
-.hero h1{font:400 clamp(40px,7vw,78px)/1.05 Fondamento,Spectral,serif;letter-spacing:.01em}
+.hero h1{font:400 clamp(40px,7vw,78px)/1.05 Maseltov,Spectral,serif;letter-spacing:.01em}
 .hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
 .claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:36px 0 0}
 .claim{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 20px}
@@ -109,8 +110,8 @@ main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-tem
 article{width:100%;max-width:700px}
 section{padding:32px 0 8px;border-bottom:1px solid var(--line)}
 section:last-child{border:0}
-h2{font:400 clamp(28px,4vw,38px)/1.15 Fondamento,Spectral,serif;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
-h2 .n{color:var(--acc);font-size:.8em;flex:none}
+h2{font:400 clamp(28px,4vw,38px)/1.15 Maseltov,Spectral,serif;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2 .n{color:var(--acc);font:700 .8em Spectral,Georgia,serif;flex:none}
 article p{margin:0 0 1.05em}
 .c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:underline dotted 1.5px;text-underline-offset:3px;font-size:inherit;line-height:inherit;border-radius:3px}
 .c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
@@ -188,7 +189,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <style>
 .bib{background:var(--card);border-top:1px solid var(--line)}
 .bib .in{max-width:760px;margin:0 auto;padding:44px 20px 60px}
-.bib h2{font:400 clamp(28px,4vw,38px)/1.15 Fondamento,Spectral,serif}
+.bib h2{font:400 clamp(28px,4vw,38px)/1.15 Maseltov,Spectral,serif}
 .bib h3{font-size:22px;margin:28px 0 10px}
 .bib ol{list-style:none;padding:0;margin:0}
 .bib li{padding:12px 14px;border-radius:10px;font-size:15.5px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
