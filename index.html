@@ -179,19 +179,20 @@ article p{margin:0 0 1.05em}
 .pa .w{font-size:34px;line-height:1.4;background:none;padding:0;white-space:nowrap;overflow:hidden}
 .pa .tr2{font-size:17px;color:var(--mute);min-height:1.5em}
 .pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:15px}
-.mts svg{display:block;width:100%;height:auto;border-radius:12px;background:var(--bg)}
-.mt-c{stroke-width:1.2;transition:fill .2s}
-.mt-s .mt-c{stroke:var(--ps)}.mt-j .mt-c{stroke:var(--pj)}
-.mt-s .c1{fill:color-mix(in srgb,var(--ps) 10%,transparent)}.mt-s .c2{fill:color-mix(in srgb,var(--ps) 18%,transparent)}.mt-s .c3{fill:color-mix(in srgb,var(--ps) 30%,transparent)}
-.mt-j .c1{fill:color-mix(in srgb,var(--pj) 10%,transparent)}.mt-j .c2{fill:color-mix(in srgb,var(--pj) 18%,transparent)}.mt-j .c3{fill:color-mix(in srgb,var(--pj) 30%,transparent)}
-.mt-lab,.mt-sub,.mt-town text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.mt-lab{font:700 15px Literata,serif;fill:var(--ink)}.mt-sub{font:13px Literata,serif;fill:var(--ink)}
-.mt-pk{stroke:var(--card);stroke-width:1.5}.mt-s .mt-pk{fill:var(--ps)}.mt-j .mt-pk{fill:var(--pj)}
-.mt-town circle{fill:var(--ink)}.mt-town text{font:italic 13px Literata,serif;fill:var(--ink)}
+.mts svg{display:block;width:100%;height:auto;border-radius:12px}
+.mt-sea{fill:light-dark(#cfe0ef,#13263c)}.mt-land{fill:light-dark(#f4f0e6,#232a36);stroke:light-dark(#9bb3c9,#3d5673);stroke-width:1}
+.mt-lake{fill:light-dark(#cfe0ef,#13263c);stroke:light-dark(#9bb3c9,#3d5673);stroke-width:1}.mt-riv{fill:none;stroke:light-dark(#6f9ac2,#5f8fc0);stroke-width:1.6}
+.mt-wl{font:italic 13px Literata,serif;fill:light-dark(#4e6e8e,#8fb2d6)}
+.mt-lab,.mt-sub,.mt-town text{paint-order:stroke;stroke:light-dark(#f4f0e6,#232a36);stroke-width:5px;stroke-linejoin:round}
+.mt-lab{font:700 15px Literata,serif;fill:var(--ink)}.mt-sub{font:13px Literata,serif;fill:var(--ink)}
+.mt-pk{stroke:light-dark(#f4f0e6,#232a36);stroke-width:1.5}.mt-s .mt-pk{fill:var(--ps)}.mt-j .mt-pk{fill:var(--pj)}
+.mt-halo{fill:none;stroke-width:2.4;opacity:0;transition:opacity .2s}.mt-s .mt-halo{stroke:var(--ps)}.mt-j .mt-halo{stroke:var(--pj)}
+#torah g[data-tw].hot .mt-halo{opacity:1}
+.mt-town circle{fill:var(--ink)}.mt-town text{font:13px Literata,serif;fill:var(--ink)}
 .mt-scale line{stroke:var(--ink);stroke-width:2}.mt-scale text{font:12px Literata,serif;fill:var(--mute)}
 .mt-n{font:700 13px Literata,serif;fill:var(--mute)}
 #torah [data-tw].hot{background:color-mix(in srgb,var(--chip) 70%,transparent)}
-#torah g[data-tw].hot .c3{fill-opacity:1;stroke-width:2.4}
-@media(max-width:600px){.mt-lab{font-size:27px}.mt-sub{font-size:20px}.mt-town text{font-size:21px}.mt-scale text,.mt-n{font-size:19px}}
+@media(max-width:600px){.mt-x{display:none}.mt-lab{font-size:24px}.mt-sub{font-size:18px}.mt-town text{font-size:20px}.mt-scale text,.mt-n,.mt-wl{font-size:18px}}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:Spectral,serif;font-size:16px}
@@ -287,8 +288,8 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <p class="note">English from the King James Version (1611), which follows the Masoretic Text. The Samaritan writes the mountain’s name as one word with the preposition; underneath it is the same word in square letters.</p>
 
 <h5 class="sub5">The two mountains</h5>
-<div class="mts"><svg id="mtsvg" viewBox="0 0 560 330" role="img" aria-label="Map of Mount Ebal to the north and Mount Gerizim to the south, facing each other across the valley of Nablus and ancient Shechem, about 3.7 kilometres apart"></svg></div>
-<p class="note">Mount Ebal (935 m) and Mount Gerizim (881 m) face each other across the valley of Nablus, the site of ancient Shechem. Contours are simplified.</p>
+<div class="mts"><svg id="mtsvg" viewBox="0 0 560 517" role="img" aria-label="Map of the central hill country showing Mount Ebal and Mount Gerizim facing each other at Shechem, between Samaria to the north-west and Jerusalem to the south"></svg></div>
+<p class="note">Mount Ebal (935 m) and Mount Gerizim (881 m) face each other across the narrow valley of Shechem, today’s Nablus, about 4 km apart. Coastline, rivers and lakes © OpenStreetMap contributors (ODbL).</p>
 
 <div class="traits">
 <div class="tr same"><p class="lab">Family likeness</p><div class="both">Flood, Babel and exodus: present in both</div></div>
@@ -501,16 +502,17 @@ $$('#pies .pie').forEach(pie=>{const g=P[pie.dataset.g];const ct=$('.ct',pie),cs
 
 // Torah twins: mountain map and linked highlighting
 {
-const svg=$('#mtsvg'),W=560,H=330,L0=35.205,L1=35.345,T1=32.258,T0=32.177;
-const X=l=>(l-L0)/(L1-L0)*W,Y=t=>(T1-t)/(T1-T0)*H;
-const ell=(cx,cy,rx,ry,rot,cls)=>`<ellipse class="mt-c ${cls}" cx="${X(cx)}" cy="${Y(cy)}" rx="${rx}" ry="${ry}" transform="rotate(${rot} ${X(cx)} ${Y(cy)})"/>`;
-const mtn=(k,cx,cy,rot,s,pk,name,h,lx,ly,anc)=>`<g class="mt-${k}" data-tw="${k}">${ell(cx,cy,150*s,52*s,rot,'c1')}${ell(cx+.003,cy,100*s,34*s,rot,'c2')}${ell(pk[0],pk[1],46*s,17*s,rot,'c3')}<path class="mt-pk" d="M${X(pk[0])-8} ${Y(pk[1])+6}L${X(pk[0])} ${Y(pk[1])-9}L${X(pk[0])+8} ${Y(pk[1])+6}Z"/><text class="mt-lab" x="${X(pk[0])+lx}" y="${Y(pk[1])+ly}" text-anchor="${anc}">${name}</text><text class="mt-sub" x="${X(pk[0])+lx}" y="${Y(pk[1])+ly}" dy="1.3em" text-anchor="${anc}">${h}</text></g>`;
-const town=(lo,la,n,dx,dy,anc)=>`<g class="mt-town"><circle cx="${X(lo)}" cy="${Y(la)}" r="3.5"/><text x="${X(lo)+dx}" y="${Y(la)+dy}" text-anchor="${anc}">${n}</text></g>`;
+const G10={"W": 560, "H": 517, "L0": 34.6, "L1": 35.75, "T0": 31.65, "T1": 32.55, "land": "M456.6 450.6L442.1 458L426.1 452L431.1 472.1L431.4 482.8L420.7 485.6L412.4 493.6L413.3 515.1L399.3 532.3L399.3 545.7L467.6 545.7L472.9 536.5L473.4 515.1L476.1 493.6L479.8 482.8L478.4 472.1L478.2 450.6L456.6 450.6ZM584.3 -28.7L584.3 545.7L-24.3 545.7L-24.3 502L-21.5 496.8L-21.7 499.7L-18.5 495.7L3.6 455.8L13.4 435.3L12.6 434.2L13.1 434.8L13.1 434.7L14.1 435.7L14.1 432.7L19.6 421.3L17.2 417.9L16.8 416.1L18.2 405.3L17 416.2L19.7 420.3L21.4 418.7L19.7 416.1L22.3 416.5L20.1 414.3L23.3 415L19.4 412.8L24.5 412.5L21.4 411.2L21.5 409.8L25.3 409.1L25.6 408.8L25.2 408.2L25.4 405.5L25.4 408.2L26.1 408.1L45.3 360.3L52.6 349L66.1 309.7L70.6 289L77.8 280.2L81 265.5L81.6 267.1L85.6 257.1L85.7 255.9L84.3 254L84.4 253.2L85.5 255.5L86.3 255.6L84.9 253.7L89.2 245.5L95.1 225.2L93.8 224.4L94.3 222.3L94.7 224.5L105.5 189.1L114.4 151L121.1 151L121.1 136.3L116.8 140.5L119.4 129.7L122.7 129.7L121.1 123L121 122.9L138.2 49.2L136.7 47.2L136 44L138 47.3L138.9 44.6L136.9 44.1L138.4 44.2L140.3 37.9L140.6 27.1L144.1 22.6L151.5 -13L152.3 -18L163.9 -4.7L163.9 -28.7L161.8 -28.7L153.7 -21.7L153.2 -22.2L153.2 -21.2L152.8 -20.9L154 -28.7L584.3 -28.7Z", "lakes": "M456.6 450.6L478.2 450.6L478.4 472.1L479.8 482.8L476.1 493.6L473.4 515.1L472.9 536.5L467.6 545.7L399.3 545.7L399.3 532.3L413.3 515.1L412.4 493.6L420.7 485.6L431.4 482.8L431.1 472.1L426.1 452L442.1 458L456.6 450.6Z", "rivers": "M429.3 545.7L429.3 502.9L464.3 451.2M475.5 -28.7L464.3 89.3L481.9 182.3L446.8 254.7L446.8 327.1L464.3 451.2"};
+const svg=$('#mtsvg'),{W,H,L0,L1,T0,T1}=G10;
+const X=l=>(l-L0)/(L1-L0)*W,Y=t=>(T1-t)/(T1-T0)*H,P=(lo,la)=>[X(lo),Y(la)];
+const pk=(k,lo,la,name,sub,dy)=>{const [x,y]=P(lo,la);return `<g class="mt-${k}" data-tw="${k}"><circle class="mt-halo" cx="${x}" cy="${y}" r="12"/><path class="mt-pk" d="M${x-7} ${y+5}L${x} ${y-8}L${x+7} ${y+5}Z"/><text class="mt-lab" x="${x+14}" y="${y+dy}">${name}</text><text class="mt-sub" x="${x+14}" y="${y+dy}" dy="1.25em">${sub}</text></g>`};
+const town=(lo,la,n,dx,dy,anc)=>{const [x,y]=P(lo,la);return `<g class="mt-town"><circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc}">${n}</text></g>`};
 const km=W/((L1-L0)*94.3);
-svg.innerHTML=mtn('j',35.262,32.2365,-8,1.05,[35.2733,32.234],'Mount Ebal','935 m · altar here in the Jewish Torah',0,-50,'middle')+
- mtn('s',35.262,32.1985,-6,1,[35.2733,32.2009],'Mount Gerizim','881 m · altar here in the Samaritan Torah',0,34,'middle')+
- town(35.262,32.2205,'Nablus',-8,4,'end')+town(35.2849,32.2134,'Shechem (Tell Balata)',8,4,'start')+
- `<g class="mt-scale"><line x1="${W-20-km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-km}" y1="${H-25}" x2="${W-20-km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-km/2}" y="${H-28}" text-anchor="middle">1 km</text></g><text class="mt-n" x="20" y="26">N ↑</text>`;
+svg.innerHTML=`<rect class="mt-sea" width="${W}" height="${H}"/><path class="mt-land" d="${G10.land}"/><path class="mt-lake" d="${G10.lakes}"/><path class="mt-riv" d="${G10.rivers}"/>`+
+ `<text class="mt-wl" x="${X(34.72)}" y="${Y(32.15)}">Mediterranean</text><text class="mt-wl" x="${X(35.62)}" y="${Y(32.05)}" transform="rotate(-82 ${X(35.62)} ${Y(32.05)})">Jordan</text><text class="mt-wl" x="${X(35.5)}" y="${Y(31.7)}" text-anchor="middle">Dead Sea</text>`+
+ town(35.19,32.276,'Samaria',-9,4,'end')+town(35.2296,31.7767,'Jerusalem',9,4,'start')+town(35.2849,32.2134,'Shechem',-30,4,'end')+
+ pk('j',35.2733,32.234,'Mount Ebal','935 m<tspan class="mt-x"> · altar in the Jewish Torah</tspan>',-14)+pk('s',35.2733,32.2009,'Mount Gerizim','881 m<tspan class="mt-x"> · altar in the Samaritan Torah</tspan>',14)+
+ `<g class="mt-scale"><line x1="${W-20-10*km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-10*km}" y1="${H-25}" x2="${W-20-10*km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-5*km}" y="${H-28}" text-anchor="middle">10 km</text></g><text class="mt-n" x="${W-28}" y="26">N ↑</text>`;
 const fig=$('#torah');
 const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
 $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));e.addEventListener('mouseenter',()=>on(true));e.addEventListener('mouseleave',()=>on(false))});
