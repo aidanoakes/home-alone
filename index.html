@@ -373,9 +373,9 @@ const C={sam:[35.19,32.28],jer:[35.23,31.78],bab:[44.42,32.54],nin:[43.15,36.36]
 const city=(k,n,dx,dy,anc)=>{const [x,y]=pt(C[k]);return `<g class="city"><circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc||'start'}">${n}</text></g>`};
 const curve=(a,b,bend,cls,id)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;return `<path class="mv ${cls}" data-m="${id}" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" marker-end="url(#ah-${cls})"/>`};
 const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria, c.722 BCE',p:[[C.sam,C.goz,.18],[C.sam,C.nin,.12]],t:'c.722 BCE: deported',o:[18,-2]},
- {id:'set',cls:'set',k:'Settlers brought into Samaria',p:[[C.bab,C.sam,.12],[C.ham,C.sam,-.25]],t:'settlers brought in',o:[0,-8]},
+ {id:'set',cls:'set',k:'Settlers brought into Samaria, after c.722 BCE',p:[[C.bab,C.sam,.12],[C.ham,C.sam,-.25]],t:'after c.722 BCE: settlers',o:[0,-8]},
  {id:'exi',cls:'exi',k:'Judah exiled to Babylon, 586 BCE',p:[[C.jer,C.bab,.10]],t:'586 BCE: exile',o:[0,16]},
- {id:'ret',cls:'ret',k:'Exiles return to Jerusalem',p:[[C.bab,C.jer,-.24]],t:'the return',o:[0,18]}];
+ {id:'ret',cls:'ret',k:'Exiles return to Jerusalem, from 538 BCE',p:[[C.bab,C.jer,-.24]],t:'from 538 BCE: the return',o:[0,18]}];
 const mid=(a,b,bend)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const dx=x2-x1,dy=y2-y1;const cx=(x1+x2)/2-dy*bend,cy=(y1+y2)/2+dx*bend;return [.25*x1+.5*cx+.25*x2,.25*y1+.5*cy+.25*y2]};
 const col={dep:'#fff',set:'#ffd27a',exi:'#9fe3dc',ret:'#9fe3dc'};
 const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
