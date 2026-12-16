@@ -38,14 +38,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map .city circle{fill:#fff}.map .city text,.map .lbl{fill:#fff;font:13px Literata,serif}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
 .map .stay circle.r{fill:none;stroke:#ff9a9e;stroke-width:2}.map .stay circle.d{fill:#ff9a9e}.map .stay text{fill:#ffd1d3;font:600 13px Literata,serif}
 .map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
-.map .mv.dep{stroke:#fff}.map .mv.set{stroke:#ffd27a;stroke-dasharray:7 6}.map .mv.exi{stroke:#9fe3dc}.map .mv.ret{stroke:#9fe3dc;stroke-dasharray:2 6}
+.map .mv{stroke:#ffd27a}
 .map .mv:not(.on),.map .mvl:not(.on){display:none}
-.mvl{fill:#fff;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
+.mvl{fill:#ffd27a;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
 .map .note{font:italic 500 11.5px Literata,serif}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
 .mkeys button{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
-.mkeys button[aria-pressed=true]{background:rgba(255,255,255,.2);border:2px solid #fff;font-weight:600}
+.mkeys button[aria-pressed=true]{background:rgba(255,210,122,.16);border:2px solid #ffd27a;color:#ffd27a;font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:#c9d7f3;font-size:13px;margin:8px 0 0}
 @media(max-width:600px){.map .city text,.map .stay text{font-size:19px}.map .mvl,.map .rl{display:none}}
@@ -240,7 +240,7 @@ const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria, c.722 BCE',r:[R(
  {id:'exi',cls:'exi',k:'Judah exiled to Babylon, 586 BCE',r:[R(['jer','meg',...north,...down,'bab'])],t:'586 BCE: exile',at:[41.2,34.05],a:'middle'},
  {id:'ret',cls:'ret',k:'Exiles return to Jerusalem, from 538 BCE',r:[R(['bab','sip',...down.slice().reverse(),'car','ale','ham','dam','haz','meg','jer'])],t:'from 538 BCE: the return',at:[41.2,34.05],a:'middle'}];
 const smooth=pts=>{const q=pts.map(pt);let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;for(let i=0;i<q.length-1;i++){const p0=q[i-1]||q[i],p1=q[i],p2=q[i+1],p3=q[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/9,p1[1]+(p2[1]-p0[1])/9],c2=[p2[0]-(p3[0]-p1[0])/9,p2[1]-(p3[1]-p1[1])/9];d+=`C${c1.map(v=>v.toFixed(1))} ${c2.map(v=>v.toFixed(1))} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
-const col={dep:'#fff',set:'#ffd27a',exi:'#9fe3dc',ret:'#9fe3dc'};
+const col={dep:'#ffd27a',set:'#ffd27a',exi:'#ffd27a',ret:'#ffd27a'};
 const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker><marker id="am-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" fill="${c}"/></marker>`).join('')+'</defs>';
 const [sx,sy]=pt(C.sam);
 $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.land}"/><path class="lake" d="${GEO.lakes}"/><path class="riv" d="${GEO.rivers}"/>`+
@@ -249,7 +249,7 @@ $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.la
  city('jer','Jerusalem',-8,16,'end')+city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+
  `<text class="mvl note" data-m="set" x="${W-12}" y="${H-14}" text-anchor="end">From Babylon, Cuthah and Hamath (2 Kgs 17:24). Avva and Sepharvaim cannot be placed with confidence.</text>`+`<g class="stay"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g>`);
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
-$('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false">${sw(m)}${m.k}</button>`).join('');
+$('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false">${m.k}</button>`).join('');
 const mp=$('#map');
 const pick=id=>{$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id))};
 $$('#mkeys button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
