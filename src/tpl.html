@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:Maseltov;src:url(data:font/woff2;base64,{{FONT}}) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--ps:light-dark(#b3262e,#e5676b);--chip:light-dark(#e8eef9,#1f2a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -28,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{background:var(--lapis);color:#fff;padding:56px 20px 44px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px),repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px);pointer-events:none}
 .hi{max-width:1160px;margin:0 auto;position:relative}
-.hero h1{font:400 clamp(40px,7vw,78px)/1.05 Maseltov,Spectral,serif;letter-spacing:.01em}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
 .hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
 .claims{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:36px 0 0}
 .claim{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:18px 20px}
@@ -110,7 +109,7 @@ main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-tem
 article{width:100%;max-width:700px}
 section{padding:32px 0 8px;border-bottom:1px solid var(--line)}
 section:last-child{border:0}
-h2{font:400 clamp(28px,4vw,38px)/1.15 Maseltov,Spectral,serif;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
+h2{font-size:clamp(28px,4vw,38px);font-weight:700;margin:0 0 18px;display:flex;gap:14px;align-items:baseline}
 h2 .n{color:var(--acc);font:700 .8em Spectral,Georgia,serif;flex:none}
 article p{margin:0 0 1.05em}
 .c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:underline dotted 1.5px;text-underline-offset:3px;font-size:inherit;line-height:inherit;border-radius:3px}
@@ -189,7 +188,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <style>
 .bib{background:var(--card);border-top:1px solid var(--line)}
 .bib .in{max-width:760px;margin:0 auto;padding:44px 20px 60px}
-.bib h2{font:400 clamp(28px,4vw,38px)/1.15 Maseltov,Spectral,serif}
+.bib h2{font-size:clamp(28px,4vw,38px)}
 .bib h3{font-size:22px;margin:28px 0 10px}
 .bib ol{list-style:none;padding:0;margin:0}
 .bib li{padding:12px 14px;border-radius:10px;font-size:15.5px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
@@ -209,20 +208,9 @@ footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;pa
 <footer>The People Who Stayed · Samaritan DNA and the Babylonian Torah</footer>
 
 <style>
-#pop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.28);padding:16px 18px 14px;z-index:20;font-size:15.5px;line-height:1.5;display:none}
-#pop.open{display:block}
-#pop .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
-#pop .lbl{font:700 15px Spectral,serif;color:var(--acc)}
-#pop .x{border:0;background:var(--chip);border-radius:50%;width:44px;height:44px;font-size:20px;flex:none}
-#pop .r{margin:0}#pop .r a{overflow-wrap:anywhere}
-#pop .more{margin:10px 0 0;font-size:14px;color:var(--mute)}
-#pop .more a{margin-right:8px}
+#back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;border:0;border-radius:999px;background:var(--lapis);color:#fff;padding:12px 20px;min-height:44px;font:600 15px Literata,serif;box-shadow:0 8px 28px rgba(0,0,0,.25)}
 </style>
-<div id="pop" role="dialog" aria-modal="false" aria-labelledby="poplbl">
-<div class="top"><span class="lbl" id="poplbl">Reference</span><button class="x" aria-label="Close">×</button></div>
-<p class="r" id="popr"></p>
-<p class="more" id="popm"></p>
-</div>
+<button id="back" hidden>← Back to where you were reading</button>
 
 <script>
 {
@@ -232,21 +220,10 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 // verdicts
 $$('.claim button').forEach(b=>b.addEventListener('click',()=>{const c=b.closest('.claim');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide the verdict':'Show the verdict'}));
 
-// citation popover
-const pop=$('#pop');let cur=null;
-function closePop(){pop.classList.remove('open');if(cur){cur.classList.remove('on');cur.focus({preventScroll:true});cur=null}}
-document.addEventListener('click',e=>{
-  const c=e.target.closest('.c');
-  if(c){e.preventDefault();e.stopPropagation();if(cur===c){closePop();return}
-    if(cur)cur.classList.remove('on');cur=c;c.classList.add('on');
-    const d=BIB[c.dataset.k];$('#poplbl').textContent=c.textContent;$('#popr').innerHTML=d.r;
-    $('#popm').innerHTML='Cited in '+d.s.map(s=>`<a href="#s${s}">§${s}</a>`).join('')+` · <a href="#b-${c.dataset.k}">In the bibliography</a>`;
-    pop.classList.add('open');$('.x',pop).focus({preventScroll:true});return}
-  if(!e.target.closest('#pop'))closePop();
-});
-$('.x',pop).addEventListener('click',closePop);
-$('#popm').addEventListener('click',e=>{if(e.target.tagName==='A'){pop.classList.remove('open');if(cur)cur.classList.remove('on');cur=null}});
-document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.classList.contains('c')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&pop.classList.contains('open'))closePop()});
+// citations link to the bibliography; a button returns to the reading spot
+let ret=null;const back=$('#back');
+document.addEventListener('click',e=>{const c=e.target.closest('.c');if(c){const sec=c.closest('#essay section');ret={id:sec?sec.id:'s1',y:scrollY,el:c}}});
+back.addEventListener('click',()=>{const r=ret;if(!r)return;ret=null;back.hidden=true;location.hash='#'+r.id;requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,r.y);r.el.focus({preventScroll:true})}))});
 
 // one section at a time, routed on the hash
 const pages=[...$$('#essay section'),$('#sources')],main=$('main'),hero=$('.hero'),allB=$('#all');
@@ -262,6 +239,8 @@ function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h
  document.body.classList.toggle('all',all);allB.setAttribute('aria-pressed',all);allB.textContent=all?'One at a time':'Show all';
  pages.forEach(p=>p.hidden=!all&&p!==page);main.hidden=!all&&page.id==='sources';
  setNav(page.id);
+ back.hidden=!(ret&&page.id==='sources');if(ret&&back.hidden&&page.id!==ret.id)ret=null;
+ if(back.hidden===false){const n=$('#essay #'+ret.id+' h2');back.textContent='← Back to section '+ret.id.slice(1)}
  if(!move)return;
  if(el&&el!==page){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
  else if(all)page.scrollIntoView();
