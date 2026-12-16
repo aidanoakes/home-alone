@@ -29,7 +29,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hi{max-width:1160px;margin:0 auto;position:relative}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.01em}
 .hero .sub{font:500 clamp(19px,2.4vw,26px)/1.3 Spectral,serif;margin:12px 0 0;color:#dbe6fb}
-.tl{margin:44px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.lede{color:#dbe6fb;font-size:17px;max-width:34em;margin:18px 0 0}
+.map{margin:0}.map svg{display:block;width:100%;height:auto}
+.map .sea{fill:rgba(255,255,255,.10)}.map .coast{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2}
+.map .riv{fill:none;stroke:rgba(150,200,255,.55);stroke-width:1.6}
+.map .city circle{fill:#fff}.map .city text,.map .lbl{fill:#fff;font:13px Literata,serif}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
+.map .stay circle.r{fill:none;stroke:#ff9a9e;stroke-width:2}.map .stay circle.d{fill:#ff9a9e}.map .stay text{fill:#ffd1d3;font:600 13px Literata,serif}
+.map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
+.map .mv.dep{stroke:#fff}.map .mv.set{stroke:#ffd27a;stroke-dasharray:7 6}.map .mv.exi{stroke:#9fe3dc}.map .mv.ret{stroke:#9fe3dc;stroke-dasharray:2 6}
+.map.f .mv:not(.on),.map.f .mvl:not(.on){opacity:.15}
+.mvl{fill:#fff;font:600 12px Literata,serif;transition:opacity .2s;paint-order:stroke;stroke:var(--lapis);stroke-width:4px}
+.mkeys{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.mkeys button{display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px}
+.mkeys button[aria-pressed=true]{background:#fff;color:var(--lapis)}
+.mkeys svg{width:26px;height:8px;flex:none}
+.map figcaption{color:#c9d7f3;font-size:13px;margin:8px 0 0}
+@media(max-width:600px){.map .city text,.map .stay text{font-size:19px}.map .mvl,.map .rl{display:none}}
+.tl{margin:36px 0 0}
 .tl .t{font-size:14px;color:#c9d7f3;margin:0 0 10px}
 .track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:rgba(255,255,255,.4)}
@@ -43,8 +61,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="hero">
 <div class="hi">
-<h1>{{TITLE}}</h1>
+<div class="top">
+<div><h1>{{TITLE}}</h1>
 <p class="sub">{{SUB}}</p>
+<p class="lede">In the 8th and 6th centuries BCE, Assyria and Babylon carried many of Israel’s and Judah’s people away, and the exile in Babylon became the start of the diaspora. This essay asks about those who stayed.</p></div>
+<figure class="map" id="map">
+<svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
+<div class="mkeys" id="mkeys"></div>
+<figcaption>Exile and those who stayed. Schematic map, not to scale. Select a movement to pick it out.</figcaption>
+</figure>
+</div>
 <nav class="tl" aria-label="Timeline">
 <p class="t">Timeline · select a date to go to its section</p>
 <div class="track">
@@ -193,6 +219,36 @@ footer{background:var(--lapis);color:#dbe6fb;font-size:14px;text-align:center;pa
 const BIB={{BIBJS}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
+
+// diaspora map
+{
+const W=560,H=360,X=l=>(l-31.6)/15.4*W,Y=t=>(38-t)/9*H,pt=([lo,la])=>[X(lo),Y(la)];
+const path=a=>a.map((q,i)=>(i?'L':'M')+pt(q).map(v=>v.toFixed(1)).join(' ')).join('');
+const coast=[[34.2,31.3],[34.75,32.1],[35.0,32.8],[35.2,33.3],[35.5,33.9],[35.8,34.4],[35.9,35.5],[36.0,36.0],[36.2,36.6],[35.6,36.7],[34.6,36.8],[31.6,36.6]];
+const sea=path([[31.6,29],[33.9,29],[34.2,31.3],...coast.slice(1),[31.6,36.6]])+'Z';
+const eup=[[38.0,37.4],[38.3,36.0],[39.0,35.9],[40.1,35.3],[41.0,34.4],[42.0,34.0],[43.6,33.2],[44.3,32.6],[45.3,31.6],[46.6,31.0]];
+const tig=[[40.5,37.9],[42.4,37.2],[43.1,36.4],[43.6,35.5],[43.9,34.5],[44.4,33.3],[45.5,32.5],[46.9,31.3]];
+const C={sam:[35.19,32.28],jer:[35.23,31.78],bab:[44.42,32.54],nin:[43.15,36.36],goz:[40.04,36.83],ham:[36.75,35.13],cut:[44.62,32.76]};
+const city=(k,n,dx,dy,anc)=>{const [x,y]=pt(C[k]);return `<g class="city"><circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc||'start'}">${n}</text></g>`};
+const curve=(a,b,bend,cls,id)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;return `<path class="mv ${cls}" data-m="${id}" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" marker-end="url(#ah-${cls})"/>`};
+const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria, c.722 BCE',p:[[C.sam,C.goz,.18],[C.sam,C.nin,.12]],t:'c.722 BCE: deported',o:[18,-2]},
+ {id:'set',cls:'set',k:'Settlers brought into Samaria',p:[[C.bab,C.sam,.12],[C.ham,C.sam,-.25]],t:'settlers brought in',o:[0,-8]},
+ {id:'exi',cls:'exi',k:'Judah exiled to Babylon, 586 BCE',p:[[C.jer,C.bab,.10]],t:'586 BCE: exile',o:[0,16]},
+ {id:'ret',cls:'ret',k:'Exiles return to Jerusalem',p:[[C.bab,C.jer,-.24]],t:'the return',o:[0,18]}];
+const mid=(a,b,bend)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const dx=x2-x1,dy=y2-y1;const cx=(x1+x2)/2-dy*bend,cy=(y1+y2)/2+dx*bend;return [.25*x1+.5*cx+.25*x2,.25*y1+.5*cy+.25*y2]};
+const col={dep:'#fff',set:'#ffd27a',exi:'#9fe3dc',ret:'#9fe3dc'};
+const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
+const [sx,sy]=pt(C.sam);
+$('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="sea" d="${sea}"/><path class="coast" d="${path(coast)}"/><path class="riv" d="${path(eup)}"/><path class="riv" d="${path(tig)}"/>`+
+ `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
+ M.map(m=>m.p.map(q=>curve(q[0],q[1],q[2],m.cls,m.id)).join('')+(([x,y])=>`<text class="mvl" data-m="${m.id}" x="${x+m.o[0]}" y="${y+m.o[1]}" text-anchor="middle">${m.t}</text>`)(mid(...m.p[0]))).join('')+
+ city('jer','Jerusalem',-8,16,'end')+city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,-6)+city('goz','Gozan',-8,4,'end')+city('ham','Hamath',8,4)+
+ `<g class="stay"><circle class="r" cx="${sx}" cy="${sy}" r="11"/><circle class="d" cx="${sx}" cy="${sy}" r="4.5"/><text x="${sx-16}" y="${sy-6}" text-anchor="end">Samaria:</text><text x="${sx-16}" y="${sy+10}" text-anchor="end">most stayed</text></g>`);
+const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
+$('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false">${sw(m)}${m.k}</button>`).join('');
+const mp=$('#map');
+$$('#mkeys button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));mp.classList.toggle('f',on);$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',on&&e.dataset.m===b.dataset.m))}));
+}
 
 // citations link to the bibliography; a button returns to the reading spot
 let ret=null;const back=$('#back');
