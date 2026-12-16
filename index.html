@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Frank+Ruhl+Libre:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--chip:light-dark(#e8eef9,#1f2a40)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11151d);--ink:light-dark(#1b1c20,#e9e8e3);--mute:light-dark(#5b5d66,#a3a6b0);--line:light-dark(#dedbd2,#2b3140);--lapis:#1f4f9a;--lapis2:light-dark(#1f4f9a,#7fa6ea);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#b8341f,#f07a5f);--card:light-dark(#fff,#181d28);--pj:light-dark(#1f4f9a,#6a93df);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#cfcbc0,#4a5163);--chip:light-dark(#e8eef9,#1f2a40)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Literata,Georgia,serif;overflow-x:clip}
@@ -125,11 +125,17 @@ article p{margin:0 0 1.05em}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
 .dkey button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
 .dkey button[aria-pressed=true]{border-color:var(--ink)}
-.hr{margin:0 0 14px}.hr .lab{font-weight:600;margin:0 0 6px}
-.stack{display:flex;height:36px;border-radius:6px;overflow:hidden}
-.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
-.stack .j{background:var(--lapis2)}.stack .r{background:var(--acc)}.stack .o{background:var(--line);color:var(--ink)}
-.zero{font-size:14px;color:var(--acc);margin:4px 0 0;font-weight:600}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
+.pie h4{font:700 16px/1.3 Literata,serif;margin:0 0 8px;min-height:2.6em}
+.pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
+.pie path{stroke:var(--card);stroke-width:2;cursor:pointer;transition:opacity .15s}
+.pie.f path:not(.on){opacity:.3}
+.pie .ct{font:700 26px Spectral,serif;fill:var(--ink)}.pie .cs{font:13px Literata,serif;fill:var(--mute)}
+.pie ul{list-style:none;padding:0;margin:0;font-size:15px}
+.pie li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.pie li.on{background:var(--chip)}
+.pie li .sw{margin:0;flex:none}.pie li b{margin-left:auto}
+.pie li.none{color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:Spectral,serif;font-size:16px}
@@ -198,10 +204,9 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <section id="s6"><h2><span class="n">6</span>Is there a settler in the family?</h2>
 <p>A more direct test would compare Samaritans with the settlers themselves, but no such DNA has been studied here. The nearest substitute is a modern community with deep roots in Mesopotamia. Dogan et al. tested 86 men from northern Iraq whom they call Syriacs, a people also known as Assyrians. About 41 per cent were assigned to haplogroup R (<a class="c" href="#b-dogan" role="button" data-k="dogan">Dogan et al., 2017, Discussion</a>). None of the twelve Samaritans carried it (<a class="c" href="#b-shen" role="button" data-k="shen">Shen et al., 2004, p.251</a>).</p>
 <figure class="fig" id="hapR">
-<figcaption><b>Figure 2. No Samaritan man tested carried haplogroup R, the largest group among men from northern Iraq</b></figcaption>
-<div id="hrows"></div>
-<div class="key"><i class="sw y"></i>Haplogroup J <i class="sw r"></i>Haplogroup R <i class="sw ot"></i>All others</div>
-<p class="note">‘All others’ is the remainder. With only twelve men, each Samaritan counts for about 8 per cent. Sources: Shen et al., 2004, p.251; Dogan et al., 2017, Discussion.</p>
+<figcaption><b>Figure 2. Male-line (Y-DNA) haplogroups: no Samaritan man tested carried haplogroup R, the largest group among men from northern Iraq</b></figcaption>
+<div class="pies" id="pies"></div>
+<p class="note">Y-chromosome haplogroups, which pass from father to son. Point at or select a slice for details. ‘All others’ is the remainder. With only twelve men, each Samaritan counts for about 8 per cent. Sources: Shen et al., 2004, p.251; Dogan et al., 2017, Discussion.</p>
 </figure>
 
 <p>This fits the argument, but it is weak evidence. The twelve Samaritans come from only four families, so they are not twelve independent samples. Modern people from northern Iraq may differ from ancient Babylonians, and some of their R lineages may have arrived later (<a class="c" href="#b-lashgary" role="button" data-k="lashgary">Lashgary et al., 2011, p.364</a>). Hamath, one of the settlers’ homes, was in Syria, so settlers from there might look Levantine anyway.</p>
@@ -376,9 +381,16 @@ const col={T2:'var(--lapis2)',U7:'var(--teal)',O:'var(--line)'};
 dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
 $$('#dots .dkey button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
 
-// haplogroup R
-const H=[['Samaritans (12 men)',83,0,17],['Men from northern Iraq, ‘Syriacs’ or Assyrians (86 men)',36,41,23]];
-$('#hrows').innerHTML=H.map(h=>`<div class="hr"><p class="lab">${h[0]}</p><div class="stack" role="img" aria-label="J ${h[1]}%, R ${h[2]}%, others ${h[3]}%"><div class="j" style="width:${h[1]}%">J ${h[1]}%</div>${h[2]?`<div class="r" style="width:${h[2]}%">R ${h[2]}%</div>`:''}<div class="o" style="width:${h[3]}%">${h[3]}%</div></div>${h[2]?'':'<p class="zero">Haplogroup R: 0 of 12</p>'}</div>`).join('');
+// haplogroup R as Y-DNA pies
+const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pj'],['Haplogroup R',0,'none of 12','pr'],['All others',17,'2 of 12 men','po']]},
+ {t:'Men from northern Iraq (Syriacs, also known as Assyrians)',n:'86 men',d:[['Haplogroup J',36,'36 per cent','pj'],['Haplogroup R',41,'41 per cent','pr'],['All others',23,'23 per cent','po']]}];
+const arc=(a0,a1,r0,r1)=>{const p=(a,r)=>[100+r*Math.sin(a),100-r*Math.cos(a)];const L=a1-a0>Math.PI?1:0;const [x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return `M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`};
+$('#pies').innerHTML=P.map((g,gi)=>{let a=0;const tot=g.d.reduce((s,x)=>s+x[1],0);
+ const paths=g.d.map((x,i)=>{if(!x[1])return'';const a0=a,a1=a+x[1]/tot*2*Math.PI;a=a1;return `<path data-i="${i}" fill="var(--${x[3]})" d="${arc(a0,a1-1e-4,52,92)}"><title>${x[0]}: ${x[1]}% (${x[2]})</title></path>`}).join('');
+ return `<div class="pie" data-g="${gi}"><h4>${g.t}</h4><svg viewBox="0 0 200 200" role="img" aria-label="${g.t}: ${g.d.map(x=>x[0]+' '+x[1]+'%').join(', ')}">${paths}<text class="ct" x="100" y="102" text-anchor="middle">${g.n.split(' ')[0]}</text><text class="cs" x="100" y="122" text-anchor="middle">men tested</text></svg><ul>${g.d.map((x,i)=>`<li data-i="${i}" tabindex="0" class="${x[1]?'':'none'}"><i class="sw" style="background:var(--${x[3]})"></i>${x[0]}<b>${x[1]}%</b></li>`).join('')}</ul></div>`}).join('');
+$$('#pies .pie').forEach(pie=>{const g=P[pie.dataset.g];const ct=$('.ct',pie),cs=$('.cs',pie);let lock=null;
+ const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
+ $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(lock));e.addEventListener('click',()=>{lock=lock===e.dataset.i?null:e.dataset.i;show(lock)});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
 
 // Torah table
 const tb=$('#torah table');
