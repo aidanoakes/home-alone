@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map{margin:0}.map svg{display:block;width:100%;height:auto}
 #mapsvg{overflow:hidden;border-radius:12px;background:#17407f}.map .land{fill:#2a5cab;stroke:rgba(255,255,255,.55);stroke-width:1;stroke-linejoin:round}.map .lake{fill:#17407f;stroke:rgba(255,255,255,.4);stroke-width:.8}
 .map .riv{fill:none;stroke:#8fc2ff;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.map .place{transition:opacity .2s}.map .place circle.d{fill:#fff}.map .place circle.r{fill:none;stroke:#fff;stroke-width:2;opacity:0;transition:opacity .2s}.map .place text,.map .lbl{fill:rgba(255,255,255,.7);font:13px Literata,serif}.map .place.on circle.r{opacity:1}.map .place.on text{fill:#fff;font-weight:700}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
+.map .place{transition:opacity .2s}.map .place circle.d{fill:#fff}.map .place circle.r{fill:none;stroke:#ffd27a;stroke-width:2.6;opacity:0;transition:opacity .2s}.map .place.on circle.d{fill:#ffd27a}.map .place text,.map .lbl{fill:rgba(255,255,255,.7);font:13px Literata,serif}.map .place.on circle.r{opacity:1}.map .place.on text{fill:#fff;font-weight:700}.map .rl{fill:rgba(200,225,255,.85);font:italic 12px Literata,serif}
 
 .map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
 .map .mv{stroke:#ffd27a}
@@ -245,14 +245,16 @@ const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewB
 const [sx,sy]=pt(C.sam);
 $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.land}"/><path class="lake" d="${GEO.lakes}"/><path class="riv" d="${GEO.rivers}"/>`+
  `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
- M.map(m=>m.r.map((rt,i)=>`<path class="mv ${m.cls}" data-m="${m.id}" d="${smooth(rt)}" marker-mid="url(#am-${m.cls})" ${i===0||m.id==='dep'?`marker-end="url(#ah-${m.cls})"`:''}/>`).join('')).join('')+
- city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+
+ M.map(m=>m.r.map((rt,i)=>`<path class="mv ${m.cls}" data-m="${m.id}" d="${smooth(rt)}"/>`).join('')).join('')+
+ '<g id="arrows"></g>'+city('bab','Babylon',8,16)+city('cut','Cuthah',8,-6)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+
  city('sam','Samaria',-14,4,'end')+city('jer','Jerusalem',-14,18,'end'));
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
 $('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b>${m.d}</b></button>`).join('');
 const mp=$('#map');
 const rel={dep:['sam','goz','nin'],set:['bab','cut','ham','sam'],exi:['jer','bab'],ret:['bab','jer']};
-const pick=id=>{$$('#mapsvg .place').forEach(g=>g.classList.toggle('on',rel[id].includes(g.dataset.c)));$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id))};
+const ARW='#ffd27a';
+const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>{const L=p.getTotalLength();const R=9;p.style.strokeDasharray=`0 ${R} ${Math.max(0,L-2*R)} ${R}`;const n=Math.max(1,Math.round(L/95));for(let i=0;i<n;i++){const t=R+(L-2*R)*(i+.5)/n;const a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(L,t+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;h+=`<path d="M-5 -4.5L5 0L-5 4.5z" fill="${ARW}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}});g.innerHTML=h};
+const pick=id=>{$$('#mapsvg .place').forEach(g=>g.classList.toggle('on',rel[id].includes(g.dataset.c)));$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));arrows()};
 $$('#mkeys button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
 }
 
