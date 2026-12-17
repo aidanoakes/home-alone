@@ -83,6 +83,7 @@ def cite(text):
 def inline(s):
     s=html.escape(s, quote=False)
     s=re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s=re.sub(r'([\u0590-\u05FF]+)', r'<span lang="he" dir="rtl">\1</span>', s)
     return cite(s)
 
 FIG = {

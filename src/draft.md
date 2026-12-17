@@ -12,9 +12,9 @@ If the Samaritans were truly of foreign descent, they would have had no Israelit
 
 ## 2. The settler story
 
-The foreign account begins with 2 Kings 17. Assyria deports the Israelites and replaces them with people from Babylon, Cuthah, Avva, Hamath and Sepharvaim (2 Kgs 17:5–6, 24). When lions attacked the newcomers, an Israelite priest was sent back to teach them to worship the God of the land, but they continued to serve other gods (2 Kgs 17:25–33). Jewish tradition came to see these settlers as the ancestors of the Samaritans (Knoppers, 2013, p.3). Josephus and the rabbis call them Cuthaeans, after Cuthah in Babylonia (Ant. 9.288–291; b. Sanh. 21b). The claim, then, is that the Samaritans descend from people the Assyrians brought in, many of them Babylonian.
+The foreign account begins with 2 Kings 17. Assyria deported the Israelites and ethnically replaced them with foreigners from Babylon, Cuthah, Avva, Hamath, and Sepharvaim (2 Kgs 17:5–6, 24). When lions attacked the newcomers, an Israelite priest was sent back to teach them to worship the God of the land, but they continued to serve other gods (2 Kgs 17:25–33). Jewish tradition recognizes them as ancestors of the Samaritans themselves (Knoppers, 2013, p.3). Josephus and rabbis alike call Samaritans “Cuthaeans,” after Cuthah in Babylonia (Ant. 9.288–291; b. Sanh. 21b). The Jewish consensus is that the Samaritans are foreign settlers whom the Assyrians brought in, many of whom were Babylonian.
 
-The Samaritans reply that they descend from the Israelite tribes of Ephraim and Manasseh (Kartveit, 2019, pp.2–3). The written evidence gives them some support. Chronicles mentions survivors in the north (2 Chr 30:6; 34:9). Sargon II claimed to have deported 27,290 people, but also to have governed those who remained (Sargon II 7, lines 23–25). Knoppers concludes that most Israelites stayed (Knoppers, 2013, pp.38–39), and centuries later many people in Samaria still had names honouring Yhwh (Dušek, 2020, p.3).
+The Samaritans insist they descend from the Israelite tribes of Ephraim and Manasseh (Kartveit, 2019, pp.2–3). The written evidence gives them some credit at least. Chronicles mentions survivors in the north (2 Chr 30:6; 34:9). Sargon II claimed to have deported 27,290 people, but also governed those who remained (Sargon II 7, lines 23–25). Knoppers concludes that most Israelites stayed (Knoppers, 2013, pp.38–39), and centuries later many people in Samaria still held names honouring יהוה (Dušek, 2020, p.3).
 
 ## 3. Whose line counts: father or mother?
 
@@ -86,7 +86,7 @@ The best argument for Babylon is the imagery. In the Babylonian poem Enuma Elish
 
 Israelite writers could also have met these stories at home. A fragment of Gilgamesh found at Megiddo, in northern Israel, dates from the Late Bronze Age, centuries before the exile. Analysis of its clay suggests that it was made in the south of the country (Goren et al., 2009, p.763).
 
-Writing back to an empire may also be older than the exile. In 672 BCE the Assyrian king Esarhaddon made his subjects swear not to change or alter his word (SAA 2 6, lines 57–58). Levinson argues that Deuteronomy 13:1 took over this formula and gave the loyalty to Yhwh’s word instead (Levinson, 2010, p.337). Crouch finds the parallels too imprecise to prove it (Crouch, 2014, pp.12–13). Babylonian or Assyrian echoes therefore show contact with Mesopotamia, but they do not by themselves place the writer in Babylon.
+Writing back to an empire may also be older than the exile. In 672 BCE the Assyrian king Esarhaddon made his subjects swear not to change or alter his word (SAA 2 6, lines 57–58). Levinson argues that Deuteronomy 13:1 took over this formula and gave the loyalty to the word of יהוה instead (Levinson, 2010, p.337). Crouch finds the parallels too imprecise to prove it (Crouch, 2014, pp.12–13). Babylonian or Assyrian echoes therefore show contact with Mesopotamia, but they do not by themselves place the writer in Babylon.
 
 ## 9. Whose story is the exodus?
 
