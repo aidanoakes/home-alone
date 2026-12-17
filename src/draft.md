@@ -2,7 +2,7 @@
 
 Samaritan DNA and the Babylonian Torah
 
-## 1. Two claims to test
+## 1. Introduction
 
 The Samaritans are a small community of self-proclaimed northern Israelites, distinguished by their own version of the Torah which recognizes Mount Gerizim as their holiest site. An old rival account disputes their claim, arguing that they are not Israelites, but foreign settlers moved into the region after the Assyrian conquest around 722–720 BCE. After the collapse of the Assyrian Empire between 612–609 BCE, Babylon destroyed Jerusalem and took many of the Judahites into exile in 586 BCE.
 
