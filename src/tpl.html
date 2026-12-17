@@ -82,6 +82,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 #navs{max-width:1160px;margin:0 auto;padding:10px 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}
 #navs a{text-decoration:none;color:var(--ink);font:500 15px/1.3 Literata,serif;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:10px}
 #navs a b{color:var(--lapis2);font:700 15px Spectral,serif;min-width:1.4em}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;flex-wrap:wrap}
+.pager a{flex:1 1 220px;display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-height:44px;background:var(--card)}
+.pager a:hover{border-color:var(--lapis2)}
+.pager a small{display:block;color:var(--mute);font-size:13px}
+.pager a b{font:700 16px/1.25 Spectral,serif;color:var(--lapis2)}
+.pager .nx{text-align:right}
+body.all .pager{display:none}
+[hidden]{display:none!important}
 #navs a:hover{background:var(--chip)}#navs a{border:1.5px solid transparent}#navs a.on{background:linear-gradient(var(--card),var(--card)) padding-box,var(--tabgrad) border-box;color:var(--ink)}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
