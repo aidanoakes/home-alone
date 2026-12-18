@@ -72,7 +72,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .arr{flex:none;font:400 22px/1 var(--ffd);min-width:44px;max-width:44px;height:44px}.arr::part(content){line-height:1}
 .arr[aria-disabled=true]{opacity:.3;pointer-events:none}
-.tabs{flex:1;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}.tabs::-webkit-scrollbar{display:none}
+.nav .arr{display:none}.tabs{flex:1;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}.tabs::-webkit-scrollbar{display:none}
 #tabs{width:max-content;margin:0 auto;padding:0 8px}
 #tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:44px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
