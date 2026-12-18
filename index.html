@@ -76,10 +76,10 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #tabs{width:max-content;margin:0 auto;padding:0 8px}
 #tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:44px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
-#tabs .tt{display:none}#tabs .hzl{display:inline}#t-sources .rn{display:none}
-.layout{display:block;min-height:calc(100vh - 125px);min-height:calc(100dvh - 125px)}#side{display:none}
+#tabs .tt{display:none}#tabs .hzl{display:inline}
+.layout{display:block;min-height:calc(100vh - 109px);min-height:calc(100dvh - 109px)}#side{display:none}
 @media(min-width:1200px){
-.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0;min-height:calc(100dvh - 64px)}
+.layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;min-height:calc(100dvh - 48px)}
 #side{display:block;align-self:stretch;border-right:1px solid var(--line);background:color-mix(in srgb,var(--card) 50%,transparent)}
 #side .tabs{position:sticky;top:0;max-height:100dvh;overflow-y:auto;padding:24px 12px}
 body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
@@ -87,10 +87,10 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 #side .tabs{-webkit-mask:none;overflow-x:visible}
 #side #tabs{width:auto;margin:0;padding:0}
 #side #tabs fluent-tab{justify-content:flex-start;min-height:40px;width:100%;font:400 14px/1.3 var(--ff);letter-spacing:0;padding:8px 12px;text-align:left}
-#side #tabs .lb{display:flex;gap:10px;align-items:baseline;white-space:normal}
+#side #tabs .lb{display:flex;gap:10px;align-items:baseline;white-space:nowrap}#side.measure #tabs fluent-tab{font-weight:600}
 #side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:var(--sel);border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}
 #side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 12px var(--ffd)}
-#side #tabs .tt{display:inline}#side #tabs .hzl{display:none}#side #t-sources .rn{display:inline}
+#side #tabs .tt{display:inline}#side #tabs .hzl{display:none}
 .bib{background:none;border-top:0}
 }
 .nav #all{flex:none;min-height:44px;font-size:14px}
@@ -107,7 +107,7 @@ body.all .pager{display:none}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
 <fluent-anchor-button id="pv" class="arr" appearance="outline" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
-<div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction"><span class="rn">I</span><span class="tt">Introduction</span></fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story"><span class="rn">II</span><span class="tt">The settler story</span></fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?"><span class="rn">III</span><span class="tt">Whose line counts: father or mother?</span></fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers"><span class="rn">IV</span><span class="tt">The fathers</span></fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome"><span class="rn">V</span><span class="tt">The mothers and the whole genome</span></fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?"><span class="rn">VI</span><span class="tt">Is there a settler in the family?</span></fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples"><span class="rn">VII</span><span class="tt">One Torah, two peoples</span></fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?"><span class="rn">VIII</span><span class="tt">Does Babylonian imagery mean Babylon?</span></fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?"><span class="rn">IX</span><span class="tt">Whose story is the exodus?</span></fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change"><span class="rn">X</span><span class="tt">What Babylon did change</span></fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion"><span class="rn">XI</span><span class="tt">Conclusion</span></fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">·</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
+<div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction"><span class="rn">I</span><span class="tt">Introduction</span></fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story"><span class="rn">II</span><span class="tt">The settler story</span></fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?"><span class="rn">III</span><span class="tt">Whose line counts: father or mother?</span></fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers"><span class="rn">IV</span><span class="tt">The fathers</span></fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome"><span class="rn">V</span><span class="tt">The mothers and the whole genome</span></fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?"><span class="rn">VI</span><span class="tt">Is there a settler in the family?</span></fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples"><span class="rn">VII</span><span class="tt">One Torah, two peoples</span></fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?"><span class="rn">VIII</span><span class="tt">Does Babylonian imagery mean Babylon?</span></fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?"><span class="rn">IX</span><span class="tt">Whose story is the exodus?</span></fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change"><span class="rn">X</span><span class="tt">What Babylon did change</span></fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion"><span class="rn">XI</span><span class="tt">Conclusion</span></fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">XII</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
 <fluent-anchor-button id="nx" class="arr" appearance="outline" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
 <fluent-toggle-button id="all">Show all</fluent-toggle-button>
 </div>
@@ -350,10 +350,10 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .bib li p{margin:0}.bib a{overflow-wrap:anywhere}
 .bib .back{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .bib .back a{margin-right:6px}
-footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line);font-size:12px;text-align:center;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:center}
+footer{background:linear-gradient(96deg,color-mix(in srgb,var(--g1) 50%,transparent) 39.84%,color-mix(in srgb,var(--g2) 50%,transparent) 101.72%),var(--card);color:var(--mute);border-top:1px solid var(--line);font-size:12px;line-height:16px;text-align:center;height:48px;padding:0 20px;display:flex;align-items:center;justify-content:center}
 </style>
 <section class="bib" id="sources"><div class="in">
-<h2>Bibliography</h2>
+<h2><span class="n">XII</span>Bibliography</h2>
 <h3>Ancient sources</h3>
 <ol><li id="b-danby"><p>Danby, H. (trans.) (1933) <i>The Mishnah: Translated from the Hebrew with Introduction and Brief Explanatory Notes</i>. Oxford: Oxford University Press.</p><p class="back">Cited in <a href="#s3">§III</a></p></li>
 <li id="b-florentin"><p>Florentin, M. and Tal, A. (eds. and trans.) (2025) <i>The Samaritan Pentateuch: An English Translation with a Parallel Annotated Hebrew Text</i>. Semitic Languages and Cultures 30. Cambridge: Open Book Publishers. Available at: <a href="https://doi.org/10.11647/OBP.0415" target="_blank" rel="noopener">https://doi.org/10.11647/OBP.0415</a>.</p><p class="back">Cited in <a href="#s10">§X</a></p></li>
@@ -449,7 +449,7 @@ back.addEventListener('click',()=>{const r=ret;if(!r)return;ret=null;back.hidden
 
 // one section at a time, routed on the hash
 const pages=[...$$('#essay section'),$('#sources')],main=$('main'),hero=$('.hero'),allB=$('#all');
-const nameOf=p=>p.id==='sources'?'Bibliography':$('h2 .n',p).textContent+'. '+$('h2',p).textContent.slice($('h2 .n',p).textContent.length);
+const nameOf=p=>{const h=$('h2',p),n=$('.n',h).textContent;return n+'. '+h.textContent.slice(n.length)};
 pages.forEach((p,i)=>{const pv=pages[i-1],nx=pages[i+1];const d=document.createElement('div');d.className='pager';
  d.innerHTML=(pv?`<fluent-anchor-button appearance="outline" size="large" href="#${pv.id}"><small>Previous</small><b>${nameOf(pv)}</b></fluent-anchor-button>`:'<span></span>')+(nx?`<fluent-anchor-button class="nx" appearance="outline" size="large" href="#${nx.id}"><small>Next</small><b>${nameOf(nx)}</b></fluent-anchor-button>`:'');
  (p.id==='sources'?$('.in',p):p).appendChild(d)});
@@ -460,9 +460,11 @@ function setNav(id){const i=pages.findIndex(p=>p.id===id);
  const t=$('#t-'+id),c=$('.tabs');if(t&&c.scrollWidth>c.clientWidth){const r=t.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=r.left-cr.left-(cr.width-r.width)/2}
  const pv=pages[i-1],nx=pages[i+1];[['#pv',pv],['#nx',nx]].forEach(([sel,t])=>{const a=$(sel);if(t){a.setAttribute('href','#'+t.id);a.removeAttribute('aria-disabled');a.title=nameOf(t)}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}})}
 const tw=$('.tabs'),nbar=$('.nbar'),mq=matchMedia('(min-width:1200px)');
-const lab=v=>$$('fluent-tab',tabs).forEach(t=>{const r=t.dataset.r??(t.dataset.r=t.querySelector('.rn').textContent),tt=t.dataset.tt??(t.dataset.tt=t.querySelector('.tt').textContent),hz=t.id==='t-sources'?'Sources':r;t.innerHTML=v?`<span class="lb"><span class="rn">${r}</span><span class="tt">${tt}</span></span>`:`<span class="rn">${hz}</span>`});
-const allW=$('#all');const place=()=>{lab(mq.matches);if(mq.matches){$('#side').append(tw);tw.append(allW);tabs.orientation='vertical';document.body.classList.add('side')}else{nbar.insertBefore(tw,$('#nx'));nbar.append(allW);tabs.orientation='horizontal';document.body.classList.remove('side')}};
-place();mq.addEventListener('change',()=>{place();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:'s1')});
+const lab=v=>$$('fluent-tab',tabs).forEach(t=>{const r=t.dataset.r??(t.dataset.r=t.querySelector('.rn').textContent),tt=t.dataset.tt??(t.dataset.tt=t.querySelector('.tt').textContent),hz=r;t.innerHTML=v?`<span class="lb"><span class="rn">${r}</span><span class="tt">${tt}</span></span>`:`<span class="rn">${hz}</span>`});
+const allW=$('#all');const fitSide=()=>{const sd=$('#side');if(!mq.matches){sd.style.width='';return}sd.style.width='';sd.classList.add('measure');const w=Math.ceil(sd.getBoundingClientRect().width);sd.classList.remove('measure');sd.style.width=w+'px'};
+const place=()=>{lab(mq.matches);if(mq.matches){$('#side').append(tw);tw.append(allW);tabs.orientation='vertical';document.body.classList.add('side')}else{nbar.insertBefore(tw,$('#nx'));nbar.append(allW);tabs.orientation='horizontal';document.body.classList.remove('side')}};
+const settle=()=>{fitSide();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:(document.getElementById(h)?.closest('#essay section,#sources')?.id||'s1'))};
+place();customElements.whenDefined('fluent-tab').then(()=>requestAnimationFrame(settle));document.fonts&&document.fonts.ready.then(settle);mq.addEventListener('change',()=>{place();fitSide();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:'s1')});
 tabs.addEventListener('change',()=>{if(syncing)return;const t=tabs.activetab;if(!t)return;const h='#'+t.dataset.h;if(location.hash!==h)location.hash=h});
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
  let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
