@@ -259,6 +259,7 @@ footer{background:var(--tint2) fixed,var(--foot);color:var(--mute);border-top:1p
 <script>
 {
 const BIB={{BIBJS}};
+const hov=(el,enter,leave)=>{el.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')enter()});el.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')leave()})};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 
@@ -372,7 +373,7 @@ let pieSel=null;const pieShow=[];
 $$('#pies .pie').forEach(pie=>{const gi=pie.dataset.g,g=P[gi];const ct=$('.ct',pie),cs=$('.cs',pie);
  const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
  pieShow[gi]=show;const mine=()=>pieSel&&pieSel.g===gi?pieSel.i:null;
- $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(mine()));e.addEventListener('click',()=>{pieSel=mine()===e.dataset.i?null:{g:gi,i:e.dataset.i};pieShow.forEach((f,k)=>f(pieSel&&pieSel.g===String(k)?pieSel.i:null))});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
+ $$('[data-i]',pie).forEach(e=>{hov(e,()=>show(e.dataset.i),()=>show(mine()));e.addEventListener('click',()=>{pieSel=mine()===e.dataset.i?null:{g:gi,i:e.dataset.i};pieShow.forEach((f,k)=>f(pieSel&&pieSel.g===String(k)?pieSel.i:null))});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
 
 // Torah twins: mountain map and linked highlighting
 {
@@ -389,14 +390,14 @@ svg.innerHTML=`<rect class="mt-sea" width="${W}" height="${H}"/><path class="mt-
  `<g class="mt-scale"><line x1="${W-20-10*km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-10*km}" y1="${H-25}" x2="${W-20-10*km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-5*km}" y="${H-28}" text-anchor="middle">10 km</text></g><text class="mt-n" x="${W-28}" y="26">N ↑</text>`;
 const fig=$('#torah');
 const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
-$$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));e.addEventListener('mouseenter',()=>on(true));e.addEventListener('mouseleave',()=>on(false))});
+$$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));hov(e,()=>on(true),()=>on(false))});
 }
 
 // scripts
 const fig=$('#script');
 const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
 function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const scs=$$('.sc',fig),stack=scs.length>1&&scs[scs.length-1].getBoundingClientRect().top>scs[0].getBoundingClientRect().bottom-1;const slice=(els,box)=>els.forEach(s=>{if(!s.classList.contains('on')){s.style.backgroundSize=s.style.backgroundPosition=s.style.backgroundImage='';return}const r=s.getBoundingClientRect();if(stack){s.style.backgroundImage='linear-gradient(180deg,#ff9565,#b89cff)';s.style.backgroundSize='100% '+box.height+'px';s.style.backgroundPosition='0 '+(box.top-r.top)+'px'}else{s.style.backgroundImage='';s.style.backgroundSize=box.width+'px 100%';s.style.backgroundPosition=(box.left-r.left)+'px 0'}});slice($$('.w span',fig),$('.scripts',fig).getBoundingClientRect());{const box=$('.scripts',fig).getBoundingClientRect();$$('.letters fluent-button',fig).forEach(b=>{if(!b.classList.contains('on')){b.style.borderColor=b.style.boxShadow='';return}const r=b.getBoundingClientRect(),t=Math.min(1,Math.max(0,(r.left+r.width/2-box.left)/box.width)),c=`color-mix(in srgb,#b89cff ${Math.round(t*100)}%,#ff9565)`;b.style.borderColor=c;b.style.boxShadow=`inset 3px 0 0 ${c}`})}}
-$$('.w span,.letters fluent-button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
+$$('.w span,.letters fluent-button',fig).forEach(s=>{hov(s,()=>hi(s.dataset.i),()=>hi(locked))});
 addEventListener('resize',()=>hi(locked));
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
 $$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
