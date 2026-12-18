@@ -218,7 +218,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:14px}
 .letters{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin:14px 0 0}.letters fluent-button{flex:0 1 88px;min-width:0;padding-left:4px;padding-right:4px}
 .letters fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.letters fluent-button:hover{background:var(--chip)}
-.letters fluent-button.on{background-color:transparent;background-image:linear-gradient(90deg,#b89cff,#ff9565);background-repeat:no-repeat;border-color:transparent;color:#180e30}
+.letters fluent-button.on{border:1px solid transparent;color:#180e30}
 @media(max-width:520px){.scripts{grid-template-columns:1fr}.tr.diff{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
 </style>
 <div class="layout"><aside id="side" aria-label="Sections"></aside><div class="col">
@@ -553,7 +553,7 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 // scripts
 const fig=$('#script');
 const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
-function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const slice=(els,box)=>els.forEach(s=>{if(!s.classList.contains('on')){s.style.backgroundSize=s.style.backgroundPosition='';return}const r=s.getBoundingClientRect();s.style.backgroundSize=box.width+'px 100%';s.style.backgroundPosition=(box.left-r.left)+'px 0'});slice($$('.w span',fig),$('.scripts',fig).getBoundingClientRect());slice($$('.letters fluent-button',fig),$('.scripts',fig).getBoundingClientRect())}
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const slice=(els,box)=>els.forEach(s=>{if(!s.classList.contains('on')){s.style.backgroundSize=s.style.backgroundPosition='';return}const r=s.getBoundingClientRect();s.style.backgroundSize=box.width+'px 100%';s.style.backgroundPosition=(box.left-r.left)+'px 0'});slice($$('.w span',fig),$('.scripts',fig).getBoundingClientRect());{const box=$('.scripts',fig).getBoundingClientRect();$$('.letters fluent-button',fig).forEach(b=>{if(!b.classList.contains('on')){b.style.background='';return}const r=b.getBoundingClientRect();b.style.background=`linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(90deg,#b89cff,#ff9565) ${box.left-r.left}px 0/${box.width}px 100% no-repeat padding-box,var(--tabgrad) border-box`})}}
 $$('.w span,.letters fluent-button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
 addEventListener('resize',()=>hi(locked));
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
