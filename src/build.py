@@ -17,6 +17,7 @@ BIB = [
  # modern
  ('barag','m','Barag, D. (2009) ‘Samaritan writing and writings’, in Cotton, H.M., Hoyland, R.G., Price, J.J. and Wasserstein, D.J. (eds.) *From Hellenism to Islam: Cultural and Linguistic Change in the Roman Near East*. Cambridge: Cambridge University Press, pp.303–323.','https://doi.org/10.1017/CBO9780511641992.014'),
  ('behar','m','Behar, D.M. et al. (2010) ‘The genome-wide structure of the Jewish people’, *Nature*, 466(7303), pp.238–242.','https://doi.org/10.1038/nature09103'),
+ ('barkay','m','Barkay, G., Vaughn, A.G., Lundberg, M.J. and Zuckerman, B. (2004) ‘The amulets from Ketef Hinnom: a new edition and evaluation’, *Bulletin of the American Schools of Oriental Research*, 334, pp.41–71.',None),
  ('cohen','m','Cohen, S.J.D. (1985) ‘The origins of the matrilineal principle in rabbinic law’, *AJS Review*, 10(1), pp.19–53.','https://doi.org/10.1017/S0364009400001185'),
  ('crouch','m','Crouch, C.L. (2014) *Israel and the Assyrians: Deuteronomy, the Succession Treaty of Esarhaddon, and the Nature of Subversion*. Atlanta, GA: SBL Press.','https://www.sbl-site.org/assets/pdfs/pubs/9781628370263_OA.pdf'),
  ('dayfani','m','Dayfani, H. (2018) ‘The relationship between paleography and textual criticism: textual variants due to graphic similarity between the Masoretic Text and the Samaritan Pentateuch as a test case’, *Textus*, 27(1), pp.3–21.',None),
@@ -40,7 +41,7 @@ BIB = [
  ('snyman','m','Snyman, S.D. (2021) ‘Exploring Exodus themes in the book of Amos’, *Stellenbosch Theological Journal*, 7(1), pp.1–22.','https://doi.org/10.17570/stj.2021.v7n1.a08'),
  ('sparks','m','Sparks, K.L. (2007) ‘“Enūma Elish” and priestly mimesis: elite emulation in nascent Judaism’, *Journal of Biblical Literature*, 126(4), pp.625–648.','https://doi.org/10.2307/27638459'),
 ]
-TOK = [('Smith-Christopher','smith'),('Sparks','sparks'),('Knoppers','knoppers'),('Kartveit','kartveit'),
+TOK = [('Barkay','barkay'),('Smith-Christopher','smith'),('Sparks','sparks'),('Knoppers','knoppers'),('Kartveit','kartveit'),
  ('Dušek','dusek'),('Cohen','cohen'),('m. Qidd','danby'),('Shen','shen'),('Dogan','dogan'),('Oefner','oefner'),
  ('Sahakyan','sahakyan'),('Behar','behar'),('Lashgary','lashgary'),('Hjelm, 2020','hjelm20'),('Hjelm, 2015','hjelm15'),
  ('Hjelm, 2004','hjelm04'),('Florentin','florentin'),('4Q22','skehan'),('Goren','goren'),('Levinson','levinson'),('Magen','magen'),

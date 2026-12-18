@@ -93,7 +93,7 @@ The exodus certainly mattered to the exiles. Isaiah calls on them to leave Babyl
 
 It was probably not invented for them, because the Bible links it with the north before the exile. When Jeroboam founded the shrines of Bethel and Dan, he is said to have presented their golden calves as the gods who brought Israel out of Egypt (1 Kgs 12:28–29). Hosea, a northern prophet of the eighth century BCE, says that God called Israel out of Egypt and brought it up through a prophet (Hos 11:1; 12:14). Amos, who preached in the north, also uses the exodus, and turns it against his hearers (Amos 9:7; Snyman, 2021, p.1).
 
-These books were edited later, so they need care. Even so, Römer thinks it very plausible that the exodus tradition came from the northern kingdom (Römer, 2017, p.374).
+These books were edited later, so they need care. Archaeology adds one direct witness. Silver amulets from a Jerusalem tomb of about 600 BCE carry a version of the priestly blessing in Numbers 6:24–26 (Barkay et al., 2004, p.__), so some of the Torah’s wording predates the exile. Even so, Römer thinks it very plausible that the exodus tradition came from the northern kingdom (Römer, 2017, p.374).
 
 This is where the DNA matters. If the Samaritans descend largely from northern Israelites, the exodus may have been their ancestors’ story before it comforted the exiles of Judah.
 
