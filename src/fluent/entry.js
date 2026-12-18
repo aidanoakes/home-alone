@@ -2,6 +2,8 @@ import { setTheme } from '@fluentui/web-components';
 import '@fluentui/web-components/button.js';
 import '@fluentui/web-components/anchor-button.js';
 import '@fluentui/web-components/toggle-button.js';
+import '@fluentui/web-components/tablist.js';
+import '@fluentui/web-components/tab.js';
 import { webLightTheme as L, webDarkTheme as D } from '@fluentui/tokens';
 const t = {};
 for (const k in L) t[k] = (k.startsWith('color') && L[k] !== D[k]) ? `light-dark(${L[k]},${D[k]})` : L[k];

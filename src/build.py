@@ -62,6 +62,11 @@ def key_of(part, before):
 
 cited = {}  # key -> set(section)
 cur_sec = 0
+def roman(n):
+    out=''
+    for v,r in ((10,'X'),(9,'IX'),(5,'V'),(4,'IV'),(1,'I')):
+        while n>=v: out+=r; n-=v
+    return out
 def cite(text):
     out=[]; last=0
     for m in re.finditer(r'\(([^()]*\d[^()]*)\)', text):
@@ -101,7 +106,7 @@ while i < len(md):
     if L.startswith('## '):
         n,_,t=L[3:].partition('. '); cur_sec=int(n); secs.append((cur_sec,t))
         if cur_sec>1: body.append('</section>')
-        body.append(f'<section id="s{cur_sec}"><h2><span class="n">{cur_sec}</span>{html.escape(t)}</h2>')
+        body.append(f'<section id="s{cur_sec}"><h2><span class="n">{roman(cur_sec)}</span>{html.escape(t)}</h2>')
         i+=1; continue
     if L.startswith('**Table'):
         tag=FIG['Table 1' if 'Table 1' in L else 'Table 2']
@@ -124,14 +129,14 @@ for k,g,t,u in BIB:
     ss=sorted(cited[k])
     ref=ital(t)+(f' Available at: <a href="{u}" target="_blank" rel="noopener">{html.escape(u)}</a>.' if u else '')
     bibjs[k]={'r':ref,'s':ss}
-    back=' '.join(f'<a href="#s{s}">§{s}</a>' for s in ss)
+    back=' '.join(f'<a href="#s{s}">§{roman(s)}</a>' for s in ss)
     lists[g].append(f'<li id="b-{k}"><p>{ref}</p><p class="back">Cited in {back}</p></li>')
 missing=[k for k in cited if k not in bibjs]
 print('missing', missing, file=sys.stderr)
 print('cited', len(bibjs), file=sys.stderr)
 
 tpl=open(sys.argv[2],encoding='utf-8').read()
-nav=''.join(f'<a href="#s{n}" data-s="{n}"><b>{n}</b> {html.escape(t)}</a>' for n,t in secs)
+nav=''.join(f'<fluent-tab id="t-s{n}" data-h="s{n}" title="{html.escape(t)}">{roman(n)}</fluent-tab>' for n,t in secs)
 tpl=(tpl.replace('{{TITLE}}',html.escape(title)).replace('{{SUB}}',html.escape(sub)).replace('{{NAV}}',nav).replace('{{FLUENT}}',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fluent','fluent.js'),encoding='utf-8').read().replace('</script','<\\/script')).replace('{{ESSAY}}','\n'.join(body))
      .replace('{{BIB_A}}','\n'.join(lists['a'])).replace('{{BIB_M}}','\n'.join(lists['m']))
      .replace('{{BIBJS}}',json.dumps(bibjs,ensure_ascii=False)))
