@@ -91,7 +91,7 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 #side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:var(--sel);border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}#side #tabs fluent-tab::before,#side #tabs fluent-tab::after{display:none}#side #tabs fluent-tab:not([aria-selected=true]):hover{background:var(--chip);border-radius:var(--r)}
 #side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 12px var(--ffd)}
 #side #tabs .tt{display:inline}#side #tabs .hzl{display:none}
-.bib{background:none;border-top:0}
+
 }
 .nav #all{flex:none;min-height:44px;font-size:14px}
 #all.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
@@ -340,14 +340,14 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 </main>
 
 <style>
-.bib{background:var(--card);border-top:1px solid var(--line)}
-.bib .in{max-width:760px;margin:0 auto;padding:44px 20px 60px}
+.bib{background:none}
+.bib .in{max-width:740px;margin:0 auto;padding:24px 20px 32px}
 .bib h2{font-size:clamp(28px,4vw,32px)}
 .bib h3{font-size:20px;margin:28px 0 10px}
 .bib ol{list-style:none;padding:0;margin:0}
-.bib li{padding:12px 14px;border-radius:var(--r);font-size:14px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
+.bib li{padding:12px;margin:0 -12px;border-radius:var(--r);font-size:14px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
 .bib li:target,.bib li.flash{background:var(--chip)}
-.bib li p{margin:0}.bib a{overflow-wrap:anywhere}
+.bib li p{margin:0}.bib a{overflow-wrap:anywhere;text-decoration:none}.bib a:hover{text-decoration:underline}
 .bib .back{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .bib .back a{margin-right:6px}
 footer{background:var(--tint) fixed,var(--frame);color:var(--mute);border-top:1px solid var(--line);font-size:12px;line-height:16px;text-align:center;height:48px;padding:0 20px;display:flex;align-items:center;justify-content:center}
