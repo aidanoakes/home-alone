@@ -1,6 +1,6 @@
 # Home Alone
 
-Interactive website for the essay *The People Who Stayed: Samaritan DNA and the Babylonian Torah*.
+Interactive website for the essay *Home Alone: Samaritan DNA and the Babylonian Torah*. Live at https://aidanoakes.github.io/home-alone/
 
 Open `index.html` in a browser to view the site.
 
