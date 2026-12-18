@@ -101,7 +101,7 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 .pager fluent-anchor-button::part(content){display:block;text-align:left;white-space:nowrap;overflow:hidden;min-width:0;max-width:100%}
 .pager small{display:block;color:var(--mute);font:400 12px var(--ff)}
 .pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pager .nx::part(content){text-align:right}.pager>span:empty{display:none}
+.pager .nx::part(content){text-align:right}@media(max-width:600px){.pager .pt{display:none}.pager fluent-anchor-button{min-width:96px}}.pager>span:empty{display:none}
 body.all .pager{display:none}
 [hidden]{display:none!important}
 </style>
@@ -299,8 +299,9 @@ back.addEventListener('click',()=>{const r=ret;if(!r)return;ret=null;back.hidden
 // one section at a time, routed on the hash
 const pages=[...$$('#essay section'),$('#sources')],main=$('main'),hero=$('.hero'),allB=$('#all');
 const nameOf=p=>{const h=$('h2',p),n=$('.n',h).textContent;return n+'. '+h.textContent.slice(n.length)};
+const pgName=p=>{const h=$('h2',p),n=$('.n',h).textContent;return `<span class="pn">${n}</span><span class="pt">. ${h.textContent.slice(n.length)}</span>`};
 pages.forEach((p,i)=>{const pv=pages[i-1],nx=pages[i+1];const d=document.createElement('div');d.className='pager';
- d.innerHTML=(pv?`<fluent-anchor-button appearance="outline" size="large" href="#${pv.id}"><small>Previous</small><b>${nameOf(pv)}</b></fluent-anchor-button>`:'<span></span>')+(nx?`<fluent-anchor-button class="nx" appearance="outline" size="large" href="#${nx.id}"><small>Next</small><b>${nameOf(nx)}</b></fluent-anchor-button>`:'');
+ d.innerHTML=(pv?`<fluent-anchor-button appearance="outline" size="large" href="#${pv.id}"><small>Previous</small><b>${pgName(pv)}</b></fluent-anchor-button>`:'<span></span>')+(nx?`<fluent-anchor-button class="nx" appearance="outline" size="large" href="#${nx.id}"><small>Next</small><b>${pgName(nx)}</b></fluent-anchor-button>`:'');
  (p.id==='sources'?$('.in',p):p).appendChild(d)});
 let all=false;try{localStorage.removeItem('pws-all')}catch(e){}
 const tabs=$('#tabs');let syncing=false;
