@@ -8,7 +8,7 @@ for (const k in L) t[k] = (k.startsWith('color') && L[k] !== D[k]) ? `light-dark
 // Firefox (Nova) palette from the site's own variables
 const mix = (c, p) => `color-mix(in srgb,${c} ${p}%,var(--ink))`;
 Object.assign(t, {
-  fontFamilyBase: 'Literata,Georgia,serif',
+  fontFamilyBase: 'var(--ff)',
   colorBrandBackground: 'var(--lapis)', colorBrandBackgroundHover: mix('var(--lapis)', 88), colorBrandBackgroundPressed: mix('var(--lapis)', 76), colorBrandBackgroundSelected: mix('var(--lapis)', 82),
   colorCompoundBrandBackground: 'var(--lapis2)', colorCompoundBrandBackgroundHover: mix('var(--lapis2)', 88), colorCompoundBrandBackgroundPressed: mix('var(--lapis2)', 76),
   colorBrandForeground1: 'var(--lapis2)', colorBrandForeground2: 'var(--lapis2)', colorBrandForegroundLink: 'var(--lapis2)',
