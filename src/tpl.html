@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:hover{background:var(--chip)}
 .mkeys fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
-.map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
+.map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}#mcap{display:block;color:var(--ink);font-size:14px;line-height:1.43}.mgen{display:block;margin-top:4px}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
 @media(max-width:760px){}
 </style>
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <figure class="map" id="map">
 <svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
 <div class="mkeys" id="mkeys"></div>
-<figcaption><span id="mcap"></span> The routes through Damascus and Carchemish are likely ones, not recorded roads; the kingdom outlines are approximate. Map data: Natural Earth.</figcaption>
+<figcaption><span id="mcap"></span><span class="mgen">The routes through Damascus and Carchemish are likely ones, not recorded roads; the kingdom outlines are approximate. Map data: Natural Earth.</span></figcaption>
 </figure>
 </div>
 
