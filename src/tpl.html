@@ -213,7 +213,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
 .sc .w{font-size:46px;line-height:1.5;padding:8px 6px;white-space:nowrap;overflow:hidden;border-radius:var(--rl);background:var(--bg)}
 .w span{display:inline-block;padding:0 2px;border-radius:var(--r);transition:background .15s,color .15s}
-.w span.on{background:var(--acc);color:var(--on-acc)}
+.w span.on{background-image:linear-gradient(90deg,#b89cff,#ff9565);background-repeat:no-repeat;color:#180e30}
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
 .sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:14px}
 .letters{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin:14px 0 0}.letters fluent-button{flex:0 1 88px;min-width:0;padding-left:4px;padding-right:4px}
@@ -391,8 +391,9 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 // scripts
 const fig=$('#script');
 const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
-function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i))}
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const box=$('.scripts',fig).getBoundingClientRect();$$('.w span',fig).forEach(s=>{if(!s.classList.contains('on')){s.style.backgroundSize=s.style.backgroundPosition='';return}const r=s.getBoundingClientRect();s.style.backgroundSize=box.width+'px 100%';s.style.backgroundPosition=(box.left-r.left)+'px 0'})}
 $$('.w span,.letters fluent-button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
+addEventListener('resize',()=>hi(locked));
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
 $$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
 }
