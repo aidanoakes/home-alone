@@ -43,8 +43,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map .note{font:italic 500 11.5px var(--ff)}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
-.mkeys button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys button:hover{background:var(--chip)}
-.mkeys button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink);font-weight:600}
+.mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:hover{background:var(--chip)}
+.mkeys fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
@@ -76,6 +76,21 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #tabs{width:max-content;margin:0 auto;padding:0 8px}
 #tabs fluent-tab{font:600 15px var(--ffd);min-width:44px;min-height:44px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
+#tabs .tt{display:none}#tabs .hzl{display:inline}#t-sources .rn{display:none}
+.layout{display:block}#side{display:none}
+@media(min-width:1200px){
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:0 8px}
+#side{display:block;position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow-y:auto;padding:28px 0 24px 16px}
+body.side .nbar #nx{margin-left:auto}
+#side .tabs{-webkit-mask:none;overflow:visible}
+#side #tabs{width:auto;margin:0;padding:0}
+#side #tabs fluent-tab{justify-content:flex-start;min-height:40px;width:100%;font:400 14px/1.3 var(--ff);letter-spacing:0;padding:8px 12px;text-align:left}
+#side #tabs .lb{display:flex;gap:10px;align-items:baseline;white-space:normal}
+#side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}
+#side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 13px var(--ffd)}
+#side #tabs .tt{display:inline}#side #tabs .hzl{display:none}#side #t-sources .rn{display:inline}
+.bib{background:none;border-top:0}
+}
 .nav #all{flex:none;min-height:44px;font-size:14px}
 .nav #all.on{background:var(--tabgrad);border-color:transparent;color:#180e30}
 @media(max-width:520px){.nav #all{display:none}}
@@ -90,7 +105,7 @@ body.all .pager{display:none}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
 <fluent-anchor-button id="pv" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
-<div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction">I</fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story">II</fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?">III</fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers">IV</fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome">V</fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?">VI</fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples">VII</fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?">VIII</fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?">IX</fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change">X</fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion">XI</fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography">Sources</fluent-tab></fluent-tablist></div>
+<div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction"><span class="rn">I</span><span class="tt">Introduction</span></fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story"><span class="rn">II</span><span class="tt">The settler story</span></fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?"><span class="rn">III</span><span class="tt">Whose line counts: father or mother?</span></fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers"><span class="rn">IV</span><span class="tt">The fathers</span></fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome"><span class="rn">V</span><span class="tt">The mothers and the whole genome</span></fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?"><span class="rn">VI</span><span class="tt">Is there a settler in the family?</span></fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples"><span class="rn">VII</span><span class="tt">One Torah, two peoples</span></fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?"><span class="rn">VIII</span><span class="tt">Does Babylonian imagery mean Babylon?</span></fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?"><span class="rn">IX</span><span class="tt">Whose story is the exodus?</span></fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change"><span class="rn">X</span><span class="tt">What Babylon did change</span></fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion"><span class="rn">XI</span><span class="tt">Conclusion</span></fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">·</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
 <fluent-anchor-button id="nx" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
 <fluent-toggle-button id="all" shape="circular">Show all</fluent-toggle-button>
 </div>
@@ -111,8 +126,8 @@ article p{margin:0 0 1em}
 .fig figcaption{font-family:var(--ffd);font-weight:600;font-size:20px;line-height:1.4;margin:0 0 14px}
 .fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
-.seg button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg button:hover{background:var(--chip)}
-.seg button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
+.seg fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg fluent-button:hover{background:var(--chip)}
+.seg fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
@@ -125,8 +140,8 @@ article p{margin:0 0 1em}
 .dotrow i{width:30px;height:30px;border-radius:50%;transition:opacity .2s,transform .2s}
 .dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
-.dkey button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey button:hover{background:var(--chip)}
-.dkey button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
+.dkey fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey fluent-button:hover{background:var(--chip)}
+.dkey fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 .pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
 .pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
@@ -191,10 +206,11 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
 .sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:15px}
 .letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
-.letters button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.letters button:hover{background:var(--chip)}
-.letters button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.letters fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.letters fluent-button:hover{background:var(--chip)}
+.letters fluent-button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 @media(max-width:520px){.scripts{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
 </style>
+<div class="layout"><aside id="side" aria-label="Sections"></aside><div class="col">
 <main>
 <article id="essay">
 <section id="s1"><h2><span class="n">I</span>Introduction</h2>
@@ -216,7 +232,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <figcaption><b>Table 1. Genetic distance between Samaritans and other groups</b></figcaption>
 <div class="seg" role="group" aria-label="Sort by">
 <span>Sort by closeness in</span>
-<button data-sort="y" aria-pressed="true">Male line</button><button data-sort="m" aria-pressed="false">Female line</button>
+<fluent-button appearance="outline" data-sort="y" aria-pressed="true">Male line</fluent-button><fluent-button appearance="outline" data-sort="m" aria-pressed="false">Female line</fluent-button>
 </div>
 <div class="key"><i class="sw y"></i>Male line (Y-DNA) <i class="sw m"></i>Female line (mtDNA)</div>
 <div id="fstrows"></div>
@@ -232,9 +248,9 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <figcaption><b>Figure 1. Maternal lineages of the sixteen Samaritans tested</b></figcaption>
 <div class="dotrow" id="dotrow"></div>
 <div class="dkey">
-<button data-g="T2"><i class="sw t2"></i>T2: nine people</button>
-<button data-g="U7"><i class="sw u7"></i>U7: five</button>
-<button data-g="O"><i class="sw ot"></i>Other: two</button>
+<fluent-button appearance="outline" data-g="T2"><i class="sw t2"></i>T2: nine people</fluent-button>
+<fluent-button appearance="outline" data-g="U7"><i class="sw u7"></i>U7: five</fluent-button>
+<fluent-button appearance="outline" data-g="O"><i class="sw ot"></i>Other: two</fluent-button>
 </div>
 <p class="note">Each dot is one person. Select a lineage to pick it out. Source: Shen et al., 2004, pp.254–255.</p>
 </figure>
@@ -307,7 +323,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <div class="sc"><div class="w sm" dir="rtl"><span data-i="0">&#x0809;</span><span data-i="1">&#x0814;</span><span data-i="2">&#x0813;</span><span data-i="3">&#x0800;</span><span data-i="4">&#x080B;</span></div><p><b>Samaritan</b>Samaritan Torah</p></div>
 <div class="sc"><div class="w hb" dir="rtl"><span data-i="0">י</span><span data-i="1">ש</span><span data-i="2">ר</span><span data-i="3">א</span><span data-i="4">ל</span></div><p><b>Square (‘Assyrian’)</b>Jewish Torah</p></div>
 </div>
-<div class="letters" dir="rtl"><button data-i="0">yod</button><button data-i="1">shin</button><button data-i="2">resh</button><button data-i="3">aleph</button><button data-i="4">lamed</button></div>
+<div class="letters" dir="rtl"><fluent-button appearance="outline" data-i="0">yod</fluent-button><fluent-button appearance="outline" data-i="1">shin</fluent-button><fluent-button appearance="outline" data-i="2">resh</fluent-button><fluent-button appearance="outline" data-i="3">aleph</fluent-button><fluent-button appearance="outline" data-i="4">lamed</fluent-button></div>
 <p class="note">Read from right to left. Select or point at a letter to find it in all three scripts. Modern typefaces, drawn for comparison; ancient handwriting varied. The Old Hebrew letters are shown in a Phoenician font, which is nearly identical.</p>
 </figure>
 
@@ -372,6 +388,7 @@ footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line)
 <li id="b-snyman"><p>Snyman, S.D. (2021) ‘Exploring Exodus themes in the book of Amos’, <i>Stellenbosch Theological Journal</i>, 7(1), pp.1–22. Available at: <a href="https://doi.org/10.17570/stj.2021.v7n1.a08" target="_blank" rel="noopener">https://doi.org/10.17570/stj.2021.v7n1.a08</a>.</p><p class="back">Cited in <a href="#s9">§IX</a></p></li>
 <li id="b-sparks"><p>Sparks, K.L. (2007) ‘“Enūma Elish” and priestly mimesis: elite emulation in nascent Judaism’, <i>Journal of Biblical Literature</i>, 126(4), pp.625–648. Available at: <a href="https://doi.org/10.2307/27638459" target="_blank" rel="noopener">https://doi.org/10.2307/27638459</a>.</p><p class="back">Cited in <a href="#s1">§I</a></p></li></ol>
 </div></section>
+</div></div>
 <footer>Home Alone · Samaritan DNA and the Babylonian Torah</footer>
 
 <style>
@@ -412,15 +429,15 @@ $('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.la
  (()=>{const [x1,y1]=pt(C.bab),[x2,y2]=pt(C.cut),[x,y]=pt(P.bc);const r=9,len=Math.hypot(x2-x1,y2-y1)+2*r,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<rect class="pair" data-m="set" x="${(x-len/2).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${len.toFixed(1)}" height="${2*r}" rx="${r}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`})()+'<g id="arrows"></g>'+city('bab','Babylon',12,18)+city('cut','Cuthah',12,-8)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+city('car','Carchemish',0,-10,'middle')+city('dam','Damascus',9,5,'start')+
  city('sam','Samaria',-14,4,'end')+city('jer','Jerusalem',14,5,'start'));
 const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
-$('#mkeys').innerHTML=M.map(m=>`<button data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b>${m.d}</b></button>`).join('');
+$('#mkeys').innerHTML=M.map(m=>`<fluent-button appearance="outline" data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b slot="end">${m.d}</b></fluent-button>`).join('');
 const mp=$('#map');
 const rel={dep:['sam','goz','nin'],set:['bab','cut','ham','sam'],exi:['jer','bab'],ret:['bab','jer']};
 const ARW='var(--hl)';
 const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>{const L=p.getTotalLength();const R=9,R0=+p.dataset.r0;p.style.strokeDasharray=`${Math.max(0,L-R0-R)} ${L}`;p.style.strokeDashoffset=-R0;const stops=$$('#mapsvg .place.on circle.d,#mapsvg .place.via circle.d').map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);const clear=t=>{const q=p.getPointAtLength(t);return stops.every(([x,y])=>Math.hypot(q.x-x,q.y-y)>20)};const n=Math.max(1,Math.round(L/95));for(let i=0;i<n;i++){let t=R0+(L-R0-R)*(i+.5)/n;if(!clear(t)){const alt=[t+24,t-24,t+40,t-40].find(u=>u>R0+6&&u<L-R-6&&clear(u));if(alt===undefined)continue;t=alt}const a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(L,t+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;h+=`<path d="M-5 -4.5L5 0L-5 4.5z" style="fill:${ARW}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}});g.innerHTML=h};
 const kin={dep:'isr',set:'isr',exi:'jud',ret:'jud'};
 const via={dep:['dam','ham','car'],set:['dam','car'],exi:['sam','dam','ham','car'],ret:['sam','dam','ham','car']};
-const pick=id=>{$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
-$$('#mkeys button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
+const pick=id=>{$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys fluent-button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
+$$('#mkeys fluent-button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
 }
 
 // citations link to the bibliography; a button returns to the reading spot
@@ -440,6 +457,10 @@ function setNav(id){const i=pages.findIndex(p=>p.id===id);
  if(tabs.activeid!=='t-'+id){syncing=true;tabs.activeid='t-'+id;syncing=false}
  const t=$('#t-'+id),c=$('.tabs');if(t&&c.scrollWidth>c.clientWidth){const r=t.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=r.left-cr.left-(cr.width-r.width)/2}
  const pv=pages[i-1],nx=pages[i+1];[['#pv',pv],['#nx',nx]].forEach(([sel,t])=>{const a=$(sel);if(t){a.setAttribute('href','#'+t.id);a.removeAttribute('aria-disabled');a.title=nameOf(t)}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}})}
+const tw=$('.tabs'),nbar=$('.nbar'),mq=matchMedia('(min-width:1200px)');
+const lab=v=>$$('fluent-tab',tabs).forEach(t=>{const r=t.dataset.r??(t.dataset.r=t.querySelector('.rn').textContent),tt=t.dataset.tt??(t.dataset.tt=t.querySelector('.tt').textContent),hz=t.id==='t-sources'?'Sources':r;t.innerHTML=v?`<span class="lb"><span class="rn">${r}</span><span class="tt">${tt}</span></span>`:`<span class="rn">${hz}</span>`});
+const place=()=>{lab(mq.matches);if(mq.matches){$('#side').append(tw);tabs.orientation='vertical';document.body.classList.add('side')}else{nbar.insertBefore(tw,$('#nx'));tabs.orientation='horizontal';document.body.classList.remove('side')}};
+place();mq.addEventListener('change',()=>{place();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:'s1')});
 tabs.addEventListener('change',()=>{if(syncing)return;const t=tabs.activetab;if(!t)return;const h='#'+t.dataset.h;if(location.hash!==h)location.hash=h});
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
  let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
@@ -465,13 +486,13 @@ function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="
 function drawFst(by){const i=by==='y'?1:2;const d=[...FST].sort((a,b)=>a[i]-b[i]);
   rows.innerHTML=d.map(r=>`<div class="row"><div class="g">${r[0]}</div><div>${bar(r[1],'y')}${bar(r[2],'m')}</div></div>`).join('')}
 drawFst('y');
-$$('#fst .seg button').forEach(b=>b.addEventListener('click',()=>{$$('#fst .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFst(b.dataset.sort)}));
+$$('#fst .seg fluent-button').forEach(b=>b.addEventListener('click',()=>{$$('#fst .seg fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFst(b.dataset.sort)}));
 
 // dots
 const dr=$('#dotrow');const G=[...Array(9).fill('T2'),...Array(5).fill('U7'),'O','O'];
 const col={T2:'var(--lapis2)',U7:'var(--teal)',O:'var(--line)'};
 dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
-$$('#dots .dkey button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
+$$('#dots .dkey fluent-button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
 
 // haplogroup R as Y-DNA pies
 const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pj'],['Haplogroup R',0,'none of 12','pr'],['All others',17,'2 of 12 men','po']]},
@@ -505,8 +526,8 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 // scripts
 const fig=$('#script');let locked=null;
 function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i))}
-$$('.w span,.letters button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
-$$('.letters button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
+$$('.w span,.letters fluent-button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
+$$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
 $$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
 }
 </script>
