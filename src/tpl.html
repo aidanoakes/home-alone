@@ -351,8 +351,8 @@ dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g=
 $$('#dots .dkey fluent-button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
 
 // haplogroup R as Y-DNA pies
-const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pj'],['Haplogroup R',0,'none of 12','pr'],['All others',17,'2 of 12 men','po']]},
- {t:'Men from northern Iraq (Syriacs, also known as Assyrians)',n:'86 men',d:[['Haplogroup J',36,'36 per cent','pj'],['Haplogroup R',41,'41 per cent','pr'],['All others',23,'23 per cent','po']]}];
+const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pr'],['Haplogroup R',0,'none of 12','pj'],['All others',17,'2 of 12 men','po']]},
+ {t:'Men from northern Iraq (Syriacs, also known as Assyrians)',n:'86 men',d:[['Haplogroup J',36,'36 per cent','pr'],['Haplogroup R',41,'41 per cent','pj'],['All others',23,'23 per cent','po']]}];
 const arc=(a0,a1,r0,r1)=>{const p=(a,r)=>[100+r*Math.sin(a),100-r*Math.cos(a)];const L=a1-a0>Math.PI?1:0;const [x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return `M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`};
 $('#pies').innerHTML=P.map((g,gi)=>{let a=0;const tot=g.d.reduce((s,x)=>s+x[1],0);
  const paths=g.d.map((x,i)=>{if(!x[1])return'';const a0=a,a1=a+x[1]/tot*2*Math.PI;a=a1;return `<path data-i="${i}" fill="var(--${x[3]})" d="${arc(a0,a1-1e-4,52,92)}"><title>${x[0]}: ${x[1]}% (${x[2]})</title></path>`}).join('');
