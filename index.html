@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
 .mkeys button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys button:hover{background:var(--chip)}
-.mkeys button[aria-pressed=true]{background:var(--chip);border-color:var(--lapis2);box-shadow:inset 3px 0 0 var(--lapis2);font-weight:600}
+.mkeys button[aria-pressed=true]{background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1.5px solid transparent;font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
@@ -76,6 +76,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #cur::part(content){display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
 #cur b{color:var(--acc);font:600 14px var(--ffd);white-space:nowrap;font-variant-numeric:tabular-nums}#cur span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cur i{font-style:normal;color:var(--mute);margin-left:auto}
 .nav #all{flex:none;min-height:44px;font-size:14px}
+.nav #all.on{background:var(--tabgrad);border-color:transparent;color:#180e30}
 @media(max-width:520px){.nav #all{display:none}}
 #menu{background:var(--card);box-shadow:var(--sh16);max-height:70vh;overflow-y:auto}
 #navs{max-width:1160px;margin:0 auto;padding:10px 16px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px}
@@ -89,7 +90,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .pager .nx::part(content){text-align:right}.pager>span:empty{display:none}
 body.all .pager{display:none}
 [hidden]{display:none!important}
-#navs a:hover{background:var(--chip)}#navs a.on{background:var(--chip);box-shadow:inset 3px 0 0 var(--lapis2);font-weight:600}
+#navs a:hover{background:var(--chip)}#navs a{border:1.5px solid transparent}#navs a.on{background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1.5px solid transparent;font-weight:600}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
 <fluent-anchor-button id="pv" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
@@ -109,13 +110,13 @@ h2 .n{color:var(--acc);font:600 .75em var(--ffd);flex:none}
 article p{margin:0 0 1em}
 .c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:none;font-size:inherit;line-height:inherit;border-radius:2px}.c:hover{text-decoration:underline}
 .c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
-#s11{background:var(--card);border-radius:var(--rl);box-shadow:var(--sh4);border-top:3px solid var(--lapis2);padding:28px 26px 12px;margin:28px 0 0}
+#s11{background:linear-gradient(var(--card),var(--card)) padding-box,var(--tabgrad) border-box;border-radius:var(--rl);box-shadow:var(--sh4);border:0;border-top:3px solid transparent;padding:28px 26px 12px;margin:28px 0 0}
 .fig{margin:28px 0 32px;padding:20px;background:var(--card);border-radius:var(--rl);box-shadow:var(--sh4);font:14px/1.43 var(--ff)}
 .fig figcaption{font-family:var(--ffd);font-weight:600;font-size:20px;line-height:1.4;margin:0 0 14px}
 .fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
 .seg button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg button:hover{background:var(--chip)}
-.seg button[aria-pressed=true]{background:var(--lapis);border-color:var(--lapis);color:var(--on-acc)}
+.seg button[aria-pressed=true]{background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1.5px solid transparent}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
@@ -129,7 +130,7 @@ article p{margin:0 0 1em}
 .dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
 .dkey button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey button:hover{background:var(--chip)}
-.dkey button[aria-pressed=true]{border-color:var(--lapis2);background:var(--chip)}
+.dkey button[aria-pressed=true]{background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1.5px solid transparent}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 .pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
 .pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
@@ -449,7 +450,7 @@ menu.addEventListener('click',e=>{if(e.target.closest('a'))openMenu(false)});
 const links=$$('#navs a');
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
  let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
- document.body.classList.toggle('all',all);allB.pressed=all;allB.textContent=all?'One at a time':'Show all';
+ document.body.classList.toggle('all',all);allB.pressed=all;allB.classList.toggle('on',all);allB.textContent=all?'One at a time':'Show all';
  pages.forEach(p=>p.hidden=!all&&p!==page);main.hidden=!all&&page.id==='sources';
  setNav(page.id);
  back.hidden=!(ret&&page.id==='sources');if(ret&&back.hidden&&page.id!==ret.id)ret=null;
