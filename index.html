@@ -558,7 +558,7 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 // scripts
 const fig=$('#script');
 const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
-function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const c='color-mix(in srgb,#ff9565 50%,#b89cff)';$$('.letters fluent-button',fig).forEach(b=>{const on=b.classList.contains('on');b.style.borderColor=on?c:'';b.style.boxShadow=on?`inset 3px 0 0 ${c}`:''})}
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));$$('.letters fluent-button',fig).forEach(b=>{const on=b.classList.contains('on'),c=`color-mix(in srgb,#b89cff ${(4-+b.dataset.i)*25}%,#ff9565)`;b.style.borderColor=on?c:'';b.style.boxShadow=on?`inset 3px 0 0 ${c}`:''})}
 $$('.w span,.letters fluent-button',fig).forEach(s=>{hov(s,()=>hi(s.dataset.i),()=>hi(locked))});
 addEventListener('resize',()=>hi(locked));
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
