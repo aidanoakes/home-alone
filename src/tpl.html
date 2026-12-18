@@ -17,7 +17,7 @@ a{color:var(--lapis2)}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:60px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--acc)}.sw.m{background:var(--lapis2)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--acc)}.sw.m{background:var(--lapis2)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--acc)}.sw.u7{background:var(--lapis2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -143,7 +143,7 @@ article p{margin:0 0 1em}
 .dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
 .dkey fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey fluent-button:hover{background:var(--chip)}
-.dkey fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink)}
+.dkey fluent-button[aria-pressed=true]{--sc:var(--lapis2);background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;color:var(--ink)}.dkey fluent-button[data-g=T2][aria-pressed=true]{--sc:var(--acc)}.dk-static{display:inline-flex;align-items:center;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;color:var(--mute)}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 .pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
 .pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
@@ -355,7 +355,7 @@ $$('#fst .seg fluent-button').forEach(b=>b.addEventListener('click',()=>{$$('#fs
 
 // dots
 const dr=$('#dotrow');const G=[...Array(9).fill('T2'),...Array(5).fill('U7'),'O','O'];
-const col={T2:'var(--lapis2)',U7:'var(--teal)',O:'var(--line)'};
+const col={T2:'var(--acc)',U7:'var(--lapis2)',O:'var(--line)'};
 dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
 $$('#dots .dkey fluent-button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
 
