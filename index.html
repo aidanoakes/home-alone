@@ -97,10 +97,10 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 #all.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 @media(max-width:520px){.nav #all{display:none}}
 .pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin:28px 0 8px}
-.pager fluent-anchor-button{flex:0 1 auto;max-width:48%;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}.pager .nx{margin-left:auto}
-.pager fluent-anchor-button::part(content){display:block;text-align:left;white-space:normal}
+.pager fluent-anchor-button{flex:0 1 auto;max-width:none;min-width:0;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}.pager .nx{margin-left:auto}
+.pager fluent-anchor-button::part(content){display:block;text-align:left;white-space:nowrap;overflow:hidden;min-width:0;max-width:100%}
 .pager small{display:block;color:var(--mute);font:400 12px var(--ff)}
-.pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink)}
+.pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pager .nx::part(content){text-align:right}.pager>span:empty{display:none}
 body.all .pager{display:none}
 [hidden]{display:none!important}
