@@ -159,7 +159,7 @@ article p{margin:0 0 1em}
 .sis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;margin:0 0 6px}
 .sister svg{display:block;width:100%;max-width:180px;margin:0 auto 6px}
 .sheet{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
-.sister .rod{fill:url(#tgrad)}
+.sister.j .rod{fill:var(--pj)}.sister.s .rod{fill:var(--ps)}
 .nm{font-size:34px;fill:var(--ink)}.nm.sm{font-size:26px}
 .sister h4{font:600 16px/1.38 var(--ffd);margin:0}.sister p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .traits{margin:10px 0 14px}
@@ -179,13 +179,14 @@ article p{margin:0 0 1em}
 .dhb{font-family:"Noto Serif Hebrew",serif;font-size:20px;line-height:1.4;color:var(--ink)}
 .den{font-size:12px;color:var(--mute);line-height:1.33}
 .dr.pre .ns{color:var(--mute)}
-.dr.sam{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--ps),var(--pj)) border-box;margin:4px 0 8px}.dr.sam .nj{color:var(--mute)}
+.dr.sam{border:1px solid var(--ps);margin:4px 0 8px}.dr.sam .nj{color:var(--mute)}
+#torah.fig{background:linear-gradient(90deg,color-mix(in srgb,var(--ps) 16%,var(--card)),color-mix(in srgb,var(--pj) 16%,var(--card)))}#torah .pa,#torah .tr .v{background:var(--card)}
 .sub5{font:600 16px/1.38 var(--ffd);margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
 .verse{font-size:16px;margin:0 0 12px}.verse mark{background:none;color:inherit;font-weight:600}
 .verse .vs{color:var(--ps)}.verse .vj{color:var(--pj)}.verse .vsep{color:var(--mute)}
 .pas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
 .pa{border:1px solid;border-radius:var(--rl);padding:12px 10px;transition:background .2s}
-.pa.s,.pa.j{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--ps),var(--pj)) border-box}
+.pa.s{border-color:var(--ps)}.pa.j{border-color:var(--pj)}
 .pa .w{font-size:34px;line-height:1.4;background:none;padding:0;white-space:nowrap;overflow:hidden}
 .pa .tr2{font-size:16px;color:var(--mute);min-height:1.5em}
 .pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:14px}
@@ -286,7 +287,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <figure class="fig" id="torah">
 <figcaption><b>Table 2. The two Torahs compared: twin sisters</b></figcaption>
 <div class="sis">
-<div class="sister s" data-tw="s"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ps)"/><stop offset="1" stop-color="var(--pj)"/></linearGradient></defs></svg><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="64" text-anchor="middle" class="nm sm" textLength="84" lengthAdjust="spacingAndGlyphs">&#x0815;&#x0805;&#x0813;&#x0804;</text></svg><h4>The Samaritan twin</h4><p>Samaritan Pentateuch</p></div>
+<div class="sister s" data-tw="s"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="64" text-anchor="middle" class="nm sm" textLength="84" lengthAdjust="spacingAndGlyphs">&#x0815;&#x0805;&#x0813;&#x0804;</text></svg><h4>The Samaritan twin</h4><p>Samaritan Pentateuch</p></div>
 <div class="sister j" data-tw="j"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="22" y="14" width="116" height="82" rx="3" class="sheet"/><rect x="10" y="6" width="14" height="98" rx="7" class="rod"/><rect x="136" y="6" width="14" height="98" rx="7" class="rod"/><text x="80" y="66" text-anchor="middle" class="nm hb">תורה</text></svg><h4>The Jewish twin</h4><p>Masoretic Text</p></div>
 </div>
 
