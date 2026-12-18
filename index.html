@@ -79,9 +79,9 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #tabs .tt{display:none}#tabs .hzl{display:inline}#t-sources .rn{display:none}
 .layout{display:block}#side{display:none}
 @media(min-width:1200px){
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:0 auto;gap:0 8px}
-#side{display:block;position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow-y:auto;padding:28px 0 24px 16px}
-body.side .nbar #nx{margin-left:auto}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0}
+#side{display:block;position:sticky;top:61px;align-self:start;height:calc(100vh - 61px);overflow-y:auto;padding:24px 12px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--card) 50%,transparent)}
+body.side .nbar #nx{margin-left:auto}body.side .nbar{max-width:none;padding:8px 16px 8px 276px}
 #side .tabs{-webkit-mask:none;overflow:visible}
 #side #tabs{width:auto;margin:0;padding:0}
 #side #tabs fluent-tab{justify-content:flex-start;min-height:40px;width:100%;font:400 14px/1.3 var(--ff);letter-spacing:0;padding:8px 12px;text-align:left}
