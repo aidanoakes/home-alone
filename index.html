@@ -213,7 +213,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
 .sc .w{font-size:46px;line-height:1.5;padding:8px 6px;white-space:nowrap;overflow:hidden;border-radius:var(--rl);background:var(--bg)}
 .w span{display:inline-block;padding:0 2px;border-radius:var(--r)}
-.w span.on{background-image:linear-gradient(90deg,#ff9565,#b89cff);background-repeat:no-repeat;color:#180e30}
+.w span.on{color:#180e30}.w.ph span.on{background:#ff9565}.w.sm span.on{background:color-mix(in srgb,#ff9565 50%,#b89cff)}.w.hb span.on{background:#b89cff}
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
 .sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:14px}
 .letters{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin:14px 0 0}.letters fluent-button{flex:0 1 88px;min-width:0;padding-left:4px;padding-right:4px}
@@ -558,7 +558,7 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 // scripts
 const fig=$('#script');
 const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
-function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const scs=$$('.sc',fig),stack=scs.length>1&&scs[scs.length-1].getBoundingClientRect().top>scs[0].getBoundingClientRect().bottom-1;const slice=(els,box)=>els.forEach(s=>{if(!s.classList.contains('on')){s.style.backgroundSize=s.style.backgroundPosition=s.style.backgroundImage='';return}const r=s.getBoundingClientRect();if(stack){s.style.backgroundImage='linear-gradient(180deg,#ff9565,#b89cff)';s.style.backgroundSize='100% '+box.height+'px';s.style.backgroundPosition='0 '+(box.top-r.top)+'px'}else{s.style.backgroundImage='';s.style.backgroundSize=box.width+'px 100%';s.style.backgroundPosition=(box.left-r.left)+'px 0'}});slice($$('.w span',fig),$('.scripts',fig).getBoundingClientRect());{const box=$('.scripts',fig).getBoundingClientRect(),hs=$('.w.hb span.on',fig);let c=null;if(hs){const r=hs.getBoundingClientRect(),t=Math.min(1,Math.max(0,stack?(r.top+r.height/2-box.top)/box.height:(r.left+r.width/2-box.left)/box.width));c=`color-mix(in srgb,#b89cff ${Math.round(t*100)}%,#ff9565)`}$$('.letters fluent-button',fig).forEach(b=>{if(!b.classList.contains('on')||!c){b.style.borderColor=b.style.boxShadow='';return}b.style.borderColor=c;b.style.boxShadow=`inset 3px 0 0 ${c}`})}}
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));const c='color-mix(in srgb,#ff9565 50%,#b89cff)';$$('.letters fluent-button',fig).forEach(b=>{const on=b.classList.contains('on');b.style.borderColor=on?c:'';b.style.boxShadow=on?`inset 3px 0 0 ${c}`:''})}
 $$('.w span,.letters fluent-button',fig).forEach(s=>{hov(s,()=>hi(s.dataset.i),()=>hi(locked))});
 addEventListener('resize',()=>hi(locked));
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
