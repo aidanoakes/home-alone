@@ -16,3 +16,12 @@ Rebuild after any change:
 ```
 python3 src/build.py src/draft.md src/tpl.html index.html
 ```
+
+## Fluent UI components
+
+The nav buttons, Show all toggle, Previous/Next cards and Back button are Microsoft's Fluent UI Web Components (MIT), themed with the site's Firefox colours. The bundle is `src/fluent/fluent.js`, built from `src/fluent/entry.js`:
+
+    npm i @fluentui/web-components@3.2.8 @fluentui/tokens esbuild
+    npx esbuild src/fluent/entry.js --bundle --minify --format=iife --outfile=src/fluent/fluent.js
+
+`build.py` inlines it into `index.html`.

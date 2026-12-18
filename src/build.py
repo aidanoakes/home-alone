@@ -132,7 +132,7 @@ print('cited', len(bibjs), file=sys.stderr)
 
 tpl=open(sys.argv[2],encoding='utf-8').read()
 nav=''.join(f'<a href="#s{n}" data-s="{n}"><b>{n}</b> {html.escape(t)}</a>' for n,t in secs)
-tpl=(tpl.replace('{{TITLE}}',html.escape(title)).replace('{{SUB}}',html.escape(sub)).replace('{{NAV}}',nav).replace('{{ESSAY}}','\n'.join(body))
+tpl=(tpl.replace('{{TITLE}}',html.escape(title)).replace('{{SUB}}',html.escape(sub)).replace('{{NAV}}',nav).replace('{{FLUENT}}',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fluent','fluent.js'),encoding='utf-8').read().replace('</script','<\\/script')).replace('{{ESSAY}}','\n'.join(body))
      .replace('{{BIB_A}}','\n'.join(lists['a'])).replace('{{BIB_M}}','\n'.join(lists['m']))
      .replace('{{BIBJS}}',json.dumps(bibjs,ensure_ascii=False)))
 for tag in ['FST','TORAH','DOTS','R','SCRIPT']:
