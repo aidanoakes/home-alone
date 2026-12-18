@@ -277,8 +277,8 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 <p class="note">The Masoretic Text reads Ebal; the Samaritan Pentateuch reads Gerizim, written as one word with the preposition. Underneath the Samaritan is the same word in square letters.</p>
 
 <h5 class="sub5">The two mountains</h5>
-<div class="mts"><svg id="mtsvg" viewBox="0 0 560 517" role="img" aria-label="Map of the central hill country showing Mount Ebal and Mount Gerizim facing each other at Shechem, between Samaria to the north-west and Jerusalem to the south"></svg></div>
-<p class="note">Mount Ebal and Mount Gerizim face each other across the narrow valley of Shechem, today’s Nablus. The dashed outlines are the kingdoms of Israel and Judah, approximate, as in the 8th century BCE. Coastline and Dead Sea © OpenStreetMap contributors (ODbL); the Jordan from Natural Earth.</p>
+<div class="mts"><svg id="mtsvg" viewBox="0 0 560 517" role="img" aria-label="Map of the central hill country showing Mount Ebal and Mount Gerizim facing each other at Shechem, Samaria to the north-west, and the Temple Mount in Jerusalem to the south"></svg></div>
+<p class="note">Mount Ebal and Mount Gerizim face each other across the narrow valley of Shechem, today’s Nablus. The Temple Mount in Jerusalem lies about 50 km to the south. The dashed outlines are the kingdoms of Israel and Judah, approximate, as in the 8th century BCE. Coastline and Dead Sea © OpenStreetMap contributors (ODbL); the Jordan from Natural Earth.</p>
 
 <div class="traits">
 <div class="tr same"><p class="lab">Family likeness</p><div class="both">Flood, Babel and exodus: present in both</div></div>
@@ -501,8 +501,8 @@ const town=(lo,la,n,dx,dy,anc)=>{const [x,y]=P(lo,la);return `<g class="mt-town"
 const km=W/((L1-L0)*94.3);
 svg.innerHTML=`<rect class="mt-sea" width="${W}" height="${H}"/><path class="mt-land" d="${G10.land}"/><path class="mt-lake" d="${G10.lakes}"/><path class="mt-riv" d="${G10.rivers}"/>`+
  (()=>{const ISR=[[34.9,32.4],[34.97,32.85],[35.15,33.1],[35.626,33.241],[35.59,33.115],[35.59,32.899],[35.59,32.719],[35.554,32.395],[35.59,32.233],[35.518,32.107],[35.518,31.981],[35.524,31.95],[35.25,31.92],[34.98,32.0]],JUD=[[34.98,32.0],[35.25,31.92],[35.524,31.95],[35.554,31.765],[35.47,31.74],[35.39,31.5],[35.38,31.22],[35.05,31.1],[34.82,31.3],[34.85,31.65]];const pp=a=>a.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join('')+'Z';return `<path class="mt-king" d="${pp(ISR)}"/><path class="mt-king" d="${pp(JUD)}"/><text class="mt-kl" x="${X(35.05)}" y="${Y(32.45)}">Israel</text><text class="mt-kl" x="${X(35.0)}" y="${Y(31.75)}">Judah</text>`})()+`<text class="mt-wl" x="${X(34.72)}" y="${Y(32.15)}">Mediterranean</text><text class="mt-wl" x="${X(35.62)}" y="${Y(32.05)}" transform="rotate(-82 ${X(35.62)} ${Y(32.05)})">Jordan</text><text class="mt-wl" x="${X(35.5)}" y="${Y(31.7)}" text-anchor="middle">Dead Sea</text>`+
- town(35.19,32.276,'Samaria',-9,4,'end')+town(35.2296,31.7767,'Jerusalem',9,4,'start')+town(35.2849,32.2134,'Shechem',-30,4,'end')+
- pk('j',35.2733,32.234,'Mount Ebal','<tspan class="mt-x">altar in the Jewish Torah</tspan>',-14)+pk('s',35.2733,32.2009,'Mount Gerizim','<tspan class="mt-x">altar in the Samaritan Torah</tspan>',14)+
+ town(35.19,32.276,'Samaria',-9,4,'end')+town(35.2849,32.2134,'Shechem',-30,4,'end')+
+ pk('j',35.2733,32.234,'Mount Ebal','<tspan class="mt-x">altar in the Jewish Torah</tspan>',-14)+pk('s',35.2733,32.2009,'Mount Gerizim','<tspan class="mt-x">altar in the Samaritan Torah</tspan>',14)+pk('j',35.2354,31.7781,'Temple Mount','<tspan class="mt-x">Jerusalem’s holy site</tspan>',-14)+
  `<g class="mt-scale"><line x1="${W-20-10*km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-10*km}" y1="${H-25}" x2="${W-20-10*km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-5*km}" y="${H-28}" text-anchor="middle">10 km</text></g><text class="mt-n" x="${W-28}" y="26">N ↑</text>`;
 const fig=$('#torah');
 const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
