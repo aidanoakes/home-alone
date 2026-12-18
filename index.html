@@ -202,7 +202,7 @@ td:first-child{font-weight:600}
 tr{transition:background .2s,opacity .2s}
 table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:.4}
 .scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
-.sc .w{font-size:clamp(30px,6vw,46px);line-height:1.5;padding:8px 0;border-radius:var(--rl);background:var(--bg)}
+.sc .w{font-size:46px;line-height:1.5;padding:8px 6px;white-space:nowrap;overflow:hidden;border-radius:var(--rl);background:var(--bg)}
 .w span{display:inline-block;padding:0 2px;border-radius:var(--r);transition:background .15s,color .15s}
 .w span.on{background:var(--acc);color:var(--on-acc)}
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
@@ -528,7 +528,8 @@ $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="$
 }
 
 // scripts
-const fig=$('#script');let locked=null;
+const fig=$('#script');
+const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
 function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i))}
 $$('.w span,.letters fluent-button',fig).forEach(s=>{s.addEventListener('mouseenter',()=>hi(s.dataset.i));s.addEventListener('mouseleave',()=>hi(locked))});
 $$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
