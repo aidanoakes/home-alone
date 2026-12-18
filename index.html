@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--ff:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--ffd:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--r:4px;--rl:8px;--sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);--sh4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);--sh8:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);--sh16:0 0 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.14);--sh28:0 0 8px rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.14);--bg:light-dark(#f7f6fb,#131215);--ink:light-dark(#180e30,#f2f0f8);--mute:light-dark(#584a7d,#b6aad9);--line:light-dark(#d6d5da,#3f3e42);--lapis:light-dark(#764edd,#b89cff);--lapis2:light-dark(#764edd,#b89cff);--on-acc:light-dark(#fff,#180e30);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#cd4208,#ff9565);--card:light-dark(#fff,#252428);--chip:light-dark(#e7e1f8,#281d44);--g1:light-dark(#eaddff,#3e315f);--g2:light-dark(#ffdbc5,#701c07);--hl:#ff9565;--tabgrad:linear-gradient(96deg,#b89cff 20.68%,#ff9565 79.34%);--map-sea:light-dark(#e4def3,#1b191e);--map-land:light-dark(#fff,#2c2a30);--map-coast:light-dark(#9687c0,#75669f);--map-riv:light-dark(#6f86d6,#93a6f2);--pj:light-dark(#764edd,#b89cff);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#d6d5da,#4a4850);--ps:light-dark(#cd4208,#ff9565)}
+:root{color-scheme:light dark;--sel:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;--ff:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--ffd:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--r:4px;--rl:8px;--sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);--sh4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);--sh8:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);--sh16:0 0 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.14);--sh28:0 0 8px rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.14);--bg:light-dark(#f7f6fb,#131215);--ink:light-dark(#180e30,#f2f0f8);--mute:light-dark(#584a7d,#b6aad9);--line:light-dark(#d6d5da,#3f3e42);--lapis:light-dark(#764edd,#b89cff);--lapis2:light-dark(#764edd,#b89cff);--on-acc:light-dark(#fff,#180e30);--teal:light-dark(#178a86,#4fc2bc);--acc:light-dark(#cd4208,#ff9565);--card:light-dark(#fff,#252428);--chip:light-dark(#e7e1f8,#281d44);--g1:light-dark(#eaddff,#3e315f);--g2:light-dark(#ffdbc5,#701c07);--hl:#ff9565;--tabgrad:linear-gradient(96deg,#b89cff 20.68%,#ff9565 79.34%);--map-sea:light-dark(#e4def3,#1b191e);--map-land:light-dark(#fff,#2c2a30);--map-coast:light-dark(#9687c0,#75669f);--map-riv:light-dark(#6f86d6,#93a6f2);--pj:light-dark(#764edd,#b89cff);--pr:light-dark(#b8341f,#e8664a);--po:light-dark(#d6d5da,#4a4850);--ps:light-dark(#cd4208,#ff9565)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -17,7 +17,7 @@ a{color:var(--lapis2)}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--lapis2)}.sw.m{background:var(--teal)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--lapis2)}.sw.m{background:var(--teal)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
 .mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:hover{background:var(--chip)}
-.mkeys fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink);font-weight:600}
+.mkeys fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
@@ -74,7 +74,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .arr[aria-disabled=true]{opacity:.3;pointer-events:none}
 .tabs{flex:1;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}.tabs::-webkit-scrollbar{display:none}
 #tabs{width:max-content;margin:0 auto;padding:0 8px}
-#tabs fluent-tab{font:600 15px var(--ffd);min-width:44px;min-height:44px;justify-content:center;letter-spacing:.02em}
+#tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:44px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
 #tabs .tt{display:none}#tabs .hzl{display:inline}#t-sources .rn{display:none}
 .layout{display:block;min-height:calc(100vh - 125px);min-height:calc(100dvh - 125px)}#side{display:none}
@@ -83,18 +83,18 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #side{display:block;align-self:stretch;border-right:1px solid var(--line);background:color-mix(in srgb,var(--card) 50%,transparent)}
 #side .tabs{position:sticky;top:0;max-height:100dvh;overflow-y:auto;padding:24px 12px}
 body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
-#side #all{display:flex;width:100%;max-width:none;margin:16px 0 0;min-height:40px}
+#side #all{display:flex;width:100%;max-width:none;margin:16px 0 0;min-height:40px;font-size:14px}
 #side .tabs{-webkit-mask:none;overflow-x:visible}
 #side #tabs{width:auto;margin:0;padding:0}
 #side #tabs fluent-tab{justify-content:flex-start;min-height:40px;width:100%;font:400 14px/1.3 var(--ff);letter-spacing:0;padding:8px 12px;text-align:left}
 #side #tabs .lb{display:flex;gap:10px;align-items:baseline;white-space:normal}
-#side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}
-#side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 13px var(--ffd)}
+#side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:var(--sel);border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}
+#side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 12px var(--ffd)}
 #side #tabs .tt{display:inline}#side #tabs .hzl{display:none}#side #t-sources .rn{display:inline}
 .bib{background:none;border-top:0}
 }
 .nav #all{flex:none;min-height:44px;font-size:14px}
-.nav #all.on{background:var(--tabgrad);border-color:transparent;color:#180e30}
+#all.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 @media(max-width:520px){.nav #all{display:none}}
 .pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;flex-wrap:wrap}
 .pager fluent-anchor-button{flex:1 1 220px;max-width:none;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}
@@ -106,10 +106,10 @@ body.all .pager{display:none}
 [hidden]{display:none!important}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
-<fluent-anchor-button id="pv" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
+<fluent-anchor-button id="pv" class="arr" appearance="outline" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
 <div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction"><span class="rn">I</span><span class="tt">Introduction</span></fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story"><span class="rn">II</span><span class="tt">The settler story</span></fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?"><span class="rn">III</span><span class="tt">Whose line counts: father or mother?</span></fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers"><span class="rn">IV</span><span class="tt">The fathers</span></fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome"><span class="rn">V</span><span class="tt">The mothers and the whole genome</span></fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?"><span class="rn">VI</span><span class="tt">Is there a settler in the family?</span></fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples"><span class="rn">VII</span><span class="tt">One Torah, two peoples</span></fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?"><span class="rn">VIII</span><span class="tt">Does Babylonian imagery mean Babylon?</span></fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?"><span class="rn">IX</span><span class="tt">Whose story is the exodus?</span></fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change"><span class="rn">X</span><span class="tt">What Babylon did change</span></fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion"><span class="rn">XI</span><span class="tt">Conclusion</span></fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">·</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
-<fluent-anchor-button id="nx" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
-<fluent-toggle-button id="all" shape="circular">Show all</fluent-toggle-button>
+<fluent-anchor-button id="nx" class="arr" appearance="outline" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
+<fluent-toggle-button id="all">Show all</fluent-toggle-button>
 </div>
 </nav>
 
@@ -123,39 +123,39 @@ h2 .n{color:var(--acc);font:600 .75em var(--ffd);flex:none}
 article p{margin:0 0 1em}
 .c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:none;font-size:inherit;line-height:inherit;border-radius:2px}.c:hover{text-decoration:underline}
 .c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
-#s11{background:linear-gradient(96deg,color-mix(in srgb,var(--g1) 50%,transparent) 39.84%,color-mix(in srgb,var(--g2) 50%,transparent) 101.72%),var(--card);border-radius:var(--rl);box-shadow:var(--sh4);border:0;padding:28px 26px 12px;margin:28px 0 0}
+
 .fig{margin:28px 0 32px;padding:20px;background:var(--card);border-radius:var(--rl);box-shadow:var(--sh4);font:14px/1.43 var(--ff)}
 .fig figcaption{font-family:var(--ffd);font-weight:600;font-size:20px;line-height:1.4;margin:0 0 14px}
 .fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
 .seg fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg fluent-button:hover{background:var(--chip)}
-.seg fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
+.seg fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
-.bar{height:20px;border-radius:4px;display:flex;align-items:center;font-size:13px;color:var(--on-acc);padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
+.bar{height:20px;border-radius:var(--r);display:flex;align-items:center;font-size:12px;color:var(--on-acc);padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
 .bar.y{background:var(--lapis2)}.bar.m{background:var(--teal)}
 .bar.tiny{color:var(--ink);background:none;padding:0}
-.bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:4px;margin-right:6px;background:var(--c)}
+.bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:var(--r);margin-right:6px;background:var(--c)}
 #fstrows{display:flex;flex-direction:column}
 .dotrow{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
 .dotrow i{width:30px;height:30px;border-radius:50%;transition:opacity .2s,transform .2s}
 .dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
 .dkey fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey fluent-button:hover{background:var(--chip)}
-.dkey fluent-button[aria-pressed=true]{background:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
+.dkey fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 .pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
 .pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
 .pie path{stroke:var(--card);stroke-width:2;cursor:pointer;transition:opacity .15s}
 .pie.f path:not(.on){opacity:.3}
 .pie .ct{font:600 28px var(--ffd);fill:var(--ink)}.pie .cs{font:12px var(--ff);fill:var(--mute)}
-.pie ul{list-style:none;padding:0;margin:0;font-size:15px}
-.pie li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);cursor:pointer}
-.pie li.on{background:var(--chip)}
+.pie ul{list-style:none;padding:0;margin:0;font-size:14px}
+.pie li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);border:1px solid transparent;cursor:pointer}.pie li:hover{background:var(--chip)}
+.pie li.on{background:var(--sel);font-weight:600}
 .pie li .sw{margin:0;flex:none}.pie li b{margin-left:auto}
 .pie li.none{color:var(--mute)}
-.fem{font-size:15px;color:var(--mute);margin:-6px 0 14px}.fem .hb{color:var(--ink)}figcaption .hb,.fem .hb{font-family:"Noto Serif Hebrew",serif;font-size:1.05em;font-weight:400;line-height:1;letter-spacing:.02em}figcaption .hb{font-weight:500}
+.fem{font-size:14px;color:var(--mute);margin:-6px 0 14px}.fem .hb{color:var(--ink)}figcaption .hb,.fem .hb{font-family:"Noto Serif Hebrew",serif;font-size:1.05em;font-weight:400;line-height:1;letter-spacing:.02em}figcaption .hb{font-weight:500}
 .sis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;margin:0 0 6px}
 .sister svg{display:block;width:100%;max-width:180px;margin:0 auto 6px}
 .sheet{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
@@ -178,8 +178,8 @@ article p{margin:0 0 1em}
 .pa{border:1px solid;border-radius:var(--rl);padding:12px 10px;transition:background .2s}
 .pa.s{border-color:var(--ps)}.pa.j{border-color:var(--pj)}
 .pa .w{font-size:34px;line-height:1.4;background:none;padding:0;white-space:nowrap;overflow:hidden}
-.pa .tr2{font-size:17px;color:var(--mute);min-height:1.5em}
-.pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:15px}
+.pa .tr2{font-size:16px;color:var(--mute);min-height:1.5em}
+.pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:14px}
 .mts svg{display:block;width:100%;height:auto;border-radius:var(--rl);border:1px solid var(--line)}
 .mt-sea{fill:var(--map-sea)}.mt-land{fill:var(--map-land);stroke:var(--map-coast);stroke-width:1}
 .mt-lake{fill:var(--map-sea);stroke:var(--map-coast);stroke-width:1}.mt-riv{fill:none;stroke:var(--map-riv);stroke-width:1.6}
@@ -195,7 +195,7 @@ article p{margin:0 0 1em}
 .mt-n{font:700 13px var(--ff);fill:var(--mute)}
 #torah [data-tw].hot{background:color-mix(in srgb,var(--chip) 70%,transparent)}
 @media(max-width:600px){.mt-kl{font-size:19px}.mt-x{display:none}.mt-lab{font-size:24px}.mt-sub{font-size:18px}.mt-town text,.mt-minor text{font-size:20px}.mt-scale text,.mt-n,.mt-wl{font-size:18px}}
-table{border-collapse:collapse;width:100%;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:var(--ffd);font-weight:600;font-size:14px;color:var(--mute)}
 td:first-child{font-weight:600}
@@ -206,10 +206,10 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .w span{display:inline-block;padding:0 2px;border-radius:var(--r);transition:background .15s,color .15s}
 .w span.on{background:var(--acc);color:var(--on-acc)}
 .ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
-.sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:15px}
+.sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:14px}
 .letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}
 .letters fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.letters fluent-button:hover{background:var(--chip)}
-.letters fluent-button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.letters fluent-button.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 @media(max-width:520px){.scripts{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
 </style>
 <div class="layout"><aside id="side" aria-label="Sections"></aside><div class="col">
@@ -396,7 +396,7 @@ footer{background:var(--card);color:var(--mute);border-top:1px solid var(--line)
 <style>
 #back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;max-width:none;min-height:40px;padding:0 20px;font:600 14px var(--ff);box-shadow:var(--sh16)}
 </style>
-<fluent-button id="back" appearance="primary" shape="circular" size="large" hidden>← Back to where you were reading</fluent-button>
+<fluent-button id="back" appearance="primary" size="large" hidden>← Back to where you were reading</fluent-button>
 
 <script>
 {
