@@ -96,9 +96,9 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 .nav #all{flex:none;min-height:44px;font-size:14px}
 #all.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
 @media(max-width:520px){.nav #all{display:none}}
-.pager{display:flex;justify-content:space-between;gap:12px;margin:28px 0 8px;flex-wrap:wrap}
-.pager fluent-anchor-button{flex:1 1 220px;max-width:none;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}
-.pager fluent-anchor-button::part(content){display:block;width:100%;text-align:left}
+.pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin:28px 0 8px}
+.pager fluent-anchor-button{flex:0 1 auto;max-width:48%;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}.pager .nx{margin-left:auto}
+.pager fluent-anchor-button::part(content){display:block;text-align:left;white-space:normal}
 .pager small{display:block;color:var(--mute);font:400 12px var(--ff)}
 .pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink)}
 .pager .nx::part(content){text-align:right}.pager>span:empty{display:none}
@@ -109,7 +109,7 @@ body.all .pager{display:none}
 <fluent-anchor-button id="pv" class="arr" appearance="outline" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
 <div class="tabs"><fluent-tablist id="tabs" aria-label="Sections"><fluent-tab id="t-s1" data-h="s1" title="Introduction"><span class="rn">I</span><span class="tt">Introduction</span></fluent-tab><fluent-tab id="t-s2" data-h="s2" title="The settler story"><span class="rn">II</span><span class="tt">The settler story</span></fluent-tab><fluent-tab id="t-s3" data-h="s3" title="Whose line counts: father or mother?"><span class="rn">III</span><span class="tt">Whose line counts: father or mother?</span></fluent-tab><fluent-tab id="t-s4" data-h="s4" title="The fathers"><span class="rn">IV</span><span class="tt">The fathers</span></fluent-tab><fluent-tab id="t-s5" data-h="s5" title="The mothers and the whole genome"><span class="rn">V</span><span class="tt">The mothers and the whole genome</span></fluent-tab><fluent-tab id="t-s6" data-h="s6" title="Is there a settler in the family?"><span class="rn">VI</span><span class="tt">Is there a settler in the family?</span></fluent-tab><fluent-tab id="t-s7" data-h="s7" title="One Torah, two peoples"><span class="rn">VII</span><span class="tt">One Torah, two peoples</span></fluent-tab><fluent-tab id="t-s8" data-h="s8" title="Does Babylonian imagery mean Babylon?"><span class="rn">VIII</span><span class="tt">Does Babylonian imagery mean Babylon?</span></fluent-tab><fluent-tab id="t-s9" data-h="s9" title="Whose story is the exodus?"><span class="rn">IX</span><span class="tt">Whose story is the exodus?</span></fluent-tab><fluent-tab id="t-s10" data-h="s10" title="What Babylon did change"><span class="rn">X</span><span class="tt">What Babylon did change</span></fluent-tab><fluent-tab id="t-s11" data-h="s11" title="Conclusion"><span class="rn">XI</span><span class="tt">Conclusion</span></fluent-tab><fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">XII</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
 <fluent-anchor-button id="nx" class="arr" appearance="outline" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
-<fluent-toggle-button id="all">Show all</fluent-toggle-button>
+<fluent-button id="all" aria-pressed="false">Show all</fluent-button>
 </div>
 </nav>
 
@@ -468,7 +468,7 @@ place();customElements.whenDefined('fluent-tab').then(()=>requestAnimationFrame(
 tabs.addEventListener('change',()=>{if(syncing)return;const t=tabs.activetab;if(!t)return;const h='#'+t.dataset.h;if(location.hash!==h)location.hash=h});
 function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
  let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
- document.body.classList.toggle('all',all);allB.pressed=all;allB.classList.toggle('on',all);allB.textContent=all?'One at a time':'Show all';
+ document.body.classList.toggle('all',all);allB.setAttribute('aria-pressed',all);allB.classList.toggle('on',all);allB.textContent=all?'One at a time':'Show all';
  pages.forEach(p=>p.hidden=!all&&p!==page);main.hidden=!all&&page.id==='sources';
  setNav(page.id);
  back.hidden=!(ret&&page.id==='sources');if(ret&&back.hidden&&page.id!==ret.id)ret=null;
@@ -479,7 +479,9 @@ function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h
  else window.scrollTo(0,hero.offsetHeight)}
 addEventListener('hashchange',()=>route(true));
 route(!!location.hash);
-allB.addEventListener('click',()=>{all=!all;route(false)});
+allB.addEventListener('click',()=>{
+ if(!all){const h=location.hash.slice(1),el=h&&document.getElementById(h),cur=(el&&(pages.includes(el)?el:el.closest('#essay section,#sources')))||pages[0];all=true;route(false);cur.scrollIntoView()}
+ else{const vis=(tabs.activeid||'t-s1').slice(2);all=false;if(location.hash!=='#'+vis)location.hash='#'+vis;else route(true)}});
 const io=new IntersectionObserver(es=>{if(!all)return;es.forEach(en=>{if(en.isIntersecting)setNav(en.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
 pages.forEach(s=>io.observe(s));
 
