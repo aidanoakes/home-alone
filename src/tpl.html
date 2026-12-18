@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
-.hero{background:var(--tint),var(--frame);color:var(--ink);border-bottom:1px solid var(--line);padding:56px 20px 44px;position:relative;overflow:hidden}
+.hero{background:var(--tint) fixed,var(--frame);color:var(--ink);border-bottom:1px solid var(--line);padding:56px 20px 44px;position:relative;overflow:hidden}
 .hi{max-width:1160px;margin:0 auto;position:relative}
 .hero h1{font-size:clamp(40px,7vw,68px);line-height:1.15;font-weight:600}
 .hero .sub{font:400 clamp(20px,2.4vw,24px)/1.33 var(--ffd);margin:8px 0 0;color:var(--mute)}
@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <style>
-.nav{background:var(--tint),color-mix(in srgb,var(--frame) 90%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--sh2);z-index:5;position:sticky;top:0}
+.nav{background:var(--tint) fixed,color-mix(in srgb,var(--frame) 90%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--sh2);z-index:5;position:sticky;top:0}
 .nbar{display:flex;align-items:center;gap:8px;max-width:1160px;margin:0 auto;padding:8px 16px}
 fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .arr{flex:none;font:400 22px/1 var(--ffd);min-width:44px;max-width:44px;height:44px}.arr::part(content){line-height:1}
@@ -80,7 +80,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .layout{display:block;min-height:calc(100vh - 109px);min-height:calc(100dvh - 109px)}#side{display:none}
 @media(min-width:1200px){
 .layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;min-height:calc(100dvh - 48px)}
-#side{display:block;align-self:stretch;border-right:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--g1) 35%,transparent),color-mix(in srgb,var(--g2) 35%,transparent)),var(--frame)}
+#side{display:block;align-self:stretch;border-right:1px solid var(--line);background:var(--tint) fixed,var(--frame)}
 #side .tabs{position:sticky;top:0;max-height:100dvh;overflow-y:auto;padding:24px 12px}
 body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 #side #all{display:flex;width:100%;max-width:none;margin:16px 0 0;min-height:40px;font-size:14px}
@@ -230,7 +230,7 @@ table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:
 .bib li p{margin:0}.bib a{overflow-wrap:anywhere}
 .bib .back{margin:6px 0 0;font-size:12px;color:var(--mute)}
 .bib .back a{margin-right:6px}
-footer{background:var(--tint),var(--frame);color:var(--mute);border-top:1px solid var(--line);font-size:12px;line-height:16px;text-align:center;height:48px;padding:0 20px;display:flex;align-items:center;justify-content:center}
+footer{background:var(--tint) fixed,var(--frame);color:var(--mute);border-top:1px solid var(--line);font-size:12px;line-height:16px;text-align:center;height:48px;padding:0 20px;display:flex;align-items:center;justify-content:center}
 </style>
 <section class="bib" id="sources"><div class="in">
 <h2><span class="n">{{BIBN}}</span>Bibliography</h2>
