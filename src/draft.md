@@ -76,7 +76,7 @@ The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish ve
 
 Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.
 
-Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (4Q22, pp.53–130), and Kartveit sees it as an ancestor of the Samaritan text (Kartveit, 2019, p.7). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (Hjelm, 2015, pp.231–232, 239).
+Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (4Q22, pp.53–130), and Kartveit sees it as an ancestor of the Samaritan text (Kartveit, 2019, p.7). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (Hjelm, 2015, pp.231–232, 239). The Torah also never names Jerusalem; the only mountains in the land it sets aside for ritual are Gerizim and Ebal near Shechem (Deut 11:29; 27:4–13).
 
 There is a fair objection. Returning exiles might have brought the finished Torah to Jerusalem, and the Samaritans might have received it there. Sharing a book does not prove that its stories began in the north. The stories themselves must be shown to be older than the exile.
 
