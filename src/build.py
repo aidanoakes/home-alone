@@ -45,7 +45,7 @@ TOK = [('Smith-Christopher','smith'),('Sparks','sparks'),('Knoppers','knoppers')
  ('Hjelm, 2004','hjelm04'),('Florentin','florentin'),('4Q22','skehan'),('Goren','goren'),('Levinson','levinson'),
  ('Crouch','crouch'),('Snyman','snyman'),('Römer','romer'),('Schmid','schmid'),('Barag','barag'),('Dayfani','dayfani'),
  ('Ant.','josephus'),('b. Sanh','steinsaltz'),('Sargon II','frame'),('SAA','parpola'),('Gilg.','george')]
-BIBLE = re.compile(r'^(\d )?(Kgs|Chr|Gen|Isa|Hos|Amos|Deut)\b')
+BIBLE = re.compile(r'^(\d )?(Kgs|Sam|Chr|Gen|Exod|Isa|Ezek|Hos|Amos|Deut|Ezra)\b')
 
 def key_of(part, before):
     for t,k in TOK:
