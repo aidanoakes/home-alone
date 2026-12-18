@@ -30,6 +30,7 @@ BIB = [
  ('knoppers','m','Knoppers, G.N. (2013) *Jews and Samaritans: The Origins and History of Their Early Relations*. Oxford: Oxford University Press.',None),
  ('lashgary','m','Lashgary, Z. et al. (2011) ‘Y chromosome diversity among the Iranian religious groups: a reservoir of genetic variation’, *Annals of Human Biology*, 38(3), pp.364–371.','https://doi.org/10.3109/03014460.2010.535562'),
  ('levinson','m','Levinson, B.M. (2010) ‘Esarhaddon’s Succession Treaty as the source for the canon formula in Deuteronomy 13:1’, *Journal of the American Oriental Society*, 130(3), pp.337–347.',None),
+ ('magen','m','Magen, Y. (2008) *Mount Gerizim Excavations, Volume II: A Temple City*. Judea and Samaria Publications 8. Jerusalem: Staff Officer of Archaeology – Civil Administration of Judea and Samaria; Israel Antiquities Authority.',None),
  ('oefner','m','Oefner, P.J. et al. (2013) ‘Genetics and the history of the Samaritans: Y-chromosomal microsatellites and genetic affinity between Samaritans and Cohanim’, *Human Biology*, 85(6), pp.825–858.','https://web.stanford.edu/group/rosenberglab/papers/OefnerEtAl2013-HumBiol.pdf'),
  ('romer','m','Römer, T. (2017) ‘How Jeroboam II became Jeroboam I’, *Hebrew Bible and Ancient Israel*, 6(3), pp.372–382.','https://doi.org/10.1628/219222717X15162808430810'),
  ('sahakyan','m','Sahakyan, H. et al. (2017) ‘Origin and spread of human mitochondrial DNA haplogroup U7’, *Scientific Reports*, 7, article 46044, 1–9.','https://doi.org/10.1038/srep46044'),
@@ -42,7 +43,7 @@ BIB = [
 TOK = [('Smith-Christopher','smith'),('Sparks','sparks'),('Knoppers','knoppers'),('Kartveit','kartveit'),
  ('Dušek','dusek'),('Cohen','cohen'),('m. Qidd','danby'),('Shen','shen'),('Dogan','dogan'),('Oefner','oefner'),
  ('Sahakyan','sahakyan'),('Behar','behar'),('Lashgary','lashgary'),('Hjelm, 2020','hjelm20'),('Hjelm, 2015','hjelm15'),
- ('Hjelm, 2004','hjelm04'),('Florentin','florentin'),('4Q22','skehan'),('Goren','goren'),('Levinson','levinson'),
+ ('Hjelm, 2004','hjelm04'),('Florentin','florentin'),('4Q22','skehan'),('Goren','goren'),('Levinson','levinson'),('Magen','magen'),
  ('Crouch','crouch'),('Snyman','snyman'),('Römer','romer'),('Schmid','schmid'),('Barag','barag'),('Dayfani','dayfani'),
  ('Ant.','josephus'),('b. Sanh','steinsaltz'),('Sargon II','frame'),('SAA','parpola'),('Gilg.','george')]
 BIBLE = re.compile(r'^(\d )?(Kgs|Sam|Chr|Gen|Exod|Isa|Ezek|Hos|Amos|Deut|Ezra)\b')

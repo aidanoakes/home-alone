@@ -61,7 +61,7 @@ Taken together, the genetic evidence makes it very unlikely that foreigners repl
 
 ## 7. One Torah, two peoples
 
-DNA can show who the Samaritans descend from. It cannot show when their Torah was written, so the second claim has to be tested with texts.
+DNA can show who the Samaritans descend from, but not when their Torah was written.
 
 The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish version, in about 6,000 places, but only about forty are major (Hjelm, 2020, p.1). The most important concern the place of worship.
 
@@ -76,7 +76,7 @@ The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish ve
 
 Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.
 
-Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (4Q22, pp.53–130), and Kartveit sees it as an ancestor of the Samaritan text (Kartveit, 2019, p.7). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (Hjelm, 2015, pp.231–232, 239). The Torah also never names Jerusalem; the only mountains in the land it sets aside for ritual are Gerizim and Ebal near Shechem (Deut 11:29; 27:4–13).
+Otherwise the two books tell the same story, from creation to the death of Moses. The Samaritan version was not simply a late alteration of the Jewish one. A Dead Sea Scroll, 4QpaleoExodᵐ, contains many of the same expansions (4Q22, pp.53–130), and Kartveit sees it as an ancestor of the Samaritan text (Kartveit, 2019, p.7). Hjelm reports the view that the priests of Gerizim and Jerusalem developed the Pentateuch together, and thinks an early form more probably arose in Israel than in Judah (Hjelm, 2015, pp.231–232, 239). The Torah also never names Jerusalem; the only mountains in the land it sets aside for ritual are Gerizim and Ebal near Shechem (Deut 11:29; 27:4–13). By the mid-fifth century BCE a temple stood on Gerizim (Magen, 2008, p.__). Josephus dates it to Alexander the Great and credits it to Manasseh, a brother of Jerusalem’s high priest, joined by other Jerusalem priests (Ant. 11.306–312, 346–347), contradicting his own Cuthaean account.
 
 There is a fair objection. Returning exiles might have brought the finished Torah to Jerusalem, and the Samaritans might have received it there. Sharing a book does not prove that its stories began in the north. The stories themselves must be shown to be older than the exile.
 
@@ -110,6 +110,6 @@ The contrast was less neat in practice. Most early inscriptions from Mount Geriz
 
 The claim that the Samaritans are simply descendants of foreign settlers does not fit the DNA. In the male line they are close to Jews, and closest to the Jewish priestly line. Their whole genomes belong in the Levant. Some foreign women may have joined them, and the samples are small, but wholesale replacement is very unlikely. Scholars have largely abandoned the view of the Samaritans as foreign converts (Hjelm, 2004, p.13), and the genetic evidence points the same way.
 
-The claim that the Torah was born in Babylon is only partly right. Exiles edited it and gave its stories new meaning. Yet Mesopotamian stories were known in Canaan long before the exile, and the exodus was probably told in the north before Judah fell. The Samaritans’ ancestors may have been among the people who told it.
+The claim that the Torah was born in Babylon is only partly right. Exiles edited it and gave its stories new meaning. Yet Mesopotamian stories were known in Canaan long before the exile, and the exodus was probably told in the north before Judah fell.
 
 Taken together, the evidence suggests a possible sequence. Northern traditions such as the exodus took shape in Israel. After Samaria fell, some of them travelled south and were joined with Judah’s own, and in and after the exile Judahite scribes edited them into the Torah. The Samaritans, descended largely from Israelites who stayed, accepted the shared book but marked it as their own by naming Gerizim. They did not accept the later books, which were shaped in Judah around David’s line and the temple in Jerusalem (2 Sam 7; 1 Kgs 8). The Torah, then, was not so much born in Babylon as finished there, from stories that the people who stayed may have told first.
