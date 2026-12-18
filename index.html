@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
 .mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
 .mkeys button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys button:hover{background:var(--chip)}
-.mkeys button[aria-pressed=true]{background:var(--tabgrad);border-color:transparent;color:#180e30;font-weight:600}
+.mkeys button[aria-pressed=true]{background:linear-gradient(180deg,#b89cff,#ff9565) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
 .map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
@@ -90,7 +90,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .pager .nx::part(content){text-align:right}.pager>span:empty{display:none}
 body.all .pager{display:none}
 [hidden]{display:none!important}
-#navs a:hover{background:var(--chip)}#navs a{border:1px solid transparent}#navs a.on{background:var(--tabgrad);border-color:transparent;color:#180e30;font-weight:600}#navs a.on b{color:#180e30}
+#navs a:hover{background:var(--chip)}#navs a{border:1px solid transparent}#navs a.on{background:linear-gradient(180deg,#b89cff,#ff9565) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink);font-weight:600}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
 <fluent-anchor-button id="pv" class="arr" appearance="outline" shape="circular" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
@@ -116,7 +116,7 @@ article p{margin:0 0 1em}
 .fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
 .seg button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg button:hover{background:var(--chip)}
-.seg button[aria-pressed=true]{background:var(--tabgrad);border-color:transparent;color:#180e30}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#b89cff,#ff9565) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
@@ -130,7 +130,7 @@ article p{margin:0 0 1em}
 .dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
 .dkey{display:flex;flex-wrap:wrap;gap:8px}
 .dkey button{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey button:hover{background:var(--chip)}
-.dkey button[aria-pressed=true]{background:var(--tabgrad);border-color:transparent;color:#180e30}
+.dkey button[aria-pressed=true]{background:linear-gradient(180deg,#b89cff,#ff9565) left/4px 100% no-repeat border-box,linear-gradient(var(--chip),var(--chip)) padding-box,var(--tabgrad) border-box;border:1px solid transparent;color:var(--ink)}
 .pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
 .pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
 .pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
