@@ -389,6 +389,10 @@ svg.innerHTML=`<rect class="mt-sea" width="${W}" height="${H}"/><path class="mt-
  (()=>{const [x,y]=P(35.2733,32.234);return `<g class="mt-minor"><path d="M${x-5} ${y+4}L${x} ${y-6}L${x+5} ${y+4}Z"/><text x="${x-10}" y="${y+3}" text-anchor="end">Mount Ebal</text></g>`})()+pk('s',35.2733,32.2009,'Mount Gerizim','<tspan class="mt-x">Samaritan holy site</tspan>',0)+pk('j',35.2354,31.7781,'Temple Mount','<tspan class="mt-x">Jewish holy site</tspan>',0)+
  `<g class="mt-scale"><line x1="${W-20-10*km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-10*km}" y1="${H-25}" x2="${W-20-10*km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-5*km}" y="${H-28}" text-anchor="middle">10 km</text></g><text class="mt-n" x="${W-28}" y="26">N ↑</text>`;
 const fig=$('#torah');
+const tgr=()=>{const box=fig.getBoundingClientRect();if(!box.width)return;
+ $$('.rod',fig).forEach(rd=>{const r=rd.getBoundingClientRect(),t=Math.min(1,Math.max(0,(r.left+r.width/2-box.left)/box.width));rd.style.fill=`color-mix(in srgb,var(--pj) ${Math.round(t*100)}%,var(--ps))`});
+ $$('.pa',fig).forEach(el=>{const r=el.getBoundingClientRect();el.style.background=`linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--ps),var(--pj)) ${box.left-r.left}px 0/${box.width}px 100% border-box`})};
+tgr();addEventListener('resize',tgr);addEventListener('hashchange',()=>setTimeout(tgr,60));document.fonts&&document.fonts.ready.then(tgr);
 const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
 $$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));hov(e,()=>on(true),()=>on(false))});
 }
