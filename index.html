@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </header>
 
 <style>
-.nav{background:var(--tint2) fixed,color-mix(in srgb,var(--side) 92%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--sh2);z-index:5;position:sticky;top:0}
+.nav{background:var(--tint2) fixed,color-mix(in srgb,var(--side) 92%,transparent);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--sh2);z-index:5;position:sticky;top:0}
 .nbar{display:flex;align-items:center;gap:8px;max-width:1160px;margin:0 auto;padding:0 16px;height:48px}
 fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 .arr{flex:none;font:400 22px/1 var(--ffd);min-width:44px;max-width:44px;height:44px}.arr::part(content){line-height:1}
@@ -77,7 +77,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:48px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
 #tabs .tt{display:none}#tabs .hzl{display:inline}
-.layout{display:block;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px)}#side{display:none}
+.layout{display:block;min-height:calc(100vh - 97px);min-height:calc(100dvh - 97px)}#side{display:none}
 @media(min-width:1200px){
 .layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;min-height:calc(100dvh - 48px)}
 #side{display:block;align-self:stretch;border-right:1px solid var(--line);background:var(--tint2) fixed,var(--side)}
