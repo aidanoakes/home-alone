@@ -72,7 +72,6 @@ The Samaritan Pentateuch differs from the Masoretic Text, the standard Jewish ve
 | Altar in Deuteronomy 27:4 | Mount Ebal | Mount Gerizim |
 | Ten Commandments | No command about Gerizim | Adds a command to build an altar there |
 | Script | Square letters, from Aramaic | Samaritan letters, from Old Hebrew |
-| Flood, Babel and exodus | Present | Present |
 
 Sources: Hjelm, 2020, pp.1, 6; Florentin and Tal, 2025, p.40.
 
