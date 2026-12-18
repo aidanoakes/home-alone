@@ -17,7 +17,7 @@ a{color:var(--lapis2)}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r)}
-.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--lapis2)}.sw.m{background:var(--teal)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--acc)}.sw.m{background:var(--lapis2)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--lapis2)}.sw.u7{background:var(--teal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -129,12 +129,12 @@ article p{margin:0 0 1em}
 .fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
 .seg fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg fluent-button:hover{background:var(--chip)}
-.seg fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink)}
+.seg fluent-button[aria-pressed=true]{--sc:var(--lapis2);background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;color:var(--ink)}.seg fluent-button[data-sort=y][aria-pressed=true]{--sc:var(--acc)}
 .key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
 .row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
 .row .g{font-weight:600}
 .bar{height:20px;border-radius:var(--r);display:flex;align-items:center;font-size:12px;color:var(--on-acc);padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
-.bar.y{background:var(--lapis2)}.bar.m{background:var(--teal)}
+.bar.y{background:var(--acc)}.bar.m{background:var(--lapis2)}
 .bar.tiny{color:var(--ink);background:none;padding:0}
 .bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:var(--r);margin-right:6px;background:var(--c)}
 #fstrows{display:flex;flex-direction:column}
@@ -490,7 +490,7 @@ pages.forEach(s=>io.observe(s));
 // Fst chart
 const FST=[['Jews (combined)',.041,.159],['Iraqi Jews',.092,.105],['Druze',.122,.261],['Palestinians',.344,.173]];
 const MAX=.36,rows=$('#fstrows');
-function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="--w:${w}%;--c:var(--${cls==='y'?'lapis2':'teal'})">${v.toFixed(3)}</div>`:`<div class="bar ${cls}" style="width:${w}%">${v.toFixed(3)}</div>`}
+function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="--w:${w}%;--c:var(--${cls==='y'?'acc':'lapis2'})">${v.toFixed(3)}</div>`:`<div class="bar ${cls}" style="width:${w}%">${v.toFixed(3)}</div>`}
 function drawFst(by){const i=by==='y'?1:2;const d=[...FST].sort((a,b)=>a[i]-b[i]);
   rows.innerHTML=d.map(r=>`<div class="row"><div class="g">${r[0]}</div><div>${bar(r[1],'y')}${bar(r[2],'m')}</div></div>`).join('')}
 drawFst('y');
