@@ -42,11 +42,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mvl{fill:var(--hl);font:600 12px var(--ff);transition:opacity .2s;paint-order:stroke;stroke:var(--map-land);stroke-width:4px}
 .map .note{font:italic 500 11.5px var(--ff)}
 .mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
-.mkeys{display:grid;gap:6px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
-.mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:hover{background:var(--chip)}
+.mkeys{display:grid;gap:2px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
+.mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid transparent;background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:not([aria-pressed=true]):hover{background:var(--chip)}
 .mkeys fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink);font-weight:600}
 .mkeys svg{width:26px;height:8px;flex:none}
-.map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}#mcap{display:grid;color:var(--ink);font-size:14px;line-height:1.43}#mcap>span{grid-area:1/1}.mgen{display:block;margin-top:4px}
+.map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}.mgen{display:block}.mk-cap{min-height:var(--caph);padding:4px 12px 10px 17px;font-size:14px;line-height:1.43;color:var(--ink)}
 @media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
 @media(max-width:760px){}
 </style>
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <figure class="map" id="map">
 <svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
 <div class="mkeys" id="mkeys"></div>
-<figcaption><span id="mcap"></span><span class="mgen">The routes through Damascus and Carchemish are likely ones, not recorded roads; the kingdom outlines are approximate. Map data: Natural Earth.</span></figcaption>
+<figcaption><span class="mgen">The routes through Damascus and Carchemish are likely ones, not recorded roads; the kingdom outlines are approximate. Map data: Natural Earth.</span></figcaption>
 </figure>
 </div>
 
@@ -439,8 +439,10 @@ const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>
 const kin={dep:'isr',set:'isr',exi:'jud',ret:'jud'};
 const via={dep:['dam','ham','car'],set:['dam','car'],exi:['sam','dam','ham','car'],ret:['sam','dam','ham','car']};
 const CAP={"dep": "Israelites taken to Gozan and beyond (<a class=\"c\" href=\"#b-jps\" data-k=\"jps\">2 Kgs 17:6</a>).", "set": "Settlers brought in from Babylon, Cuthah and Hamath; Avva and Sepharvaim are left off because their locations are uncertain (<a class=\"c\" href=\"#b-jps\" data-k=\"jps\">2 Kgs 17:24</a>).", "exi": "Judah exiled to Babylon (<a class=\"c\" href=\"#b-jps\" data-k=\"jps\">2 Kgs 25:11</a>).", "ret": "Exiles return under Cyrus (<a class=\"c\" href=\"#b-jps\" data-k=\"jps\">Ezra 1:1–4</a>)."};
-$('#mcap').innerHTML=Object.entries(CAP).map(([k,v])=>`<span data-cap="${k}">${v}</span>`).join('');
-const pick=id=>{$$('#mcap [data-cap]').forEach(e=>{const on=e.dataset.cap===id;e.style.visibility=on?'':'hidden';on?e.removeAttribute('aria-hidden'):e.setAttribute('aria-hidden','true')});$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys fluent-button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
+$$('#mkeys fluent-button').forEach(b=>{b.insertAdjacentHTML('afterend',`<div class="mk-cap" id="cap-${b.dataset.m}" hidden>${CAP[b.dataset.m]}</div>`);b.setAttribute('aria-controls','cap-'+b.dataset.m)});
+const fitCap=()=>{let m=0;$$('#mkeys .mk-cap').forEach(c=>{const h=c.hidden;c.hidden=false;c.style.minHeight='0';m=Math.max(m,c.offsetHeight);c.hidden=h;c.style.minHeight=''});$('#mkeys').style.setProperty('--caph',m+'px')};
+fitCap();addEventListener('resize',fitCap);document.fonts&&document.fonts.ready.then(fitCap);customElements.whenDefined('fluent-button').then(()=>requestAnimationFrame(fitCap));
+const pick=id=>{$$('#mkeys .mk-cap').forEach(c=>c.hidden=c.id!=='cap-'+id);$$('#mkeys fluent-button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.m===id));$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys fluent-button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
 $$('#mkeys fluent-button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
 }
 
