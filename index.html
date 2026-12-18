@@ -76,6 +76,7 @@ fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
 #tabs{width:max-content;margin:0 auto;padding:0 8px}
 #tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:48px;justify-content:center;letter-spacing:.02em}
 #tabs fluent-tab[aria-selected=true]{color:var(--ink)}
+@media(max-width:600px){.tabs{-webkit-mask:none;overflow-x:hidden}#tabs{width:100%;display:flex;padding:0}#tabs fluent-tab{flex:1 1 0;min-width:0;padding:0;font-size:13px;letter-spacing:0}}
 #tabs .tt{display:none}#tabs .hzl{display:inline}
 .layout{display:block;min-height:calc(100vh - 96px);min-height:calc(100dvh - 96px)}#side{display:none}
 @media(min-width:1200px){
@@ -102,7 +103,7 @@ body.side .nav{display:none}html:has(body.side){scroll-padding-top:16px}
 .pager small{display:block;color:var(--mute);font:400 12px var(--ff)}
 .pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pager .nx::part(content){text-align:right}@media(max-width:600px){.pager .pt{display:none}.pager fluent-anchor-button{min-width:96px}}.pager>span:empty{display:none}
-body.all .pager{display:none}
+body.all .pager{display:none}body.all #essay>section+section,body.all #sources{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 </style>
 <nav class="nav" aria-label="Sections"><div class="nbar">
