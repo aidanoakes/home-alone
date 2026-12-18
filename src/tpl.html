@@ -152,7 +152,7 @@ article p{margin:0 0 1em}
 .pie .ct{font:600 28px var(--ffd);fill:var(--ink)}.pie .cs{font:12px var(--ff);fill:var(--mute)}
 .pie ul{list-style:none;padding:0;margin:0;font-size:14px}
 .pie li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);border:1px solid transparent;cursor:pointer}.pie li:hover{background:var(--chip)}
-.pie li.on{background:var(--sel);font-weight:600}
+.pie li.on{background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;font-weight:600}
 .pie li .sw{margin:0;flex:none}.pie li b{margin-left:auto}
 .pie li.none{color:var(--mute)}
 .fem{font-size:14px;color:var(--mute);margin:-6px 0 14px}.fem .hb{color:var(--ink)}figcaption .hb,.fem .hb{font-family:"Noto Serif Hebrew",serif;font-size:1.05em;font-weight:400;line-height:1;letter-spacing:.02em}figcaption .hb{font-weight:500}
@@ -367,10 +367,12 @@ const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pr'],[
 const arc=(a0,a1,r0,r1)=>{const p=(a,r)=>[100+r*Math.sin(a),100-r*Math.cos(a)];const L=a1-a0>Math.PI?1:0;const [x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return `M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`};
 $('#pies').innerHTML=P.map((g,gi)=>{let a=0;const tot=g.d.reduce((s,x)=>s+x[1],0);
  const paths=g.d.map((x,i)=>{if(!x[1])return'';const a0=a,a1=a+x[1]/tot*2*Math.PI;a=a1;return `<path data-i="${i}" fill="var(--${x[3]})" d="${arc(a0,a1-1e-4,52,92)}"><title>${x[0]}: ${x[1]}% (${x[2]})</title></path>`}).join('');
- return `<div class="pie" data-g="${gi}"><h4>${g.t}</h4><svg viewBox="0 0 200 200" role="img" aria-label="${g.t}: ${g.d.map(x=>x[0]+' '+x[1]+'%').join(', ')}">${paths}<text class="ct" x="100" y="102" text-anchor="middle">${g.n.split(' ')[0]}</text><text class="cs" x="100" y="122" text-anchor="middle">men tested</text></svg><ul>${g.d.map((x,i)=>`<li data-i="${i}" tabindex="0" class="${x[1]?'':'none'}"><i class="sw" style="background:var(--${x[3]})"></i>${x[0]}<b>${x[1]}%</b></li>`).join('')}</ul></div>`}).join('');
-$$('#pies .pie').forEach(pie=>{const g=P[pie.dataset.g];const ct=$('.ct',pie),cs=$('.cs',pie);let lock=null;
+ return `<div class="pie" data-g="${gi}"><h4>${g.t}</h4><svg viewBox="0 0 200 200" role="img" aria-label="${g.t}: ${g.d.map(x=>x[0]+' '+x[1]+'%').join(', ')}">${paths}<text class="ct" x="100" y="102" text-anchor="middle">${g.n.split(' ')[0]}</text><text class="cs" x="100" y="122" text-anchor="middle">men tested</text></svg><ul>${g.d.map((x,i)=>`<li data-i="${i}" tabindex="0" style="--sc:var(--${x[3]=='po'?'mute':x[3]})" class="${x[1]?'':'none'}"><i class="sw" style="background:var(--${x[3]})"></i>${x[0]}<b>${x[1]}%</b></li>`).join('')}</ul></div>`}).join('');
+let pieSel=null;const pieShow=[];
+$$('#pies .pie').forEach(pie=>{const gi=pie.dataset.g,g=P[gi];const ct=$('.ct',pie),cs=$('.cs',pie);
  const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
- $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(lock));e.addEventListener('click',()=>{lock=lock===e.dataset.i?null:e.dataset.i;show(lock)});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
+ pieShow[gi]=show;const mine=()=>pieSel&&pieSel.g===gi?pieSel.i:null;
+ $$('[data-i]',pie).forEach(e=>{e.addEventListener('mouseenter',()=>show(e.dataset.i));e.addEventListener('mouseleave',()=>show(mine()));e.addEventListener('click',()=>{pieSel=mine()===e.dataset.i?null:{g:gi,i:e.dataset.i};pieShow.forEach((f,k)=>f(pieSel&&pieSel.g===String(k)?pieSel.i:null))});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
 
 // Torah twins: mountain map and linked highlighting
 {
