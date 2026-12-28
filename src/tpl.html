@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Alone</title>
+<meta name="claude:search" content="An interactive essay on Samaritan origins, testing with DNA whether the Samaritans descend from Assyrian settlers and testing with ancient texts whether the Torah was born in the Babylonian exile. Readers move along a timeline, open each citation to see its full reference, and explore figures on genetic distance, lineages and the Hebrew, Samaritan and square scripts. Styled like a long-form magazine feature in lapis blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Samaritan&family=Noto+Sans+Phoenician&family=Noto+Serif+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--tint2:linear-gradient(96deg,color-mix(in srgb,var(--g1) 18%,transparent) 30%,color-mix(in srgb,var(--g2) 18%,transparent) 100%);--side:light-dark(#ebebf0,#222129);--foot:light-dark(#e0e0e6,#141319);--frame:light-dark(#f9f9fb,#2b2a33);--tint:linear-gradient(96deg,color-mix(in srgb,var(--g1) 35%,transparent) 30%,color-mix(in srgb,var(--g2) 35%,transparent) 100%);--selbg:light-dark(#ffffff,#15141a);--sel:linear-gradient(var(--lapis2),var(--lapis2)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--tabgrad) border-box;--ff:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--ffd:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;--r:4px;--rl:8px;--sh2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);--sh4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);--sh8:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);--sh16:0 0 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.14);--sh28:0 0 8px rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.14);--bg:light-dark(#f0f0f4,#1c1b22);--ink:light-dark(#15141a,#fbfbfe);--mute:light-dark(#5b5b66,#bfbfc9);--line:light-dark(#cfcfd8,#52525e);--lapis:light-dark(#764edd,#b89cff);--lapis2:light-dark(#764edd,#b89cff);--on-acc:light-dark(#fff,#180e30);--teal:var(--acc);--acc:light-dark(#cd4208,#ff9565);--card:light-dark(#ffffff,#2b2a33);--chip:color-mix(in srgb,var(--lapis2) 20%,var(--frame));--g1:light-dark(#eaddff,#3e315f);--g2:light-dark(#ffdbc5,#701c07);--hl:var(--acc);--tabgrad:linear-gradient(96deg,#b89cff 20.68%,#ff9565 79.34%);--map-sea:light-dark(#e4def3,#1b191e);--map-land:light-dark(#fff,#2c2a30);--map-coast:light-dark(#9687c0,#75669f);--map-riv:color-mix(in srgb,var(--lapis2) 70%,transparent);--pj:light-dark(#764edd,#b89cff);--pr:var(--acc);--po:light-dark(#d6d5da,#4a4850);--ps:light-dark(#cd4208,#ff9565)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--ff);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--ffd);font-weight:600;line-height:1.2;margin:0}
+a{color:var(--lapis2)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:49px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:var(--r)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px 0 0;vertical-align:-1px}.sw.y{background:var(--acc)}.sw.m{background:var(--lapis2)}.sw.r{background:var(--acc)}.sw.ot{background:var(--line)}.sw.t2{background:var(--acc)}.sw.u7{background:var(--lapis2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--tint) fixed,var(--frame);color:var(--ink);border-bottom:1px solid var(--line);padding:56px 20px 44px;position:relative;overflow:hidden}
+.hi{max-width:1160px;margin:0 auto;position:relative}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.15;font-weight:600}
+.hero .sub{font:400 clamp(20px,2.4vw,24px)/1.33 var(--ffd);margin:8px 0 0;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.lede{color:var(--ink);font-size:16px;line-height:1.5;max-width:34em;margin:20px 0 0}
+.map{margin:0}.map svg{display:block;width:100%;height:auto}
+#mapsvg{overflow:hidden;border-radius:var(--rl);background:var(--map-sea);box-shadow:var(--sh4)}.map .land{fill:var(--map-land);stroke:var(--map-coast);stroke-width:1;stroke-linejoin:round}.map .lake{fill:var(--map-sea);stroke:color-mix(in srgb,var(--ink) 40%,transparent);stroke-width:.8}
+.map .riv{fill:none;stroke:var(--map-riv);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.map .place{transition:opacity .2s}.map .place circle.d{fill:var(--ink)}.map .place circle.r{fill:none;stroke:var(--hl);stroke-width:2.6;opacity:0;transition:opacity .2s}.map .place.on circle.d{fill:var(--hl)}.map .place.via circle.d{fill:var(--hl);stroke:var(--map-land);stroke-width:1.5}.map .place.via text{fill:var(--ink)}.map .place.nr circle.r{opacity:0!important}.map .king{fill:color-mix(in srgb,var(--ink) 8%,transparent);stroke:color-mix(in srgb,var(--ink) 60%,transparent);stroke-width:1.2;stroke-dasharray:3 3;transition:fill .2s,stroke .2s}.map .king.hl{fill:color-mix(in srgb,var(--hl) 22%,transparent);stroke:var(--hl)}.map .kl{fill:color-mix(in srgb,var(--ink) 75%,transparent);font:italic 600 12px var(--ff);transition:fill .2s}.map .kl.hl{fill:var(--hl)}.map .pair{fill:none;stroke:var(--hl);stroke-width:2.6}.map .pair:not(.on){display:none}.map .place text,.map .lbl{fill:color-mix(in srgb,var(--ink) 70%,transparent);font:13px var(--ff)}.map .place.on circle.r{opacity:1}.map .place.on text{fill:var(--ink);font-weight:700}.map .rl{fill:var(--mute);font:italic 12px var(--ff)}
+
+.map .mv{fill:none;stroke-width:2.6;transition:opacity .2s;stroke-linecap:round}
+.map .mv{stroke:var(--hl)}
+.map .mv:not(.on),.map .mvl:not(.on){display:none}
+.mvl{fill:var(--hl);font:600 12px var(--ff);transition:opacity .2s;paint-order:stroke;stroke:var(--map-land);stroke-width:4px}
+.map .note{font:italic 500 11.5px var(--ff)}
+.mnote{display:none}@media(max-width:600px){.map .note{display:none!important}.mnote{display:inline}}
+.mkeys{display:grid;gap:2px;margin:10px 0 0}.mkeys b{font-weight:600;white-space:nowrap}
+.mkeys fluent-button::part(content){flex:1;text-align:left}.mkeys fluent-button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;max-width:none;height:auto;text-align:left;border-radius:var(--r);border:1px solid transparent;background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;font-size:14px;font-weight:400;transition:background .1s,border-color .1s}.mkeys fluent-button:not([aria-pressed=true]):hover{background:var(--chip)}
+.mkeys fluent-button[aria-pressed=true]{background:var(--sel);border:1px solid transparent;color:var(--ink);font-weight:600}
+.mkeys svg{width:26px;height:8px;flex:none}
+.map figcaption{color:var(--mute);font-size:12px;line-height:1.33;margin:8px 0 0}
+@media(max-width:600px){.map .place text{font-size:19px}.map .kl{font-size:17px}.map .mvl,.map .rl{display:none}}
+@media(max-width:760px){}
+</style>
+<header class="hero">
+<div class="hi">
+<div class="top">
+<div><h1>{{TITLE}}</h1>
+<p class="sub">{{SUB}}</p>
+<p class="lede">In the 8th and 6th centuries BCE, Assyria and Babylon deported Israelites and Judahites, and the Babylonian exile became the start of the diaspora. But what about those who were left behind?</p></div>
+<figure class="map" id="map">
+<svg id="mapsvg" viewBox="0 0 560 360" role="img" aria-labelledby="maptitle"><title id="maptitle">Schematic map of the deportations, the settlers, the exile to Babylon and the return</title></svg>
+<div class="mkeys" id="mkeys"></div>
+<figcaption>Israelites taken to Gozan and beyond (<a class="c" href="#b-jps" data-k="jps">2 Kgs 17:6</a>); settlers from Babylon, Cuthah, and Hamath, with Avva and Sepharvaim unplaced (<a class="c" href="#b-jps" data-k="jps">2 Kgs 17:24</a>); Judah exiled to Babylon (<a class="c" href="#b-jps" data-k="jps">2 Kgs 25:11</a>); the return under Cyrus (<a class="c" href="#b-jps" data-k="jps">Ezra 1:1–4</a>). The routes through Damascus and Carchemish are likely ones, not recorded roads; the kingdom outlines are approximate. Map data: Natural Earth.</figcaption>
+</figure>
+</div>
+
+</div>
+</header>
+
+<style>
+.nav{background:var(--tint2) fixed,color-mix(in srgb,var(--side) 92%,transparent);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:var(--sh2);z-index:5;position:sticky;top:0}
+.nbar{display:flex;align-items:center;gap:8px;max-width:1160px;margin:0 auto;padding:0 16px;height:48px}
+fluent-button,fluent-anchor-button,fluent-toggle-button{font-family:var(--ff)}
+.arr{flex:none;font:400 22px/1 var(--ffd);min-width:44px;max-width:44px;height:44px}.arr::part(content){line-height:1}
+.arr[aria-disabled=true]{opacity:.3;pointer-events:none}
+.nav .arr{display:none}.tabs{flex:1;overflow-x:auto;overflow-y:hidden;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}.tabs::-webkit-scrollbar{display:none}
+#tabs{width:max-content;margin:0 auto;padding:0 8px}
+#tabs fluent-tab{font:600 14px var(--ffd);min-width:44px;min-height:48px;justify-content:center;letter-spacing:.02em}
+#tabs fluent-tab[aria-selected=true]{color:var(--ink)}
+#tabs .tt{display:none}#tabs .hzl{display:inline}
+.layout{display:block;min-height:calc(100vh - 97px);min-height:calc(100dvh - 97px)}#side{display:none}
+@media(min-width:1200px){
+.layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0;min-height:calc(100dvh - 48px)}
+#side{display:block;align-self:stretch;border-right:1px solid var(--line);background:var(--tint2) fixed,var(--side)}
+#side .tabs{position:sticky;top:0;max-height:100dvh;overflow-y:auto;padding:24px 12px}
+body.side .nav{display:none}html:has(body.side){scroll-padding-top:0}
+#side #all{display:flex;width:100%;max-width:none;margin:16px 0 0;min-height:40px;font-size:14px}
+#side .tabs{-webkit-mask:none;overflow-x:visible}
+#side #tabs{width:auto;margin:0;padding:0}
+#side #tabs fluent-tab{justify-content:flex-start;min-height:40px;width:100%;font:400 14px/1.3 var(--ff);letter-spacing:0;padding:8px 12px;text-align:left}
+#side #tabs .lb{display:flex;gap:10px;align-items:baseline;white-space:nowrap}#side.measure #tabs fluent-tab{font-weight:600}
+#side #tabs fluent-tab[aria-selected=true]{font-weight:600;background:var(--sel);border-radius:var(--r)}#side #tabs fluent-tab{border:1px solid transparent}#side #tabs fluent-tab::before,#side #tabs fluent-tab::after{display:none}#side #tabs fluent-tab:not([aria-selected=true]):hover{background:var(--chip);border-radius:var(--r)}
+#side #tabs .rn{flex:none;min-width:2.4em;color:var(--lapis2);font:600 12px var(--ffd)}
+#side #tabs .tt{display:inline}#side #tabs .hzl{display:none}
+
+}
+.nav #all{flex:none;min-height:32px;height:32px;font-size:14px}
+#all.on{background:var(--sel);border:1px solid transparent;color:var(--ink)}
+@media(max-width:600px){.nav #all{display:none}}
+.pager{display:flex;justify-content:space-between;align-items:stretch;gap:12px;margin:28px 0 8px}
+.pager fluent-anchor-button{flex:0 1 auto;max-width:none;min-width:0;height:auto;min-height:56px;padding:10px 16px;justify-content:flex-start}.pager .nx{margin-left:auto}
+.pager fluent-anchor-button::part(content){display:block;text-align:left;white-space:nowrap;overflow:hidden;min-width:0;max-width:100%}
+.pager small{display:block;color:var(--mute);font:400 12px var(--ff)}
+.pager b{display:block;font:600 16px/1.38 var(--ff);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager .nx::part(content){text-align:right}@media(max-width:600px){.pager .pt{display:none}.pager fluent-anchor-button{min-width:96px}}.pager>span:empty{display:none}
+body.all .pager{display:none}body.all #essay>section+section,body.all #sources{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+<nav class="nav" aria-label="Sections"><div class="nbar">
+<fluent-anchor-button id="pv" class="arr" appearance="outline" size="large" icon-only aria-label="Previous section">‹</fluent-anchor-button>
+<div class="tabs"><fluent-tablist id="tabs" aria-label="Sections">{{NAV}}<fluent-tab id="t-sources" data-h="sources" title="Bibliography"><span class="rn">{{BIBN}}</span><span class="tt">Bibliography</span></fluent-tab></fluent-tablist></div>
+<fluent-anchor-button id="nx" class="arr" appearance="outline" size="large" icon-only aria-label="Next section">›</fluent-anchor-button>
+<fluent-button id="all" aria-pressed="false">Show all</fluent-button>
+</div>
+</nav>
+
+<style>
+main{max-width:1160px;margin:0 auto;padding:24px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+article{width:100%;max-width:700px}
+section{padding:32px 0 8px}
+section:last-child{border:0}
+h2{font-size:clamp(28px,4vw,32px);line-height:1.25;font-weight:600;margin:0 0 20px;display:flex;gap:12px;align-items:baseline}
+h2 .n{color:var(--acc);font:600 .75em var(--ffd);flex:none}
+article p{margin:0 0 1em}
+.c{padding:0 1px;cursor:pointer;color:var(--lapis2);text-decoration:none;font-size:inherit;line-height:inherit;border-radius:2px}.c:hover{text-decoration:underline}
+.c:hover,.c.on{background:var(--chip);text-decoration-style:solid}
+
+.fig{margin:28px 0 32px;padding:20px;background:var(--card);border-radius:var(--rl);box-shadow:var(--sh4);font:14px/1.43 var(--ff)}
+.fig figcaption{font-family:var(--ffd);font-weight:600;font-size:20px;line-height:1.4;margin:0 0 14px}
+.fig .note{color:var(--mute);font-size:12px;line-height:1.33;margin:14px 0 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}.seg fluent-button .sw{margin-right:8px;flex:none}.seg .lb{white-space:nowrap}@media(max-width:600px){.seg{flex-wrap:nowrap}.seg{gap:6px}.seg fluent-button{flex:1 1 auto;min-width:0;padding-left:5px;padding-right:5px;font-size:12px}.seg fluent-button .sw{margin-right:5px}.seg .ln{display:none}.seg>span{flex:none;font-size:13px}}@media(max-width:380px){.seg{flex-wrap:wrap}.seg>span{flex-basis:100%}}
+.seg fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.seg fluent-button:hover{background:var(--chip)}
+.seg fluent-button[aria-pressed=true]{--sc:var(--lapis2);background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;color:var(--ink)}.seg fluent-button[data-sort=y][aria-pressed=true]{--sc:var(--acc)}
+.key{font-size:14px;color:var(--mute);margin:0 0 10px;line-height:1.9}.key .sw:not(:first-child){margin-left:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);transition:order .2s}
+.row .g{font-weight:600}
+.bar{height:20px;border-radius:var(--r);display:flex;align-items:center;font-size:12px;color:var(--on-acc);padding:0 6px;white-space:nowrap;margin:2px 0;transition:width .4s}
+.bar.y{background:var(--acc)}.bar.m{background:var(--lapis2)}
+.bar.tiny{color:var(--ink);background:none;padding:0}
+.bar.tiny::before{content:"";display:inline-block;width:var(--w);height:20px;border-radius:var(--r);margin-right:6px;background:var(--c)}
+#fstrows{display:flex;flex-direction:column}
+.dotrow{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+.dotrow i{width:30px;height:30px;border-radius:50%;transition:opacity .2s,transform .2s}
+.dotrow.f i{opacity:.18}.dotrow.f i.on{opacity:1;transform:scale(1.12)}
+.dkey{display:flex;flex-wrap:wrap;gap:8px}
+.dkey fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:background .1s,border-color .1s}.dkey fluent-button:hover{background:var(--chip)}
+.dkey fluent-button[aria-pressed=true]{background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;color:var(--ink)}.dkey fluent-button[data-g=T2][aria-pressed=true]{--sc:var(--acc)}.dkey fluent-button[data-g=U7][aria-pressed=true]{--sc:var(--lapis2)}.dkey fluent-button[data-g=O][aria-pressed=true]{--sc:var(--line)}.dk-static{display:inline-flex;align-items:center;padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;color:var(--mute)}
+.pies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px}
+.pie h4{font:600 16px/1.38 var(--ff);margin:0 0 8px;min-height:2.6em}
+.pie svg{display:block;width:100%;max-width:220px;margin:0 auto 10px;overflow:visible}
+.pie path{stroke:var(--card);stroke-width:2;cursor:pointer;transition:opacity .15s}
+.pie.f path:not(.on){opacity:.3}
+.pie .ct{font:600 28px var(--ffd);fill:var(--ink)}.pie .cs{font:12px var(--ff);fill:var(--mute)}
+.pie ul{list-style:none;padding:0;margin:0;font-size:14px}
+.pie li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);border:1px solid transparent;cursor:pointer}.pie li:hover{background:var(--chip)}
+.pie li.on{background:linear-gradient(var(--sc),var(--sc)) left/4px 100% no-repeat border-box,linear-gradient(var(--selbg),var(--selbg)) padding-box,var(--sc) border-box;border:1px solid transparent;font-weight:600}
+.pie li .sw{margin:0;flex:none}.pie li b{margin-left:auto}
+.pie li.none{color:var(--mute)}
+.fem{font-size:14px;color:var(--mute);margin:-6px 0 14px}.fem .hb{color:var(--ink)}figcaption .hb,.fem .hb{font-family:"Noto Serif Hebrew",serif;font-size:1.05em;font-weight:400;line-height:1;letter-spacing:.02em}figcaption .hb{font-weight:500}
+.sis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:center;margin:0 0 6px}
+.sister svg{display:block;width:100%;max-width:180px;margin:0 auto 6px}
+.sheet{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.sister.j .rod{fill:var(--pj)}.sister.s .rod{fill:var(--ps)}
+.nm{font-size:34px;fill:var(--ink)}.nm.sm{font-size:26px}
+.sister h4{font:600 16px/1.38 var(--ffd);margin:0}.sister p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.traits{margin:10px 0 14px}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px;padding:10px 8px;border-top:1px solid var(--line);border-radius:var(--r);transition:background .2s,opacity .2s}
+.tr .lab{grid-column:1/-1;margin:0;font-weight:600;font-size:14px;color:var(--mute);text-align:center}
+.tr .both{grid-column:1/-1;text-align:center;padding:8px;border-radius:var(--r);background:linear-gradient(270deg,color-mix(in srgb,var(--pj) 16%,transparent),color-mix(in srgb,var(--ps) 16%,transparent))}
+.tr .v{text-align:left;padding:10px 12px;border-radius:var(--r);border:1px solid;font-size:14px;line-height:1.43}.tr .v b{display:block;margin:0 0 4px}
+.tr .v.j{border-color:var(--pj)}
+.tr .v.s{border-color:var(--ps)}
+.tr:hover{background:var(--chip)}
+.traits.hl .tr:not(.pick){opacity:.35}.traits.hl .tr.pick{background:var(--chip)}
+.dec{margin:4px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:var(--rl);padding:0 8px}.dh,.dr{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.2em;gap:8px;align-items:center}
+.dh{font-size:12px;font-weight:600;color:var(--mute);padding:0 8px 6px}.dh .ns{color:var(--ps)}.dh .nj{color:var(--pj);text-align:right}
+.dr{padding:8px;border-top:1px solid var(--line);border-radius:var(--r)}.dr:hover{background:var(--chip)}.dec>.dr:first-child{border-top:0}
+.dr .ns,.dr .nj{font:600 14px var(--ffd)}.dr .ns{color:var(--ps)}.dr .nj{color:var(--pj);text-align:right}
+.dt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.dhb{font-family:"Noto Serif Hebrew",serif;font-size:20px;line-height:1.4;color:var(--ink)}
+.den{font-size:12px;color:var(--mute);line-height:1.33}
+.dr.pre .ns{color:var(--mute)}
+.dr.sam{border:1px solid var(--ps);margin:4px 0 8px}.dr.sam .nj{color:var(--mute)}
+.sub5{font:600 16px/1.38 var(--ffd);margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.verse{font-size:16px;margin:0 0 12px}.verse mark{background:none;color:inherit;font-weight:600}
+.verse .vs{color:var(--ps)}.verse .vj{color:var(--pj)}.verse .vsep{color:var(--mute)}
+.pas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;text-align:center}
+.pa{border:1px solid;border-radius:var(--rl);padding:12px 10px;transition:background .2s}
+.pa.s{border-color:var(--ps)}.pa.j{border-color:var(--pj)}
+.pa .w{font-size:34px;line-height:1.4;background:none;padding:0;white-space:nowrap;overflow:hidden}
+.pa .tr2{font-size:16px;color:var(--mute);min-height:1.5em}
+.pa p{margin:6px 0 0;font-size:14px;color:var(--mute)}.pa p b{display:block;color:var(--ink);font-size:14px}
+.mts svg{display:block;width:100%;height:auto;border-radius:var(--rl);border:1px solid var(--line)}
+.mt-sea{fill:var(--map-sea)}.mt-land{fill:var(--map-land);stroke:var(--map-coast);stroke-width:1}
+.mt-lake{fill:var(--map-sea);stroke:var(--map-coast);stroke-width:1}.mt-riv{fill:none;stroke:var(--map-riv);stroke-width:1.6}
+.mt-king{fill:color-mix(in srgb,var(--lapis) 6%,transparent);stroke:var(--mute);stroke-width:1.4;stroke-dasharray:5 4}.mt-kl{font:italic 600 14px var(--ff);fill:var(--mute);letter-spacing:.04em}
+.mt-wl{font:italic 13px var(--ff);fill:var(--mute)}
+.mt-lab,.mt-sub,.mt-town text{paint-order:stroke;stroke:var(--map-land);stroke-width:5px;stroke-linejoin:round}
+.mt-lab{font:700 15px var(--ff);fill:var(--ink)}.mt-sub{font:13px var(--ff);fill:var(--ink)}
+.mt-pk{stroke:var(--map-land);stroke-width:1.5}.mt-s .mt-pk{fill:var(--ps)}.mt-j .mt-pk{fill:var(--pj)}
+.mt-halo{fill:none;stroke-width:2.4;opacity:0;transition:opacity .2s}.mt-s .mt-halo{stroke:var(--ps)}.mt-j .mt-halo{stroke:var(--pj)}
+#torah g[data-tw].hot .mt-halo{opacity:1}
+.mt-minor path{fill:var(--mute);stroke:var(--map-land);stroke-width:1.5}.mt-minor text{font:italic 13px var(--ff);fill:var(--mute);paint-order:stroke;stroke:var(--map-land);stroke-width:5px;stroke-linejoin:round}.mt-town circle{fill:var(--ink)}.mt-town text{font:13px var(--ff);fill:var(--ink)}
+.mt-scale line{stroke:var(--ink);stroke-width:2}.mt-scale text{font:12px var(--ff);fill:var(--mute)}
+.mt-n{font:700 13px var(--ff);fill:var(--mute)}
+#torah [data-tw].hot{background:color-mix(in srgb,var(--chip) 70%,transparent)}
+@media(max-width:600px){.mt-kl{font-size:19px}.mt-x{display:none}.mt-lab{font-size:24px}.mt-sub{font-size:18px}.mt-town text,.mt-minor text{font-size:20px}.mt-scale text,.mt-n,.mt-wl{font-size:18px}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--ffd);font-weight:600;font-size:14px;color:var(--mute)}
+td:first-child{font-weight:600}
+tr{transition:background .2s,opacity .2s}
+table.hl tr.pick td{background:var(--chip)}table.hl tbody tr:not(.pick){opacity:.4}
+.scripts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.sc .w{font-size:46px;line-height:1.5;padding:8px 6px;white-space:nowrap;overflow:hidden;border-radius:var(--rl);background:var(--bg)}
+.w span{display:inline-block;padding:0 2px;border-radius:var(--r)}
+.w span.on{color:#180e30}.w.ph span.on{background:#ff9565}.w.sm span.on{background:color-mix(in srgb,#ff9565 50%,#b89cff)}.w.hb span.on{background:#b89cff}
+.ph{font-family:"Noto Sans Phoenician",serif}.sm{font-family:"Noto Sans Samaritan",serif}.hb{font-family:"Noto Serif Hebrew",serif}
+.sc p{margin:8px 0 0;font-size:14px;color:var(--mute)}.sc p b{display:block;color:var(--ink);font-size:14px}
+.letters{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin:14px 0 0}.letters fluent-button{flex:0 1 88px;min-width:0;padding-left:4px;padding-right:4px}
+.letters fluent-button{max-width:none;height:auto;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:6px 12px;min-height:40px;font-size:14px;font-weight:600;transition:none}.letters fluent-button:hover{background:var(--chip)}
+.letters fluent-button.on{background:var(--selbg);color:var(--ink)}
+@media(max-width:520px){.scripts{grid-template-columns:1fr}.tr.diff{grid-template-columns:1fr}.fig{padding:16px}.row{grid-template-columns:6em minmax(0,1fr)}}
+</style>
+<div class="layout"><aside id="side" aria-label="Sections"></aside><div class="col">
+<main>
+<article id="essay">
+{{ESSAY}}
+</article>
+</main>
+
+<style>
+.bib{background:none}
+.bib .in{max-width:740px;margin:0 auto;padding:24px 20px 32px}
+.bib h2{font-size:clamp(28px,4vw,32px)}
+.bib h3{font-size:20px;margin:28px 0 10px}
+.bib ol{list-style:none;padding:0;margin:0}
+.bib li{padding:12px;margin:0 -12px;border-radius:var(--r);font-size:14px;line-height:1.5;border-bottom:1px solid var(--line);transition:background .4s}
+.bib li:target,.bib li.flash{background:var(--chip)}
+.bib li p{margin:0}.bib a{overflow-wrap:anywhere;text-decoration:none}.bib a:hover{text-decoration:underline}
+.bib .back{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.bib .back a{margin-right:6px}
+footer{background:var(--tint2) fixed,var(--foot);color:var(--mute);border-top:1px solid var(--line);font-size:12px;line-height:16px;text-align:center;height:48px;padding:0 20px;display:flex;align-items:center;justify-content:center}
+</style>
+<section class="bib" id="sources"><div class="in">
+<h2><span class="n">{{BIBN}}</span>Bibliography</h2>
+<h3>Ancient sources</h3>
+<ol>{{BIB_A}}</ol>
+<h3>Modern scholarship</h3>
+<ol>{{BIB_M}}</ol>
+</div></section>
+</div></div>
+<footer>Home Alone · Samaritan DNA and the Babylonian Torah</footer>
+
+<style>
+#back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;max-width:none;min-height:40px;padding:0 20px;font:600 14px var(--ff);box-shadow:var(--sh16)}
+</style>
+<fluent-button id="back" appearance="primary" size="large" hidden>← Back to where you were reading</fluent-button>
+
+<script>
+{
+const BIB={{BIBJS}};
+const hov=(el,enter,leave)=>{el.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')enter()});el.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')leave()})};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+
+// diaspora map
+{
+const W=560,H=360,X=l=>(l-31)/16.8*W,Y=t=>(38-t)/9*H,pt=([lo,la])=>[X(lo),Y(la)];
+const path=a=>a.map((q,i)=>(i?'L':'M')+pt(q).map(v=>v.toFixed(1)).join(' ')).join('');
+// coastlines, lakes and rivers traced from Natural Earth (1:50m), public domain
+const GEO={"land": "M100.2 117.6L101.4 118.4L101.4 120.5L97.8 121.2L94.2 121.2L91.8 121.2L90.6 121.2L83.4 127.7L81 129.9L76.2 131.3L72.6 132L70.2 132L69 132.8L67.8 134.2L67.8 135.6L66.6 137.1L64.2 137.1L64.2 134.9L61.8 133.5L58.2 134.2L57 134.2L49.8 132L48.6 130.6L47.4 129.2L43.8 122L43.8 116.9L46.2 118.4L48.6 116.2L52.2 114L54.6 112.6L57 113.3L59.4 113.3L63 112.6L64.2 109L64.2 104.7L71.4 105.4L77.4 106.1L82.2 106.8L87 106.1L102.6 101.1L106.2 98.2L108.6 97.5L113.4 94.6L118.2 93.2L115.8 96L97.8 108.3L96.6 111.9L97.8 114L100.2 117.6ZM577.8 328.6L577.8 331.5L577.8 332.2L575.4 335.1L574.2 335.8L573 335.8L571.8 333.7L569.4 327.9L570.6 325.7L570.6 325L570.6 324.3L571.8 324.3L571.8 321.4L573 320.7L574.2 322.9L577.8 328.6ZM586.7 -24L586.7 320.3L586.2 320.7L585 321.4L581.4 322.1L579 321.4L571.8 318.5L569.4 318.5L565.8 319.3L565.8 320.7L565.8 322.1L567 326.5L569.4 331.5L570.6 335.1L571.8 337.3L569.4 336.5L568.2 335.8L565.8 335.1L561 340.1L557.4 343L557.4 344.5L561 345.2L564.6 345.2L567 344.5L568.2 345.9L569.4 348.8L569.4 351.7L573 361L575.4 363.9L577.8 369.7L579 372.6L580.2 374.7L581.4 378.3L583.8 381.9L583.8 384L124.9 384L126.6 379.8L126.6 371.1L131.4 345.9L132.6 340.9L132.6 338L130.2 340.9L127.8 343L124.2 349.5L120.6 369.7L115.2 384L80.9 384L75 377.6L73.8 371.8L73.8 369L71.4 361L69 357.4L61.8 348.8L60.6 343.7L59.4 342.3L57 339.4L54.6 327.9L52.2 320.7L48.6 322.9L49.8 325.7L47.4 330.1L45 335.1L46.2 338.7L52.2 344.5L53.4 347.3L54.6 352.4L54.6 360.3L55.8 363.2L59.4 368.2L60.6 371.8L61.8 374.7L63 377.6L67.8 382.6L68.7 384L-26.7 384L-26.7 269.6L-25.8 269.6L-24.6 267.4L-23.4 266L-22.2 263.8L-19.8 261.7L-13.8 260.9L-3 257.3L-4.2 258.8L-15 263.1L-10.2 263.8L-5.4 262.4L0.6 261.7L0.6 259.5L1.8 256.6L3 255.9L6.6 256.6L17.4 261.7L19.8 261.7L28.2 258.8L29.4 258.1L31.8 260.2L37.8 266.7L35.4 266L29.4 260.9L29.4 263.1L25.8 268.1L30.6 270.3L34.2 271L35.4 273.9L36.6 276.1L40.2 275.3L42.6 271.7L41.4 270.3L40.2 268.1L41.4 268.1L43.8 269.6L51 276.1L53.4 277.5L55.8 276.8L61.8 275.3L63 275.3L71.4 273.2L71.4 274.6L72.6 276.8L79.8 274.6L89.4 274.6L96.6 272.5L106.2 268.1L106.2 267.4L113.4 260.9L115.8 256.6L123 244.4L126.6 232.1L130.2 215.6L133.8 206.9L136.2 201.2L137.4 196.9L138.6 193.3L139.8 189.7L142.2 184.6L144.6 179.6L150.6 164.5L154.2 158.7L155.4 150L160.2 142.8L163.8 140L166.2 137.8L166.2 134.9L163.8 125.6L162.6 122L162.6 117.6L165 111.2L163.8 108.3L163.8 106.1L163.8 103.2L159 97.5L161.4 86L162.6 83.1L165 80.2L162.6 73.7L160.2 68L162.6 63.6L167.4 59.3L173.4 53.6L173.4 50L172.2 47.8L171 45.6L168.6 43.5L163.8 46.4L160.2 48.5L157.8 49.2L155.4 50.7L154.2 53.6L151.8 56.4L147 57.2L139.8 54.3L131.4 50.7L126.6 47.8L123 47.1L120.6 48.5L109.8 55.7L101.4 66.5L99 68L89.4 73L84.6 74.4L81 73.7L70.2 75.9L64.2 75.9L59.4 78.8L51 75.9L46.2 73L42.6 69.4L37.8 62.2L34.2 58.6L25.8 55.7L11.4 47.8L7.8 47.1L-1.8 46.4L-11.4 45.6L-13.8 47.8L-15 59.3L-16.2 62.2L-17.4 67.2L-18.6 69.4L-19.8 70.1L-23.4 68.7L-25.8 68L-26.7 68.3L-26.7 -24L586.7 -24Z", "lakes": "M408.6 170.9L406.2 168.1L403.8 163.7L402.6 155.8L402.6 149.3L402.6 147.2L403.8 147.2L407.4 154.4L412.2 158L415.8 162.3L417 164.5L415.8 168.1L415.8 170.9L413.4 171.7L411 171.7L408.6 170.9ZM429 212.7L429 215.6L426.6 218.5L424.2 218.5L421.8 217.7L420.6 217L419.4 216.3L415.8 214.1L414.6 211.3L414.6 207.7L414.6 205.5L414.6 204.8L415.8 203.3L415.8 199.7L417 197.6L418.2 196.9L419.4 198.3L424.2 207.7L427.8 210.5L429 212.7ZM147 266.7L147 266L147 260.2L147 255.2L148.2 251.6L150.6 249.4L151.8 249.4L153 250.9L151.8 257.3L151.8 266L150.6 266.7L147 266.7ZM489 10.4L491.4 11.8L491.4 13.2L491.4 16.8L495 22.6L493.8 26.2L490.2 27.6L489 28.4L486.6 31.2L484.2 34.8L481.8 34.1L479.4 31.2L475.8 22.6L475.8 15.4L474.6 12.5L474.6 9.6L469.8 4.6L469.8 0.3L472.2 -1.9L473.4 -4L472.2 -5.5L469.8 -5.5L467.4 -5.5L467.4 -7.6L469.8 -10.5L478.2 -10.5L481.8 -6.9L483 -2.6L481.8 2.4L480.6 7.5L483 9.6L485.4 9.6L489 10.4ZM87.5 -24L87 -22.8L84.6 -20.6L81 -22L77.7 -24L87.5 -24ZM400.2 -14.1L397.8 -15.6L396.6 -17L396.6 -19.2L395.4 -19.2L393 -18.4L389.4 -18.4L385.8 -19.2L384.6 -19.9L378.6 -19.9L378.6 -22L380.8 -24L406.6 -24L409.8 -22L411 -19.9L407.4 -16.3L405 -13.4L402.6 -12.7L400.2 -14.1ZM553.8 292.6L552.6 293.3L550.2 293.3L546.6 292.6L541.8 291.9L537 290.5L534.6 290.5L532.2 290.5L529.8 291.2L528.6 291.2L527.4 291.2L527.4 290.5L526.2 289.7L526.2 288.3L526.2 287.6L525 287.6L525 286.9L523.8 286.9L523.8 285.4L525 284L526.2 283.3L527.4 283.3L528.6 283.3L529.8 284L531 284L532.2 285.4L535.8 286.9L537 286.9L538.2 287.6L539.4 288.3L543 289L545.4 289L547.8 287.6L549 287.6L550.2 287.6L550.2 288.3L551.4 289L552.6 291.2L553.8 292.6ZM147 271L148.2 271L149.4 271.7L150.6 273.2L150.6 273.9L150.6 275.3L149.4 276.1L148.2 276.1L147 276.1L145.8 274.6L145.8 273.2L145.8 271L147 271ZM153 211.3L151.8 209.8L150.6 207.7L151.8 205.5L151.8 204.1L153 204.1L154.2 204.8L154.2 206.9L154.2 208.4L154.2 209.8L153 211.3Z", "rivers": "M252.6 85.2L245.4 83.8L241.8 81.6L238.2 79.5L235.8 77.3L235.8 75.2L237 73L238.2 70.8L239.4 68.7L239.4 66.5M147 266.7L149.4 257.3L149.4 253L151.8 249.4M153 204.1L153 211.3M52.2 312.8L45 302.7M252.6 85.2L263.4 83.8L274.2 84.5L287.4 88.8L294.6 92.4L295.8 96.8L300.6 101.1L305.4 105.4L309 108.3L309 109L310.2 109.7L312.6 111.2L313.8 113.3L315 116.9L316.2 119.1L317.4 121.2L319.8 123.4L321 126.3L323.4 129.9L328.2 133.5L330.6 137.1L330.6 140L331.8 141.4L333 142.8M234.6 46.4L235.8 50.7L237 52.1L239.4 53.6L240.6 55L243 57.9L241.8 60.8L239.4 66.5M5.4 314.2L3 307L4.2 303.4L6.6 299.8L7.8 294.8L7.8 289L7.8 285.4L7.8 282.5L10.2 278.9L13.8 274.6L17.4 272.5L19.8 272.5L22.2 268.9L28.2 258.8M288.6 -16.3L300.6 -14.1L300.6 -12L301.8 -10.5L305.4 -9.1L305.4 -6.9L305.4 -5.5L305.4 -4L307.8 -3.3L309 -1.2L307.8 3.9L313.8 6.8L331.8 8.2L339 9.6L345 10.4L354.6 10.4L360.6 11.8L361.8 14.7L361.8 17.6L361.8 20.4L363 22.6L365.4 22.6L370.2 24L373.8 26.9L377.4 30.5L379.8 37.7M481.8 268.1L484.2 271L489 272.5L497.4 273.9L504.6 276.8L511.8 281.1L516.6 284L519 284L522.6 282.5L529.8 281.8L538.2 281.8L544.2 281.1L546.6 279.7L547.8 279.7L549 281.1M333 142.8L337.8 144.3L339 144.3L340.2 142.8L342.6 142.1L346.2 142.8L347.4 142.8L348.6 142.1L349.8 142.8L353.4 142.1L357 140L360.6 140L364.2 140.7L366.6 142.1L369 145L370.2 147.9L372.6 148.6L373.8 147.9L375 147.9L375 148.6L376.2 148.6L376.2 146.4L377.4 146.4L378.6 147.2L378.6 147.9L377.4 149.3L377.4 150.8L378.6 151.5L379.8 153.7L378.6 155.1L381 158L381 158.7L383.4 160.1L384.6 162.3L384.6 164.5L385.8 165.2L387 164.5L389.4 164.5L390.6 165.2L391.8 167.3L390.6 170.2L391.8 173.1L395.4 176.7L399 178.9L401.4 179.6L402.6 179.6L403.8 178.9L405 179.6L407.4 181L409.8 181.7L411 181L414.6 182.5L418.2 183.2L421.8 184.6L425.4 187.5L427.8 191.1L429 191.8L430.2 191.8L431.4 192.5L433.8 193.3L437.4 197.6L442.2 206.9L442.2 208.4L442.2 211.3L441 214.9L442.2 219.9L444.6 226.4L444.6 230.7L445.8 233.6L445.8 237.2L448.2 240.8L449.4 245.1L449.4 249.4L451.8 253.7L459 260.9L468.6 262.4L472.2 263.8L473.4 266L477 267.4L481.8 268.1M245.7 -24L245.4 -23.5L245.4 -22L249 -20.6L253.8 -17.7L257.4 -17L259.8 -17.7L261 -16.3L264.6 -14.1L267 -13.4L269.4 -13.4L270.6 -12L270.6 -9.1L271.8 -7.6L274.2 -7.6L275.4 -6.2L274.2 -4L271.8 -1.2L268.2 1.7L265.8 4.6L265.8 6L264.6 7.5L264.6 8.2L264.6 10.4L261 11.8L261 12.5L261 13.2L261 14L256.2 14.7L253.8 16.1L251.4 19L247.8 20.4L244.2 20.4L241.8 21.9L240.6 22.6L238.2 23.3L234.6 22.6L232.2 23.3L231 24.8L228.6 28.4L228.6 31.2L228.6 35.6L229.8 37.7L232.2 37.7L233.4 39.9L234.6 46.4M493.8 219.9L496.2 222.8L497.4 224.9L497.4 227.1L498.6 229.3L499.8 231.4L499.8 235L498.6 240.1L499.8 242.9L501 244.4L503.4 249.4L503.4 256.6L504.6 261.7L507 265.3L509.4 268.9L511.8 271.7L513 275.3L511.8 281.1M7.8 314.9L9 314.9L11.4 312.8L12.6 309.2L16.2 304.9L21 300.5L29.4 297.7L43.8 296.2M147 266.7L147 271M153 211.3L151.8 224.2L153 230.7L150.6 235.7L150.6 240.8L151.8 249.4M162.6 176L156.6 182.5L154.2 190.4L153 195.4L153 204.1M-6.6 384L-5.4 380.5L-5.4 376.9L-4.2 372.6L-3 368.2L-0.6 362.5L5.4 354.5L7.8 348.8L7.8 344.5L7.8 340.1L9 335.8L9 328.6L9 320L9 317.1L7.8 314.9M7.8 314.9L6.6 314.2L5.4 314.2L1.8 312.1L-0.6 309.9L-1.8 307.7L-3 306.3L-5.4 305.6L-4.2 304.9L-5.4 301.3L-6.6 293.3L-7.8 289L-6.6 287.6L-7.8 286.1L-7.8 285.4L-7.8 282.5L-7.8 279.7L-9 277.5L-11.4 275.3L-13.8 273.2L-16.2 271L-16.2 268.1L-17.4 266L-19.8 261.7M549 281.1L552.6 286.9L555 289L556.2 289.7L557.4 291.9L558.6 294.8L559.8 297.7L561 299.8L564.6 300.5L569.4 302L571.8 303.4L573 305.6L574.2 307L575.4 307L577.8 308.5L579 310.6L580.2 312.8L579 313.5L580.2 315.7L581.4 318.5L582.6 320L585 321.4M52.2 312.8L52.2 320.7M45 302.7L43.8 296.2L45 292.6L45 285.4L43.8 269.6M379.8 37.7L381 40.6L382.2 41.3L383.4 41.3L383.4 42L383.4 44.9L385.8 46.4L390.6 48.5L391.8 50L393 50.7L391.8 51.4L395.4 51.4L396.6 52.1L396.6 53.6L396.6 54.3L395.4 54.3L394.2 55.7L391.8 58.6L395.4 60.8L401.4 62.9L406.2 66.5L408.6 71.6L411 76.6L411 82.4L411 86L409.8 87.4L409.8 89.6L409.8 91L409.8 92.4L408.6 93.9L408.6 96.8L408.6 101.1L411 107.6L417 114.8L419.4 119.8L418.2 122L419.4 127L423 134.9L426.6 142.1L426.6 147.9L429 152.2L430.2 154.4L431.4 155.8L435 157.3L441 158L444.6 159.4L447 160.9L447 163.7L447 167.3L447 169.5L447 170.2L447 172.4L444.6 174.5L443.4 176.7L443.4 178.9L444.6 181.7L445.8 186.1L447 188.2L448.2 188.2L449.4 190.4L451.8 194.7L455.4 199L462.6 203.3L466.2 204.8L467.4 204.1L468.6 204.8L468.6 205.5L468.6 206.9L469.8 207.7L471 208.4L474.6 209.1L475.8 209.8L475.8 211.3L477 213.4L479.4 215.6L484.2 217.7L493.8 219.9L501 215.6L504.6 214.9L507 216.3L511.8 218.5L519 219.9L522.6 222.1L523.8 224.2L525 227.1L523.8 230L523.8 232.1L523.8 234.3L525 235.7L527.4 237.2L529.8 239.3L531 243.7L533.4 245.1L535.8 245.1L538.2 247.3L538.2 250.1L540.6 255.2L545.4 261.7L547.8 268.9L547.8 280.4"};
+const C={dam:[36.29,33.51],car:[38.01,36.83],sam:[35.19,32.28],jer:[35.23,31.78],bab:[44.42,32.54],nin:[43.15,36.36],goz:[40.04,36.83],ham:[36.75,35.13],cut:[44.62,32.76]};
+const city=(k,n,dx,dy,anc,n2)=>{const [x,y]=pt(C[k]);return `<g class="place" data-c="${k}"><circle class="r" cx="${x}" cy="${y}" r="9"/><circle class="d" cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc||'start'}">${n}</text>${n2?`<text x="${x+dx}" y="${y+dy+16}" text-anchor="${anc||'start'}">${n2}</text>`:''}</g>`};
+const curve=(a,b,bend,cls,id)=>{const [x1,y1]=pt(a),[x2,y2]=pt(b);const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;const cx=mx-dy*bend,cy=my+dx*bend;return `<path class="mv ${cls}" data-m="${id}" d="M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}" marker-end="url(#ah-${cls})"/>`};
+// likely routes along the Fertile Crescent (the usual reconstruction; no ancient source records the roads)
+const P={sam:C.sam,jer:C.jer,meg:[35.18,32.58],haz:[35.57,33.02],dam:C.dam,ham:C.ham,ale:[37.16,36.2],car:C.car,har:[39.03,36.86],goz:C.goz,nis:[41.21,37.07],nin:C.nin,emr:[38.05,35.99],mar:[40.89,34.55],hit:[42.83,33.64],sip:[44.25,33.06],bab:C.bab,cut:C.cut,bc:[(C.bab[0]+C.cut[0])/2,(C.bab[1]+C.cut[1])/2]};
+const R=ks=>ks.map(k=>P[k]);
+const north=['haz','dam','ham','ale','car'],down=['emr','mar','hit','sip'];
+const M=[{id:'dep',cls:'dep',k:'Israelites deported by Assyria',d:'c.722 BCE',r:[R(['sam','meg',...north,'har','goz']),R(['goz','nis','nin'])],t:'c.722 BCE: deported',at:[37.55,35.5],a:'start'},
+ {id:'set',cls:'set',k:'Settlers brought into Samaria',d:'after c.722 BCE',r:[R(['bc','sip',...down.slice().reverse(),'car','ale','ham','dam','haz','meg','sam'])],r0:9,t:'after c.722 BCE: settlers',at:[41.2,34.05],a:'middle'},
+ {id:'exi',cls:'exi',k:'Judah exiled to Babylon',d:'586 BCE',r:[R(['jer','meg',...north,...down,'bab'])],t:'586 BCE: exile',at:[41.2,34.05],a:'middle'},
+ {id:'ret',cls:'ret',k:'Exiles return to Jerusalem',d:'from c.538 BCE',r:[R(['bab','sip',...down.slice().reverse(),'car','ale','ham','dam','haz','meg','jer'])],t:'from 538 BCE: the return',at:[41.2,34.05],a:'middle'}];
+const smooth=pts=>{const q=pts.map(pt);let d=`M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`;for(let i=0;i<q.length-1;i++){const p0=q[i-1]||q[i],p1=q[i],p2=q[i+1],p3=q[i+2]||p2;const c1=[p1[0]+(p2[0]-p0[0])/9,p1[1]+(p2[1]-p0[1])/9],c2=[p2[0]-(p3[0]-p1[0])/9,p2[1]-(p3[1]-p1[1])/9];d+=`C${c1.map(v=>v.toFixed(1))} ${c2.map(v=>v.toFixed(1))} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d};
+const col={dep:'var(--hl)',set:'var(--hl)',exi:'var(--hl)',ret:'var(--hl)'};
+const defs='<defs>'+Object.entries(col).map(([k,c])=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker><marker id="am-${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1L9 5L1 9z" style="fill:${c}"/></marker>`).join('')+'</defs>';
+const [sx,sy]=pt(C.sam);
+$('#mapsvg').insertAdjacentHTML('beforeend',defs+`<path class="land" d="${GEO.land}"/><path class="lake" d="${GEO.lakes}"/><path class="riv" d="${GEO.rivers}"/>`+(()=>{const ISR=[[34.9,32.4],[34.97,32.85],[35.15,33.1],[35.626,33.241],[35.59,33.115],[35.59,32.899],[35.59,32.719],[35.554,32.395],[35.59,32.233],[35.518,32.107],[35.518,31.981],[35.524,31.95],[35.25,31.92],[34.98,32.0]],JUD=[[34.98,32.0],[35.25,31.92],[35.524,31.95],[35.554,31.765],[35.47,31.74],[35.39,31.5],[35.38,31.22],[35.05,31.1],[34.82,31.3],[34.85,31.65]];const [ix,iy]=pt([35.75,32.75]),[jx,jy]=pt([35.6,31.35]);return `<path class="king" data-k="isr" d="${path(ISR)}Z"><title>Kingdom of Israel</title></path><path class="king" data-k="jud" d="${path(JUD)}Z"><title>Kingdom of Judah</title></path>`})()+
+ `<text class="rl" x="${X(41.3)}" y="${Y(34.75)}" transform="rotate(-28 ${X(41.3)} ${Y(34.75)})">Euphrates</text><text class="rl" x="${X(32.0)}" y="${Y(34.6)}">Mediterranean</text>`+
+ M.map(m=>m.r.map((rt,i)=>`<path class="mv ${m.cls}" data-m="${m.id}" d="${smooth(rt)}" data-r0="${m.r0||9}"/>`).join('')).join('')+
+ (()=>{const [x1,y1]=pt(C.bab),[x2,y2]=pt(C.cut),[x,y]=pt(P.bc);const r=9,len=Math.hypot(x2-x1,y2-y1)+2*r,ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;return `<rect class="pair" data-m="set" x="${(x-len/2).toFixed(1)}" y="${(y-r).toFixed(1)}" width="${len.toFixed(1)}" height="${2*r}" rx="${r}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`})()+'<g id="arrows"></g>'+city('bab','Babylon',12,18)+city('cut','Cuthah',12,-8)+city('nin','Nineveh',8,16)+city('goz','Gozan',0,20,'middle')+city('ham','Hamath',8,4)+city('car','Carchemish',0,-10,'middle')+city('dam','Damascus',9,5,'start')+
+ city('sam','Samaria',-14,4,'end')+city('jer','Jerusalem',14,5,'start'));
+const sw=m=>`<svg viewBox="0 0 26 8"><line x1="1" y1="4" x2="25" y2="4" stroke="${col[m.cls]}" stroke-width="2.6" stroke-linecap="round" ${m.cls==='set'?'stroke-dasharray="5 4"':m.cls==='ret'?'stroke-dasharray="1.5 4"':''}/></svg>`;
+$('#mkeys').innerHTML=M.map(m=>`<fluent-button appearance="outline" data-m="${m.id}" aria-pressed="false"><span>${m.k}</span><b slot="end">${m.d}</b></fluent-button>`).join('');
+const mp=$('#map');
+const rel={dep:['sam','goz','nin'],set:['bab','cut','ham','sam'],exi:['jer','bab'],ret:['bab','jer']};
+const ARW='var(--hl)';
+const arrows=()=>{const g=$('#arrows');let h='';$$('#mapsvg .mv.on').forEach(p=>{const L=p.getTotalLength();const R=9,R0=+p.dataset.r0;p.style.strokeDasharray=`${Math.max(0,L-R0-R)} ${L}`;p.style.strokeDashoffset=-R0;const stops=$$('#mapsvg .place.on circle.d,#mapsvg .place.via circle.d').map(c=>[+c.getAttribute('cx'),+c.getAttribute('cy')]);const clear=t=>{const q=p.getPointAtLength(t);return stops.every(([x,y])=>Math.hypot(q.x-x,q.y-y)>20)};const n=Math.max(1,Math.round(L/95));for(let i=0;i<n;i++){let t=R0+(L-R0-R)*(i+.5)/n;if(!clear(t)){const alt=[t+24,t-24,t+40,t-40].find(u=>u>R0+6&&u<L-R-6&&clear(u));if(alt===undefined)continue;t=alt}const a=p.getPointAtLength(t),b=p.getPointAtLength(Math.min(L,t+1));const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;h+=`<path d="M-5 -4.5L5 0L-5 4.5z" style="fill:${ARW}" transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`}});g.innerHTML=h};
+const kin={dep:'isr',set:'isr',exi:'jud',ret:'jud'};
+const via={dep:['dam','ham','car'],set:['dam','car'],exi:['sam','dam','ham','car'],ret:['sam','dam','ham','car']};
+const pick=id=>{$$('#mapsvg .place').forEach(g=>{g.classList.toggle('on',rel[id].includes(g.dataset.c));g.classList.toggle('via',via[id].includes(g.dataset.c));g.classList.toggle('nr',id==='set'&&(g.dataset.c==='bab'||g.dataset.c==='cut'))});$$('#mkeys fluent-button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===id));$$('[data-m]',$('#mapsvg')).forEach(e=>e.classList.toggle('on',e.dataset.m===id));$$('#mapsvg [data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===kin[id]));arrows()};
+$$('#mkeys fluent-button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.m)));pick('dep');
+}
+
+// citations link to the bibliography; a button returns to the reading spot
+let ret=null;const back=$('#back');
+document.addEventListener('click',e=>{const c=e.target.closest('.c');if(c){const sec=c.closest('#essay section');ret={id:sec?sec.id:'s1',y:scrollY,el:c}}});
+back.addEventListener('click',()=>{const r=ret;if(!r)return;ret=null;back.hidden=true;location.hash='#'+r.id;requestAnimationFrame(()=>requestAnimationFrame(()=>{scrollTo(0,r.y);r.el.focus({preventScroll:true})}))});
+
+// one section at a time, routed on the hash
+const pages=[...$$('#essay section'),$('#sources')],main=$('main'),hero=$('.hero'),allB=$('#all');
+const nameOf=p=>{const h=$('h2',p),n=$('.n',h).textContent;return n+'. '+h.textContent.slice(n.length)};
+const pgName=p=>{const h=$('h2',p),n=$('.n',h).textContent;return `<span class="pn">${n}</span><span class="pt">. ${h.textContent.slice(n.length)}</span>`};
+pages.forEach((p,i)=>{const pv=pages[i-1],nx=pages[i+1];const d=document.createElement('div');d.className='pager';
+ d.innerHTML=(pv?`<fluent-anchor-button appearance="outline" size="large" href="#${pv.id}"><small>Previous</small><b>${pgName(pv)}</b></fluent-anchor-button>`:'<span></span>')+(nx?`<fluent-anchor-button class="nx" appearance="outline" size="large" href="#${nx.id}"><small>Next</small><b>${pgName(nx)}</b></fluent-anchor-button>`:'');
+ (p.id==='sources'?$('.in',p):p).appendChild(d)});
+let all=false;try{localStorage.removeItem('pws-all')}catch(e){}
+const tabs=$('#tabs');let syncing=false;
+function setNav(id){const i=pages.findIndex(p=>p.id===id);
+ if(tabs.activeid!=='t-'+id){syncing=true;tabs.activeid='t-'+id;syncing=false}
+ const t=$('#t-'+id),c=$('.tabs');if(t&&c.scrollWidth>c.clientWidth){const r=t.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=r.left-cr.left-(cr.width-r.width)/2}
+ const pv=pages[i-1],nx=pages[i+1];[['#pv',pv],['#nx',nx]].forEach(([sel,t])=>{const a=$(sel);if(t){a.setAttribute('href','#'+t.id);a.removeAttribute('aria-disabled');a.title=nameOf(t)}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}})}
+const tw=$('.tabs'),nbar=$('.nbar'),mq=matchMedia('(min-width:1200px)');
+const lab=v=>$$('fluent-tab',tabs).forEach(t=>{const r=t.dataset.r??(t.dataset.r=t.querySelector('.rn').textContent),tt=t.dataset.tt??(t.dataset.tt=t.querySelector('.tt').textContent),hz=r;t.innerHTML=v?`<span class="lb"><span class="rn">${r}</span><span class="tt">${tt}</span></span>`:`<span class="rn">${hz}</span>`});
+const allW=$('#all');const fitSide=()=>{const sd=$('#side');if(!mq.matches){sd.style.width='';return}sd.style.width='';sd.classList.add('measure');const w=Math.ceil(sd.getBoundingClientRect().width);sd.classList.remove('measure');sd.style.width=w+'px'};
+const place=()=>{lab(mq.matches);if(mq.matches){$('#side').append(tw);tw.append(allW);tabs.orientation='vertical';document.body.classList.add('side')}else{nbar.insertBefore(tw,$('#nx'));nbar.append(allW);tabs.orientation='horizontal';document.body.classList.remove('side')}};
+const settle=()=>{fitSide();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:(document.getElementById(h)?.closest('#essay section,#sources')?.id||'s1'))};
+place();customElements.whenDefined('fluent-tab').then(()=>requestAnimationFrame(settle));document.fonts&&document.fonts.ready.then(settle);mq.addEventListener('change',()=>{place();fitSide();const h=location.hash.slice(1);setNav(pages.find(p=>p.id===h)?h:'s1')});
+tabs.addEventListener('change',()=>{if(syncing)return;const t=tabs.activetab;if(!t)return;const h='#'+t.dataset.h;if(location.hash!==h)location.hash=h});
+function route(move){const h=decodeURIComponent(location.hash.slice(1));let el=h?document.getElementById(h):null;
+ let page=el&&pages.includes(el)?el:(el?el.closest('#essay section,#sources'):null);if(!page)page=pages[0];
+ document.body.classList.toggle('all',all);allB.setAttribute('aria-pressed',all);allB.classList.toggle('on',all);allB.textContent=all?'One at a time':'Show all';
+ pages.forEach(p=>p.hidden=!all&&p!==page);main.hidden=!all&&page.id==='sources';
+ setNav(page.id);
+ back.hidden=!(ret&&page.id==='sources');if(ret&&back.hidden&&page.id!==ret.id)ret=null;
+ if(back.hidden===false){const n=$('#essay #'+ret.id+' h2');back.textContent='← Back to section '+$('#'+ret.id+' h2 .n').textContent}
+ if(!move)return;
+ if(el&&el!==page){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}
+ else if(all)page.scrollIntoView();
+ else window.scrollTo(0,hero.offsetHeight)}
+addEventListener('hashchange',()=>route(true));
+const phone=matchMedia('(max-width:600px)');let userAll=false;all=phone.matches;
+route(!!location.hash);
+phone.addEventListener('change',()=>{const cur=(tabs.activeid||'t-s1').slice(2);all=phone.matches||userAll;route(false);const el=document.getElementById(cur);if(el)el.scrollIntoView()});
+allB.addEventListener('click',()=>{
+ if(!all){const h=location.hash.slice(1),el=h&&document.getElementById(h),cur=(el&&(pages.includes(el)?el:el.closest('#essay section,#sources')))||pages[0];all=true;userAll=true;route(false);cur.scrollIntoView()}
+ else{const vis=(tabs.activeid||'t-s1').slice(2);all=false;userAll=false;if(location.hash!=='#'+vis)location.hash='#'+vis;else route(true)}});
+const io=new IntersectionObserver(es=>{if(!all)return;es.forEach(en=>{if(en.isIntersecting)setNav(en.target.id)})},{rootMargin:'-30% 0px -60% 0px'});
+pages.forEach(s=>io.observe(s));
+
+// Fst chart
+const FST=[['Jews (combined)',.041,.159],['Iraqi Jews',.092,.105],['Druze',.122,.261],['Palestinians',.344,.173]];
+const MAX=.36,rows=$('#fstrows');
+function bar(v,cls){const w=v/MAX*100;return w<22?`<div class="bar tiny" style="--w:${w}%;--c:var(--${cls==='y'?'acc':'lapis2'})">${v.toFixed(3)}</div>`:`<div class="bar ${cls}" style="width:${w}%">${v.toFixed(3)}</div>`}
+function drawFst(by){const i=by==='y'?1:2;const d=[...FST].sort((a,b)=>a[i]-b[i]);
+  rows.innerHTML=d.map(r=>`<div class="row"><div class="g">${r[0]}</div><div>${bar(r[1],'y')}${bar(r[2],'m')}</div></div>`).join('')}
+drawFst('y');
+$$('#fst .seg fluent-button').forEach(b=>b.addEventListener('click',()=>{$$('#fst .seg fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawFst(b.dataset.sort)}));
+
+// dots
+const dr=$('#dotrow');const G=[...Array(9).fill('T2'),...Array(5).fill('U7'),'O','O'];
+const col={T2:'var(--acc)',U7:'var(--lapis2)',O:'var(--line)'};
+dr.innerHTML=G.map(g=>`<i data-g="${g}" style="background:${col[g]}" title="${g==='O'?'Other':g}"></i>`).join('');
+$$('#dots .dkey fluent-button').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dots .dkey fluent-button').forEach(x=>x.setAttribute('aria-pressed',x===b&&on));dr.classList.toggle('f',on);$$('i',dr).forEach(i=>i.classList.toggle('on',on&&i.dataset.g===b.dataset.g))})});
+
+// haplogroup R as Y-DNA pies
+const P=[{t:'Samaritans',n:'12 men',d:[['Haplogroup J',83,'10 of 12 men','pr'],['Haplogroup R',0,'none of 12','pj'],['All others',17,'2 of 12 men','po']]},
+ {t:'Men from northern Iraq (Syriacs, also known as Assyrians)',n:'86 men',d:[['Haplogroup J',36,'36 per cent','pr'],['Haplogroup R',41,'41 per cent','pj'],['All others',23,'23 per cent','po']]}];
+const arc=(a0,a1,r0,r1)=>{const p=(a,r)=>[100+r*Math.sin(a),100-r*Math.cos(a)];const L=a1-a0>Math.PI?1:0;const [x0,y0]=p(a0,r1),[x1,y1]=p(a1,r1),[x2,y2]=p(a1,r0),[x3,y3]=p(a0,r0);return `M${x0} ${y0}A${r1} ${r1} 0 ${L} 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 ${L} 0 ${x3} ${y3}Z`};
+$('#pies').innerHTML=P.map((g,gi)=>{let a=0;const tot=g.d.reduce((s,x)=>s+x[1],0);
+ const paths=g.d.map((x,i)=>{if(!x[1])return'';const a0=a,a1=a+x[1]/tot*2*Math.PI;a=a1;return `<path data-i="${i}" fill="var(--${x[3]})" d="${arc(a0,a1-1e-4,52,92)}"><title>${x[0]}: ${x[1]}% (${x[2]})</title></path>`}).join('');
+ return `<div class="pie" data-g="${gi}"><h4>${g.t}</h4><svg viewBox="0 0 200 200" role="img" aria-label="${g.t}: ${g.d.map(x=>x[0]+' '+x[1]+'%').join(', ')}">${paths}<text class="ct" x="100" y="102" text-anchor="middle">${g.n.split(' ')[0]}</text><text class="cs" x="100" y="122" text-anchor="middle">men tested</text></svg><ul>${g.d.map((x,i)=>`<li data-i="${i}" tabindex="0" style="--sc:var(--${x[3]})" class="${x[1]?'':'none'}"><i class="sw" style="background:var(--${x[3]})"></i>${x[0]}<b>${x[1]}%</b></li>`).join('')}</ul></div>`}).join('');
+let pieSel=null;const pieShow=[];
+$$('#pies .pie').forEach(pie=>{const gi=pie.dataset.g,g=P[gi];const ct=$('.ct',pie),cs=$('.cs',pie);
+ const show=i=>{pie.classList.toggle('f',i!==null);$$('[data-i]',pie).forEach(e=>e.classList.toggle('on',i!==null&&e.dataset.i===i));if(i===null){ct.textContent=g.n.split(' ')[0];cs.textContent='men tested'}else{const x=g.d[+i];ct.textContent=x[1]+'%';cs.textContent=x[0].replace('Haplogroup ','Group ')}};
+ pieShow[gi]=show;const mine=()=>pieSel&&pieSel.g===gi?pieSel.i:null;
+ $$('[data-i]',pie).forEach(e=>{hov(e,()=>show(e.dataset.i),()=>show(mine()));e.addEventListener('click',()=>{pieSel=mine()===e.dataset.i?null:{g:gi,i:e.dataset.i};pieShow.forEach((f,k)=>f(pieSel&&pieSel.g===String(k)?pieSel.i:null))});e.addEventListener('keydown',k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})})});
+
+// Torah twins: mountain map and linked highlighting
+{
+const G10={"W": 560, "H": 517, "L0": 34.6, "L1": 35.75, "T0": 31.65, "T1": 32.55, "land": "M456.6 450.6L442.1 458L426.1 452L431.1 472.1L431.4 482.8L420.7 485.6L412.4 493.6L413.3 515.1L399.3 532.3L399.3 545.7L467.6 545.7L472.9 536.5L473.4 515.1L476.1 493.6L479.8 482.8L478.4 472.1L478.2 450.6L456.6 450.6ZM584.3 -28.7L584.3 545.7L-24.3 545.7L-24.3 502L-21.5 496.8L-21.7 499.7L-18.5 495.7L3.6 455.8L13.4 435.3L12.6 434.2L13.1 434.8L13.1 434.7L14.1 435.7L14.1 432.7L19.6 421.3L17.2 417.9L16.8 416.1L18.2 405.3L17 416.2L19.7 420.3L21.4 418.7L19.7 416.1L22.3 416.5L20.1 414.3L23.3 415L19.4 412.8L24.5 412.5L21.4 411.2L21.5 409.8L25.3 409.1L25.6 408.8L25.2 408.2L25.4 405.5L25.4 408.2L26.1 408.1L45.3 360.3L52.6 349L66.1 309.7L70.6 289L77.8 280.2L81 265.5L81.6 267.1L85.6 257.1L85.7 255.9L84.3 254L84.4 253.2L85.5 255.5L86.3 255.6L84.9 253.7L89.2 245.5L95.1 225.2L93.8 224.4L94.3 222.3L94.7 224.5L105.5 189.1L114.4 151L121.1 151L121.1 136.3L116.8 140.5L119.4 129.7L122.7 129.7L121.1 123L121 122.9L138.2 49.2L136.7 47.2L136 44L138 47.3L138.9 44.6L136.9 44.1L138.4 44.2L140.3 37.9L140.6 27.1L144.1 22.6L151.5 -13L152.3 -18L163.9 -4.7L163.9 -28.7L161.8 -28.7L153.7 -21.7L153.2 -22.2L153.2 -21.2L152.8 -20.9L154 -28.7L584.3 -28.7Z", "lakes": "M456.6 450.6L478.2 450.6L478.4 472.1L479.8 482.8L476.1 493.6L473.4 515.1L472.9 536.5L467.6 545.7L399.3 545.7L399.3 532.3L413.3 515.1L412.4 493.6L420.7 485.6L431.4 482.8L431.1 472.1L426.1 452L442.1 458L456.6 450.6Z", "rivers": "M429.3 545.7L429.3 502.9L464.3 451.2M475.5 -28.7L464.3 89.3L481.9 182.3L446.8 254.7L446.8 327.1L464.3 451.2"};
+const svg=$('#mtsvg'),{W,H,L0,L1,T0,T1}=G10;
+const X=l=>(l-L0)/(L1-L0)*W,Y=t=>(T1-t)/(T1-T0)*H,P=(lo,la)=>[X(lo),Y(la)];
+const pk=(k,lo,la,name,sub,dy)=>{const [x,y]=P(lo,la);return `<g class="mt-${k}" data-tw="${k}"><circle class="mt-halo" cx="${x}" cy="${y}" r="12"/><path class="mt-pk" d="M${x-7} ${y+5}L${x} ${y-8}L${x+7} ${y+5}Z"/><text class="mt-lab" x="${x+14}" y="${y+dy}">${name}</text><text class="mt-sub" x="${x+14}" y="${y+dy}" dy="1.25em">${sub}</text></g>`};
+const town=(lo,la,n,dx,dy,anc)=>{const [x,y]=P(lo,la);return `<g class="mt-town"><circle cx="${x}" cy="${y}" r="3.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${anc}">${n}</text></g>`};
+const km=W/((L1-L0)*94.3);
+svg.innerHTML=`<rect class="mt-sea" width="${W}" height="${H}"/><path class="mt-land" d="${G10.land}"/><path class="mt-lake" d="${G10.lakes}"/><path class="mt-riv" d="${G10.rivers}"/>`+
+ (()=>{const ISR=[[34.9,32.4],[34.97,32.85],[35.15,33.1],[35.626,33.241],[35.59,33.115],[35.59,32.899],[35.59,32.719],[35.554,32.395],[35.59,32.233],[35.518,32.107],[35.518,31.981],[35.524,31.95],[35.25,31.92],[34.98,32.0]],JUD=[[34.98,32.0],[35.25,31.92],[35.524,31.95],[35.554,31.765],[35.47,31.74],[35.39,31.5],[35.38,31.22],[35.05,31.1],[34.82,31.3],[34.85,31.65]];const pp=a=>a.map((q,i)=>(i?'L':'M')+P(q[0],q[1]).map(v=>v.toFixed(1)).join(' ')).join('')+'Z';return `<path class="mt-king" d="${pp(ISR)}"/><path class="mt-king" d="${pp(JUD)}"/><text class="mt-kl" x="${X(35.05)}" y="${Y(32.45)}">Israel</text><text class="mt-kl" x="${X(35.0)}" y="${Y(31.75)}">Judah</text>`})()+`<text class="mt-wl" x="${X(34.72)}" y="${Y(32.15)}">Mediterranean</text><text class="mt-wl" x="${X(35.62)}" y="${Y(32.05)}" transform="rotate(-82 ${X(35.62)} ${Y(32.05)})">Jordan</text><text class="mt-wl" x="${X(35.5)}" y="${Y(31.7)}" text-anchor="middle">Dead Sea</text>`+
+ 
+ (()=>{const [x,y]=P(35.2733,32.234);return `<g class="mt-minor"><path d="M${x-5} ${y+4}L${x} ${y-6}L${x+5} ${y+4}Z"/><text x="${x-10}" y="${y+3}" text-anchor="end">Mount Ebal</text></g>`})()+pk('s',35.2733,32.2009,'Mount Gerizim','<tspan class="mt-x">Samaritan holy site</tspan>',0)+pk('j',35.2354,31.7781,'Temple Mount','<tspan class="mt-x">Jewish holy site</tspan>',0)+
+ `<g class="mt-scale"><line x1="${W-20-10*km}" y1="${H-20}" x2="${W-20}" y2="${H-20}"/><line x1="${W-20-10*km}" y1="${H-25}" x2="${W-20-10*km}" y2="${H-15}"/><line x1="${W-20}" y1="${H-25}" x2="${W-20}" y2="${H-15}"/><text x="${W-20-5*km}" y="${H-28}" text-anchor="middle">10 km</text></g><text class="mt-n" x="${W-28}" y="26">N ↑</text>`;
+const fig=$('#torah');
+const fit=()=>$$('.pa .w',fig).forEach(w=>{let f=34;w.style.fontSize=f+'px';while(w.scrollWidth>w.clientWidth&&f>14){f-=1;w.style.fontSize=f+'px'}});fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);addEventListener('hashchange',()=>setTimeout(fit,50));
+$$('[data-tw]',fig).forEach(e=>{const k=e.dataset.tw;const on=v=>$$(`[data-tw="${k}"]`,fig).forEach(x=>x.classList.toggle('hot',v));hov(e,()=>on(true),()=>on(false))});
+}
+
+// scripts
+const fig=$('#script');
+const fitS=()=>{const ws=$$('.sc .w',fig);let f=46;const set=()=>ws.forEach(w=>w.style.fontSize=f+'px');set();while(ws.some(w=>w.scrollWidth>w.clientWidth)&&f>18){f-=1;set()}};fitS();addEventListener('resize',fitS);document.fonts&&document.fonts.ready.then(fitS);addEventListener('hashchange',()=>setTimeout(fitS,50));let locked=null;
+function hi(i){$$('[data-i]',fig).forEach(s=>s.classList.toggle('on',i!==null&&s.dataset.i===i));$$('.letters fluent-button',fig).forEach(b=>{const on=b.classList.contains('on'),c=`color-mix(in srgb,#b89cff ${(4-+b.dataset.i)*25}%,#ff9565)`;b.style.borderColor=on?c:'';b.style.boxShadow=on?`inset 3px 0 0 ${c}`:''})}
+$$('.w span,.letters fluent-button',fig).forEach(s=>{hov(s,()=>hi(s.dataset.i),()=>hi(locked))});
+addEventListener('resize',()=>hi(locked));
+$$('.letters fluent-button',fig).forEach(b=>b.addEventListener('click',()=>{locked=locked===b.dataset.i?null:b.dataset.i;hi(locked)}));
+$$('.w span',fig).forEach(s=>s.addEventListener('click',()=>{locked=locked===s.dataset.i?null:s.dataset.i;hi(locked)}));
+}
+</script>
+<script>{{FLUENT}}</script>
+</body>
+</html>
